@@ -14,6 +14,8 @@
   --glass-input: rgba(255, 255, 255, 0.98);
   --glass-border: rgba(255, 255, 255, 0.96);
   --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.14);
+  --nav-drawer-glass: rgba(255, 255, 255, 0.42);
+  --nav-drawer-header-glass: rgba(255, 255, 255, 0.32);
   --item-card-bg: rgba(255, 255, 255, 0.98);
   --item-card-border: rgba(148, 163, 184, 0.24);
   --text-main: #0f172a;
@@ -21,7 +23,10 @@
   --text-muted: #64748b;
   --accent: #007aff;
   --accent-glow: rgba(0, 122, 255, 0.25);
-  --theme-speed: 4s;
+  --theme-speed: 2s;
+  --sidebar-w: 252px;
+  --pc-rail-w: 60px;
+  --topbar-h: 64px;
 }
 html.dark {
   --bg-page: linear-gradient(135deg, #090d16 0%, #111827 50%, #0f172a 100%);
@@ -30,6 +35,8 @@ html.dark {
   --glass-input: rgba(42, 53, 82, 0.95);
   --glass-border: rgba(255, 255, 255, 0.15);
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.48);
+  --nav-drawer-glass: rgba(22, 28, 45, 0.44);
+  --nav-drawer-header-glass: rgba(22, 28, 45, 0.34);
   --item-card-bg: rgba(255, 255, 255, 0.22);
   --item-card-border: rgba(255, 255, 255, 0.15);
   --text-main: #f8fafc;
@@ -39,7 +46,7 @@ html.dark {
   --accent-glow: rgba(56, 189, 248, 0.28);
 }
 
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body {
   margin: 0; padding: 0;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
@@ -69,7 +76,7 @@ input[type="checkbox"] {
   -webkit-backdrop-filter: blur(22px) saturate(180%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
-  transition: background var(--theme-speed) ease, border-color var(--theme-speed) ease;
+  transition: background var(--theme-speed) ease, border-color var(--theme-speed) ease, box-shadow var(--theme-speed) ease, color var(--theme-speed) ease;
 }
 .liquid-glass-strong {
   background: var(--glass-bg-strong);
@@ -77,7 +84,29 @@ input[type="checkbox"] {
   -webkit-backdrop-filter: blur(28px) saturate(200%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
-  transition: background var(--theme-speed) ease;
+  transition: background var(--theme-speed) ease, border-color var(--theme-speed) ease, box-shadow var(--theme-speed) ease, color var(--theme-speed) ease;
+}
+
+/* Màn hình bắt buộc nhập Pass PAT khi truy cập Admin */
+.auth-gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(10, 15, 28, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.auth-gate-overlay.show {
+  display: flex;
+}
+.auth-gate-card {
+  width: min(440px, 100%);
+  border-radius: 24px;
+  padding: 22px;
 }
 
 .mgr-item-card {
@@ -153,29 +182,308 @@ input[type="checkbox"] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
+@media (min-width: 960px) {
+  .mgr-items-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mgr-items-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mgr-items-grid.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .mgr-items-grid.cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
 
-/* Navbar Admin đồng bộ Index, nút trên navbar cân đối chiều cao & đẹp mắt */
+/* Navbar Admin đồng bộ Index */
 .kp-navbar {
-  position: fixed; top: 0; left: 0; right: 0; height: 64px; z-index: 1000;
+  position: fixed; top: 0; left: 0; right: 0; height: var(--topbar-h); z-index: 1000;
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 14px; gap: 10px;
-  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--nav-drawer-glass);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              background var(--theme-speed) ease,
+              border-color var(--theme-speed) ease,
+              box-shadow var(--theme-speed) ease;
 }
 .kp-navbar.scrolled-10 { top: 8px; left: 8px; right: 8px; border-radius: 20px; }
+
+.pc-nav-tabs-strip {
+  display: none;
+}
+.pc-brand-quick-btns {
+  display: none;
+}
+
+/* Bố cục PC: Menu thu gọn ôm sát quanh cụm icon dọc, bấm nút menu sẽ mở rộng đầy đủ như mobile kèm hiệu ứng trượt */
+@media (min-width: 960px) {
+  .kp-navbar {
+    left: calc(var(--pc-rail-w) + 14px);
+    right: 12px;
+    top: 8px;
+    border-radius: 20px;
+    gap: 10px;
+  }
+  .kp-navbar.scrolled-10 {
+    left: calc(var(--pc-rail-w) + 14px);
+    right: 12px;
+    top: 8px;
+  }
+  .pc-brand-quick-btns {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .pc-quick-nav-btn {
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.24);
+    color: var(--text-main);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  }
+  .pc-quick-nav-btn.active-dash {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    border-color: transparent;
+  }
+  .pc-quick-nav-btn.cfg-btn {
+    background: linear-gradient(135deg, #7c3aed, #6d28d9);
+    color: #ffffff;
+    border-color: transparent;
+  }
+  .pc-nav-tabs-strip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 4px 2px;
+  }
+  .pc-nav-tabs-strip::-webkit-scrollbar {
+    display: none;
+  }
+  .pc-nav-tab-chip {
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.24);
+    color: var(--text-main);
+    border-radius: 10px;
+    height: 32px;
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  }
+  .pc-nav-tab-chip.active {
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: #ffffff;
+    border-color: transparent;
+  }
+  .kp-drawer:not(.open) {
+    top: 8px;
+    bottom: auto;
+    left: 8px;
+    width: var(--pc-rail-w);
+    height: auto;
+    max-height: calc(100vh - 16px);
+    transform: translateX(0);
+    border-radius: 20px;
+    align-items: center;
+    padding: 10px 6px;
+  }
+  .kp-drawer:not(.open) .drawer-header-box,
+  .kp-drawer:not(.open) .drawer-sec-heading,
+  .kp-drawer:not(.open) .drawer-footer-copy,
+  .kp-drawer:not(.open) .drawer-dash-label,
+  .kp-drawer:not(.open) .drawer-setup-label,
+  .kp-drawer:not(.open) .menu-sec-label,
+  .kp-drawer:not(.open) .menu-sec-badge {
+    display: none !important;
+  }
+  .kp-drawer:not(.open) .drawer-body-box {
+    width: 100%;
+    padding: 0 !important;
+    overflow: visible;
+    flex: initial;
+    align-items: center;
+    gap: 12px !important;
+  }
+  .kp-drawer:not(.open) .drawer-dash-btn {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    margin-bottom: 0 !important;
+    border-radius: 12px;
+  }
+  .kp-drawer:not(.open) .drawer-setup-btn {
+    width: 42px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    margin-bottom: 0 !important;
+    justify-content: center !important;
+    border-radius: 12px;
+  }
+  .kp-drawer:not(.open) #adminMenuSections {
+    width: 100%;
+    align-items: center;
+    gap: 12px !important;
+    margin-bottom: 0 !important;
+  }
+  .kp-drawer:not(.open) .btn-menu-section {
+    width: 42px !important;
+    height: 42px !important;
+    min-height: 42px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    border-radius: 12px;
+  }
+  .kp-drawer:not(.open) .menu-sec-left {
+    justify-content: center;
+    gap: 0;
+  }
+  .admin-main {
+    margin-left: calc(var(--pc-rail-w) + 14px) !important;
+    margin-right: 12px !important;
+    width: calc(100% - var(--pc-rail-w) - 26px) !important;
+    max-width: calc(100% - var(--pc-rail-w) - 26px) !important;
+    padding: 84px 4px 36px 4px !important;
+  }
+  .floating-sec-actions {
+    right: 22px !important;
+  }
+  .sec-grid-3-6-btn {
+    display: inline-flex !important;
+  }
+}
+
+.gh-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 900;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.45);
+}
+.gh-mobile-upload-label {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  .sec-grid-3-6-btn {
+    display: none !important;
+  }
+  .kp-navbar .btn-kp.btn-github {
+    min-width: auto !important;
+    padding: 0 9px !important;
+    gap: 5px;
+  }
+  .kp-navbar .btn-kp.btn-github .gh-btn-text {
+    display: none;
+  }
+  .kp-navbar .btn-kp.btn-github .gh-mobile-upload-label {
+    display: inline;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+}
 
 .nav-brand { display: flex; align-items: center; gap: 8px; cursor: pointer; flex-shrink: 0; }
 .nav-brand img { width: 32px; height: 32px; border-radius: 9px; }
 .nav-brand span { font-weight: 800; font-size: 17px; letter-spacing: -0.2px; }
-.nav-brand small { font-size: 11px; color: var(--accent); font-weight: 700; }
+.nav-brand small { font-size: 11px; color: var(--accent); font-weight: 700; transition: color var(--theme-speed) ease; }
 
 .icon-btn {
   width: 38px; height: 38px; border-radius: 12px;
   border: 1px solid var(--glass-border); background: rgba(255,255,255,0.22);
   color: var(--text-main); display: inline-flex; align-items: center; justify-content: center;
   cursor: pointer; flex-shrink: 0; font-size: 15px;
-  transition: transform 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s ease,
+              background var(--theme-speed) ease,
+              border-color var(--theme-speed) ease,
+              color var(--theme-speed) ease;
 }
 .icon-btn:active { transform: scale(0.95); }
+
+/* Nổi bật màu nền icon menu & nền trắng đục cho icon chuông thông báo ở chế độ sáng */
+html:not(.dark) #navMenuOpenBtn {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border-color: rgba(29, 78, 216, 0.35);
+  box-shadow: 0 3px 10px rgba(37, 99, 235, 0.28);
+}
+html:not(.dark) #navMenuOpenBtn i {
+  color: #ffffff !important;
+}
+html:not(.dark) #notifBellBtn {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(148, 163, 184, 0.38);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+}
+html:not(.dark) #notifBellBtn i {
+  color: #f59e0b !important;
+}
+
+/* Hiệu ứng rung lắc chuông mỗi 2s khi có thông báo mới */
+@keyframes bellShakeLoop2s {
+  0%, 100% { transform: rotate(0deg); }
+  7% { transform: rotate(16deg); }
+  14% { transform: rotate(-15deg); }
+  21% { transform: rotate(12deg); }
+  28% { transform: rotate(-10deg); }
+  35% { transform: rotate(6deg); }
+  42% { transform: rotate(0deg); }
+}
+.bell-shaking {
+  animation: bellShakeLoop2s 2s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+/* Nút chuông thông báo trên Navbar cân đối giữa dòng cùng các nút khác */
+.notif-bell-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  flex-shrink: 0;
+}
+.notif-count-above {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 17px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 16px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.45);
+  pointer-events: none;
+  z-index: 2;
+}
 
 .btn-kp {
   border: none; border-radius: 12px; padding: 0 13px;
@@ -183,33 +491,51 @@ input[type="checkbox"] {
   font-size: 12.5px; font-weight: 700; cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   white-space: nowrap; line-height: 1;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease,
+              background var(--theme-speed) ease,
+              color var(--theme-speed) ease;
 }
 .btn-kp:active { transform: scale(0.96); }
 
-/* Hiệu ứng ẩn/hiện mượt mà cho cụm nút sửa hàng loạt */
-.bulk-edit-toggle-btn {
-  opacity: 0;
-  transform: translateX(-8px) scale(0.95);
-  pointer-events: none;
-  max-width: 0;
-  padding: 0;
-  overflow: hidden;
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-              max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-              padding 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+/* Nền phía sau cụm nút trong mờ giống nền navbar với hiệu ứng ẩn/hiện chậm rãi */
+.sec-actions-glass-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 16px;
+  z-index: 1;
 }
-.bulk-edit-toggle-btn.show-bulk-edit {
+.sec-actions-glass-wrap > .btn-kp {
+  position: relative;
+  z-index: 2;
+}
+.liquid-glass-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--nav-drawer-glass);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+              background var(--theme-speed) ease,
+              border-color var(--theme-speed) ease,
+              box-shadow var(--theme-speed) ease;
+}
+.liquid-glass-backdrop.active {
   opacity: 1;
-  transform: translateX(0) scale(1);
-  pointer-events: auto;
-  max-width: 240px;
-  padding: 0 13px;
 }
 
 .kp-navbar .nav-actions {
-  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  display: flex; align-items: center; align-self: center; gap: 8px; flex-shrink: 0;
 }
 .kp-navbar .btn-kp.btn-github {
   height: 38px;
@@ -231,13 +557,12 @@ input[type="checkbox"] {
   .kp-navbar { padding: 0 10px; gap: 6px; }
   .nav-brand span { font-size: 15.5px; }
   .kp-navbar .nav-actions { gap: 6px; }
-  .kp-navbar .btn-kp.btn-github { min-width: auto; padding: 0 10px; font-size: 12px; }
 }
 
-.btn-primary { background: linear-gradient(135deg, #007aff, #0056d6); color: #fff; }
+.btn-primary { background: linear-gradient(135deg, var(--accent), #0056d6); color: #fff; box-shadow: 0 4px 14px var(--accent-glow); }
 .btn-success { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
-.btn-github { background: linear-gradient(135deg, #15803d, #166534); color: #ffffff; border: 1px solid rgba(255,255,255,0.28); }
 .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
+.btn-github { background: linear-gradient(135deg, #15803d, #166534); color: #ffffff; border: 1px solid rgba(255,255,255,0.28); }
 .btn-glass { background: rgba(255,255,255,0.25); color: var(--text-main); border: 1px solid var(--glass-border); }
 .btn-clear-logs-red {
   background: linear-gradient(135deg, #dc2626, #b91c1c);
@@ -290,6 +615,7 @@ html.dark .btn-menu-section {
   background: rgba(255, 255, 255, 0.24);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.35);
+  transition: background var(--theme-speed) ease, color var(--theme-speed) ease, border-color var(--theme-speed) ease;
 }
 html.dark .menu-sec-badge {
   background: rgba(15, 23, 42, 0.42);
@@ -297,24 +623,17 @@ html.dark .menu-sec-badge {
   border: 1px solid rgba(224, 242, 254, 0.4);
 }
 
-/* Màu nền nút sửa & sửa hàng loạt màu xanh lá đậm, chữ và icon màu trắng */
-.btn-edit-highlight {
-  background: linear-gradient(135deg, #15803d, #166534);
+.btn-card-slide {
+  background: linear-gradient(135deg, #8b5cf6, #7c3aed);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  box-shadow: 0 3px 12px rgba(21, 128, 61, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 3px 10px rgba(124, 58, 237, 0.28);
 }
-.btn-edit-highlight i {
+html.dark .btn-card-slide {
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
   color: #ffffff;
-}
-html.dark .btn-edit-highlight {
-  background: linear-gradient(135deg, #16a34a, #15803d);
-  color: #ffffff;
-  border: 1px solid rgba(220, 252, 231, 0.45);
-  box-shadow: 0 4px 16px rgba(22, 163, 74, 0.42);
-}
-html.dark .btn-edit-highlight i {
-  color: #ffffff;
+  border: 1px solid rgba(243, 232, 255, 0.35);
+  box-shadow: 0 3px 12px rgba(168, 85, 247, 0.32);
 }
 
 .btn-cancel-highlight {
@@ -326,7 +645,7 @@ html.dark .btn-edit-highlight i {
 html.dark .btn-cancel-highlight {
   background: linear-gradient(135deg, #fb923c, #ea580c);
   color: #ffffff;
-  border: 1px solid rgba(255, 237, 213, 0.35);
+  border: 1px solid rgba(237, 213, 213, 0.35);
   box-shadow: 0 3px 12px rgba(251, 146, 60, 0.32);
 }
 
@@ -354,92 +673,212 @@ html.dark .btn-paste-highlight {
   border: 1px solid rgba(209, 250, 229, 0.4);
 }
 
-/* Nút Chỉnh Slide, Card trong menu & nút Chỉnh Card & Slide nổi bật trên cả nền sáng và nền tối */
-.btn-card-slide {
-  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+.btn-edit-highlight {
+  background: linear-gradient(135deg, #16a34a, #15803d);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 2px 8px rgba(21, 128, 61, 0.28);
 }
-html.dark .btn-card-slide {
-  background: linear-gradient(135deg, #a855f7, #7e22ce);
-  color: #ffffff;
-  border: 1px solid rgba(243, 232, 255, 0.35);
-  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.36);
+html.dark .btn-edit-highlight {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #052e16;
+  border: 1px solid rgba(220, 252, 231, 0.42);
+  box-shadow: 0 2px 10px rgba(34, 197, 94, 0.32);
+}
+
+/* Hiệu ứng xuất hiện/ẩn đi chậm rãi cho nút Sửa hàng loạt */
+.bulk-edit-toggle-btn {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.96);
+  pointer-events: none;
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.2s ease;
+}
+.bulk-edit-toggle-btn.show-bulk-edit {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
 }
 
 /* Giữ vị trí cố định không giật trang khi 2 nút inline mờ dần sang cụm nổi */
 .sec-action-reveal {
   opacity: 1;
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .sec-action-reveal.faded-out {
   opacity: 0;
   pointer-events: none;
 }
 
-/* Cụm nút nổi bên dưới phải navbar khi cuộn chạm tới dòng chọn tất cả */
+/* Nền bao trọn bên dưới phải navbar: trong mờ giống navbar, hiệu ứng ẩn/hiện chậm rãi */
 .floating-sec-actions {
   position: fixed;
-  top: 79px; /* 64px navbar + 15px */
-  right: 14px;
+  top: 78px;
+  right: 12px;
   z-index: 990;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 16px;
+  align-items: stretch;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 20px;
+  background: var(--nav-drawer-glass);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
   opacity: 0;
   pointer-events: none;
-  transform: translateY(-6px);
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(-12px) scale(0.98);
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+              background var(--theme-speed) ease,
+              border-color var(--theme-speed) ease,
+              box-shadow var(--theme-speed) ease;
 }
 .floating-sec-actions.visible {
   opacity: 1;
   pointer-events: auto;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 .floating-sec-main-row {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
+  width: 100%;
+  flex-wrap: nowrap;
 }
 .floating-sec-bulk-row {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 8px;
+  width: 100%;
   max-height: 0;
   opacity: 0;
+  margin-top: -10px;
   overflow: hidden;
   pointer-events: none;
-  transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: max-height 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+              margin-top 1.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .floating-sec-bulk-row.active {
   max-height: 46px;
   opacity: 1;
+  margin-top: 0;
   pointer-events: auto;
 }
+.floating-sec-bulk-row .btn-kp {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 8px;
+  font-size: 12px;
+}
 
-/* Drawer Menu Admin */
+/* Khung tìm kiếm khi nằm trong nền bao trọn có chiều dài cố định khớp đúng 2 nút chuẩn */
+.sec-search-box.docked-in-floating {
+  margin-bottom: 0;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.sec-search-box.docked-in-floating input {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Nút nổi cuộn lên đầu trang */
+.scroll-top-btn {
+  position: fixed;
+  right: 16px;
+  bottom: 20px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  z-index: 995;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease,
+              transform 0.3s ease,
+              background var(--theme-speed) ease,
+              border-color var(--theme-speed) ease,
+              color var(--theme-speed) ease;
+}
+.scroll-top-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+@media (min-width: 960px) {
+  .scroll-top-btn {
+    right: 22px;
+    bottom: 22px;
+  }
+}
+
+/* Drawer / Sidebar Menu Admin — hiệu ứng liquid glass trong mờ nhìn xuyên qua nội dung bên dưới */
 .backdrop-overlay {
-  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(4px); z-index: 1100; opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.25);
+  backdrop-filter: blur(3px); z-index: 1100; opacity: 0; pointer-events: none;
+  transition: opacity 0.35s ease, background var(--theme-speed) ease;
 }
 .backdrop-overlay.show { opacity: 1; pointer-events: auto; }
 .kp-drawer {
   position: fixed; top: 5px; bottom: 5px; left: 5px; width: min(320px, calc(100vw - 24px));
   border-radius: 22px; z-index: 1150; display: flex; flex-direction: column; overflow: hidden;
-  transform: translateX(calc(-100% - 20px)); transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--nav-drawer-glass);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  transform: translateX(calc(-100% - 20px));
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              background var(--theme-speed) ease,
+              border-color var(--theme-speed) ease,
+              box-shadow var(--theme-speed) ease,
+              color var(--theme-speed) ease;
 }
-.kp-drawer.open { transform: translateX(0); }
+.kp-drawer .drawer-header-box {
+  background: var(--nav-drawer-header-glass);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+}
+.kp-drawer .drawer-header-box,
+.kp-drawer .drawer-body-box,
+.kp-drawer .drawer-sec-heading,
+.kp-drawer .drawer-footer-copy {
+  transition: border-color var(--theme-speed) ease,
+              color var(--theme-speed) ease,
+              background var(--theme-speed) ease;
+}
+.kp-drawer.open {
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: min(320px, calc(100vw - 24px));
+  height: auto;
+  max-height: none;
+  padding: 0;
+  border-radius: 22px;
+  transform: translateX(0);
+}
 
 .drawer-dash-btn {
   width: 100%; height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px;
   border-radius: 14px; background: rgba(0,122,255,0.14); color: var(--accent);
   font-weight: 800; font-size: 14.5px; border: 1px solid var(--glass-border);
   cursor: pointer; margin-bottom: 10px;
+  transition: background var(--theme-speed) ease,
+              border-color var(--theme-speed) ease,
+              color var(--theme-speed) ease;
+}
+html.dark .drawer-dash-btn {
+  background: rgba(56, 189, 248, 0.16);
 }
 
 /* Main Admin Container */
@@ -461,11 +900,16 @@ html.dark .btn-card-slide {
   border-radius: 14px;
   padding: 6px 10px;
   margin-bottom: 12px;
+  transition: background var(--theme-speed) ease,
+              border-color var(--theme-speed) ease,
+              box-shadow var(--theme-speed) ease,
+              color var(--theme-speed) ease;
 }
 .sec-search-box i.fa-magnifying-glass {
   color: var(--accent);
   font-size: 14px;
   flex-shrink: 0;
+  transition: color var(--theme-speed) ease;
 }
 .sec-search-box input {
   flex: 1;
@@ -476,17 +920,20 @@ html.dark .btn-card-slide {
   outline: none;
   height: 32px;
   font-family: inherit;
+  transition: color var(--theme-speed) ease;
 }
 
 /* Bộ chọn số cột Grid */
 .grid-selector-group {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 5px;
   padding: 4px;
   border-radius: 12px;
   background: rgba(148, 163, 184, 0.16);
   border: 1px solid var(--glass-border);
+  transition: background var(--theme-speed) ease, border-color var(--theme-speed) ease;
 }
 .grid-col-btn {
   height: 28px;
@@ -519,7 +966,7 @@ html.dark .grid-col-btn.active {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 .dashboard-counters-grid.cols-1 {
   grid-template-columns: minmax(0, 1fr);
@@ -595,6 +1042,471 @@ html.dark .grid-col-btn.active {
   }
 }
 
+/* Bố cục chia đôi trên PC: Slide Hero 50% bên trái, bên phải là Biểu đồ cột + Biểu đồ tròn */
+.dashboard-hero-charts-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 18px;
+}
+@media (min-width: 960px) {
+  .dashboard-hero-charts-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+}
+.hero-latest-section {
+  border-radius: 20px;
+  padding: 16px;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+.hero-latest-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.hero-controls-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.hero-mini-btn {
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.24);
+  color: var(--text-main);
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+.hero-mini-btn.active-play {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  border-color: transparent;
+}
+.hero-mini-btn.paused-play {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  color: #ffffff;
+  border-color: transparent;
+}
+.hero-speed-select {
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-input);
+  color: var(--text-main);
+  font-size: 11.5px !important;
+  font-weight: 800;
+  padding: 0 8px;
+  cursor: pointer;
+  outline: none;
+  transition: background var(--theme-speed) ease, color var(--theme-speed) ease, border-color var(--theme-speed) ease;
+}
+
+.hero-slide-viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+.hero-slide-viewport:active {
+  cursor: grabbing;
+}
+.hero-slide-track {
+  display: flex;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.hero-slide-track.dragging {
+  transition: none;
+}
+.hero-slide-item {
+  flex: 0 0 100%;
+  min-width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--item-card-bg);
+  border: 1px solid var(--item-card-border);
+  cursor: pointer;
+  transition: background var(--theme-speed) ease, border-color var(--theme-speed) ease;
+}
+@media (min-width: 640px) {
+  .hero-slide-item {
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: center;
+  }
+}
+@media (min-width: 960px) {
+  .hero-slide-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 1240px) {
+  .hero-slide-item {
+    grid-template-columns: 185px minmax(0, 1fr);
+  }
+}
+.hero-slide-banner {
+  width: 100%;
+  height: 150px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: rgba(148, 163, 184, 0.16);
+  pointer-events: none;
+}
+.hero-slide-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.hero-slide-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background: rgba(148, 163, 184, 0.45);
+  transition: width 0.25s ease, background 0.25s ease;
+}
+.hero-slide-dot.active {
+  width: 22px;
+  background: var(--accent);
+}
+
+.right-charts-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Lưới biểu đồ Progressbar bên dưới */
+.charts-grid-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.chart-panel-card {
+  border-radius: 20px;
+  padding: 16px;
+  min-width: 0;
+}
+.chart-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.chart-tabs-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 11px;
+  background: rgba(148, 163, 184, 0.16);
+  border: 1px solid var(--glass-border);
+  transition: background var(--theme-speed) ease, border-color var(--theme-speed) ease;
+}
+.chart-tab-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-sub);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.chart-tab-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+html.dark .chart-tab-btn.active {
+  color: #071324;
+}
+
+/* Biểu đồ cột: hiển thị 5 biểu đồ/lần, nhiều hơn lướt ngang để xem thêm */
+.bar-chart-wrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 10px;
+  height: 175px;
+  padding: 10px 6px 6px;
+  border-bottom: 1px solid var(--glass-border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  transition: border-color var(--theme-speed) ease;
+}
+.bar-col-item {
+  flex: 0 0 calc((100% - 40px) / 5);
+  min-width: calc((100% - 40px) / 5);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  scroll-snap-align: start;
+}
+.bar-col-val {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--accent);
+  transition: color var(--theme-speed) ease;
+}
+.bar-col-track {
+  width: 100%;
+  max-width: 36px;
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(148, 163, 184, 0.12);
+  border-radius: 10px;
+  padding: 2px;
+}
+.bar-col-fill {
+  width: 100%;
+  height: 0%;
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--accent), #2563eb);
+}
+.bar-col-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-sub);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* Biểu đồ tròn */
+.donut-chart-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.donut-ring {
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px var(--glass-border);
+}
+.donut-ring::after {
+  content: "";
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--glass-bg-strong);
+  position: relative;
+  z-index: 1;
+  transition: background var(--theme-speed) ease;
+}
+.donut-center-text {
+  position: absolute;
+  z-index: 2;
+  text-align: center;
+  line-height: 1.2;
+}
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 150px;
+}
+.donut-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.donut-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+/* Biểu đồ Progressbar */
+.progress-list-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  .progress-list-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.progress-stat-row {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--item-card-bg);
+  border: 1px solid var(--item-card-border);
+  transition: background var(--theme-speed) ease, border-color var(--theme-speed) ease;
+}
+.progress-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.progress-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+}
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* Danh sách thông báo hiển thị đúng 6 mục mỗi lần, dài hơn tự động cuộn dọc */
+.notifications-scroll-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 408px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 2px;
+}
+
+/* Mục thông báo kiểu App Store: ấn giữ hoặc lướt trái/phải đều trượt lộ nút Xóa đỏ bo tròn bên cạnh */
+.notif-swipe-card {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-height: 60px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid var(--glass-border);
+  overflow: hidden;
+  transition: opacity 0.25s ease, transform 0.25s ease, max-height 0.25s ease, margin 0.25s ease, padding 0.25s ease, background var(--theme-speed) ease;
+  max-height: 150px;
+}
+.notif-swipe-card.removing {
+  opacity: 0;
+  transform: translateX(24px) scale(0.96);
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: -8px;
+}
+.notif-swipe-main {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: var(--glass-bg-strong);
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background var(--theme-speed) ease;
+  will-change: transform;
+}
+.notif-swipe-main:active {
+  cursor: grabbing;
+}
+.notif-swipe-main.dragging {
+  transition: none;
+}
+.notif-swipe-card.swipe-left .notif-swipe-main {
+  transform: translateX(-76px);
+}
+.notif-swipe-card.swipe-right .notif-swipe-main {
+  transform: translateX(76px);
+}
+
+.notif-side-delete-btn {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  width: 64px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ff3b30, #dc2626);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.35);
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+.notif-side-delete-btn.right-side {
+  right: 6px;
+}
+.notif-side-delete-btn.left-side {
+  left: 6px;
+}
+.notif-swipe-card.swipe-left .notif-side-delete-btn.right-side,
+.notif-swipe-card.swipe-right .notif-side-delete-btn.left-side {
+  opacity: 1;
+  pointer-events: auto;
+}
+.notif-side-delete-btn:active {
+  transform: scale(0.95);
+}
+
 /* Hiệu ứng xóa từng mục nhật ký lần lượt */
 .log-entry-item {
   padding: 9px 12px;
@@ -603,9 +1515,10 @@ html.dark .grid-col-btn.active {
   font-size: 13px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 10px;
-  transition: opacity 0.25s ease, transform 0.25s ease, max-height 0.25s ease, margin 0.25s ease, padding 0.25s ease;
-  max-height: 80px;
+  transition: opacity 0.25s ease, transform 0.25s ease, max-height 0.25s ease, margin 0.25s ease, padding 0.25s ease, background var(--theme-speed) ease;
+  max-height: 110px;
   overflow: hidden;
 }
 .log-entry-item.removing {
@@ -617,7 +1530,7 @@ html.dark .grid-col-btn.active {
   margin-top: -8px;
 }
 
-/* Bộ đếm Dashboard: phóng to hơn 5px kèm màu đỏ giữ im 3s khi đếm xong */
+/* Bộ đếm Dashboard: phóng to hơn 5px kèm màu đỏ khi đếm xong */
 .counter-value {
   font-size: 32px;
   font-weight: 900;
@@ -626,7 +1539,7 @@ html.dark .grid-col-btn.active {
   display: inline-block;
 }
 .counter-value.finished-pop {
-  font-size: 37px !important; /* Phóng to hơn 5px */
+  font-size: 37px !important;
   color: #ff2d55 !important;
 }
 
@@ -639,7 +1552,7 @@ html.dark .grid-col-btn.active {
   gap: 8px;
   margin-bottom: 6px;
 }
-.field-hint { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); flex: 1; }
+.field-hint { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); flex: 1; transition: color var(--theme-speed) ease; }
 .field-inline-tools {
   display: inline-flex;
   align-items: center;
@@ -669,6 +1582,7 @@ html.dark .grid-col-btn.active {
   display: flex;
   align-items: center;
   gap: 8px;
+  transition: background var(--theme-speed) ease, border-color var(--theme-speed) ease, box-shadow var(--theme-speed) ease;
 }
 .pat-input-wrap input {
   flex: 1;
@@ -679,6 +1593,7 @@ html.dark .grid-col-btn.active {
   color: var(--text-main);
   outline: none;
   font-family: inherit;
+  transition: color var(--theme-speed) ease;
 }
 .pat-action-btn {
   width: 38px;
@@ -703,6 +1618,7 @@ html.dark .grid-col-btn.active {
   padding: 8px 26px 8px 12px;
   display: flex;
   align-items: flex-start;
+  transition: background var(--theme-speed) ease, border-color var(--theme-speed) ease, box-shadow var(--theme-speed) ease;
 }
 .bright-field-box textarea, .bright-field-box input, .bright-field-box select {
   width: 100%;
@@ -714,6 +1630,7 @@ html.dark .grid-col-btn.active {
   font-family: inherit;
   line-height: 1.45;
   overflow: hidden;
+  transition: color var(--theme-speed) ease;
 }
 /* Nút giữ kéo giãn ô nhập dữ liệu ở mép dưới phải */
 .resize-grip-handle {
@@ -742,13 +1659,18 @@ html.dark .grid-col-btn.active {
 .kp-modal-box {
   width: min(760px, 100%); max-height: 92vh; border-radius: 24px;
   display: flex; flex-direction: column; overflow: hidden;
-  transform: translateY(20px) scale(0.96); transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(20px) scale(0.96);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              background var(--theme-speed) ease,
+              border-color var(--theme-speed) ease,
+              box-shadow var(--theme-speed) ease;
 }
 .kp-modal-backdrop.open .kp-modal-box { transform: translateY(0) scale(1); }
 
 .modal-fixed-header {
   padding: 14px 18px; border-bottom: 1px solid var(--glass-border);
   display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
+  transition: border-color var(--theme-speed) ease;
 }
 .modal-scroll-content {
   padding: 18px; overflow-y: auto; flex: 1;
@@ -757,6 +1679,22 @@ html.dark .grid-col-btn.active {
   padding: 12px 18px; border-top: 1px solid var(--glass-border);
   background: var(--glass-bg-strong);
   display: flex; justify-content: flex-end; gap: 10px; flex-shrink: 0;
+  transition: background var(--theme-speed) ease, border-color var(--theme-speed) ease;
+}
+
+/* Footer bản quyền bỏ nền, dùng trực tiếp nền trang phía sau */
+.transparent-footer {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 14px;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  margin-top: 24px;
+  transition: color var(--theme-speed) ease;
 }
 
 .clamp-1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -767,36 +1705,89 @@ html.dark .grid-col-btn.active {
 
 <div class="page-bg-layer"></div>
 
+<!-- Màn hình bắt buộc nhập Pass PAT khi truy cập trang Admin -->
+<div id="adminPatGate" class="auth-gate-overlay">
+  <div class="auth-gate-card liquid-glass-strong">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
+      <img src="CydiaIcon.png" onerror="this.src='https://placehold.co/64x64/007aff/fff?text=KP'" style="width:36px;height:36px;border-radius:10px;">
+      <div>
+        <h3 style="margin:0;font-size:17px;">Xác thực quyền truy cập Admin</h3>
+        <div style="font-size:12px;color:var(--text-muted);">Phiên đăng nhập có hiệu lực trong 30 phút</div>
+      </div>
+    </div>
+
+    <div id="gateAlertBox" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(239,68,68,0.14);border:1px solid rgba(239,68,68,0.4);color:#ef4444;font-size:12.5px;font-weight:700;"></div>
+
+    <div class="field-group" style="margin-bottom:10px;">
+      <label class="field-hint" style="margin-bottom:6px;">Nhập Pass PAT (GitHub Personal Access Token):</label>
+      <div class="pat-input-wrap">
+        <input type="password" id="gatePatInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off">
+        <button type="button" class="pat-action-btn btn-clear-highlight" title="Xóa nhanh" onclick="document.getElementById('gatePatInput').value='';"><i class="fa-solid fa-xmark"></i></button>
+        <button type="button" class="pat-action-btn btn-paste-highlight" title="Dán" onclick="pasteToField('gatePatInput')"><i class="fa-solid fa-paste"></i></button>
+      </div>
+    </div>
+
+    <div id="gateStatusMsg" style="font-size:12.5px;color:var(--text-sub);min-height:18px;margin-bottom:14px;"></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <a href="index.html" class="btn-kp btn-glass" style="text-decoration:none;"><i class="fa-solid fa-house"></i> Trang Chủ</a>
+      <button type="button" id="btnVerifyGatePat" class="btn-kp btn-primary" onclick="submitAdminGatePat()">
+        <i class="fa-solid fa-key"></i> Xác nhận & Vào Admin
+      </button>
+    </div>
+  </div>
+</div>
+
 <!-- Navbar Admin -->
 <header id="adminNavbar" class="kp-navbar liquid-glass">
   <div style="display:flex; align-items:center; gap:9px; min-width:0;">
-    <button class="icon-btn" onclick="openAdminDrawer()" aria-label="Mở menu"><i class="fa-solid fa-bars" style="color:var(--accent);"></i></button>
+    <button id="navMenuOpenBtn" class="icon-btn" onclick="openAdminDrawer()" aria-label="Mở menu"><i class="fa-solid fa-bars" style="color:var(--accent);"></i></button>
     <div class="nav-brand" onclick="switchAdminView('dashboard')" title="Về trang Dashboard">
       <img src="CydiaIcon.png" onerror="this.src='https://placehold.co/64x64/007aff/fff?text=KP'">
       <span>KPazz <small>Admin</small></span>
     </div>
+
+    <!-- Nút Dashboard và nút chỉnh cấu hình Slide, Card trên PC bên phải chữ Admin -->
+    <div class="pc-brand-quick-btns">
+      <button type="button" id="pcQuickDashBtn" class="pc-quick-nav-btn active-dash" onclick="switchAdminView('dashboard')" title="Dashboard">
+        <i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span>
+      </button>
+      <button type="button" id="pcQuickSetupBtn" class="pc-quick-nav-btn cfg-btn" onclick="switchAdminView('setup')" title="Cấu hình Slide, Card">
+        <i class="fa-solid fa-sliders"></i> <span>Cấu hình Slide, Card</span>
+      </button>
+    </div>
   </div>
+
+  <!-- Danh sách tên các chuyên mục Tabs trên Navbar của PC -->
+  <nav id="pcNavbarTabs" class="pc-nav-tabs-strip" aria-label="Chuyên mục Tabs"></nav>
 
   <div class="nav-actions">
     <button class="btn-kp btn-github" onclick="openGithubPushModal()" title="Đẩy toàn bộ dữ liệu Tabs lên GitHub Repo">
-      <i class="fa-brands fa-github"></i> <span id="ghPushBtnLabel">Đẩy lên server 0</span>
+      <i class="fa-brands fa-github"></i> <span class="gh-btn-text">Đẩy lên server</span> <span class="gh-mobile-upload-label">Tải Lên</span> <span id="ghPushBtnCount" class="gh-count-pill">0</span>
     </button>
+    <div class="notif-bell-wrap">
+      <span class="notif-count-above" id="notifBellCount">0</span>
+      <button type="button" id="notifBellBtn" class="icon-btn" onclick="openNotificationsModal()" title="Thông báo & Trạng thái" aria-label="Thông báo">
+        <i id="notifBellIcon" class="fa-solid fa-bell" style="color:#f59e0b;"></i>
+      </button>
+    </div>
     <a href="index.html" class="btn-kp btn-primary btn-home-icon" style="text-decoration:none;" title="Trang Chủ" aria-label="Trang Chủ">
       <i class="fa-solid fa-house"></i>
     </a>
   </div>
 </header>
 
-<!-- Cụm nút nổi bên dưới phải navbar khi cuộn chạm tới dòng chọn tất cả -->
-<div id="floatingSecActions" class="floating-sec-actions liquid-glass-strong">
-  <div class="floating-sec-main-row">
-    <button class="btn-kp btn-card-slide" onclick="openSectionConfigModal()">
+<!-- Nền bao trọn bên dưới phải navbar: trong mờ giống navbar, 2 nút trên làm chuẩn chiều dài cố định -->
+<div id="floatingSecActions" class="floating-sec-actions">
+  <div class="floating-sec-main-row" id="floatingSecMainRow">
+    <button id="floatingCardSlideBtn" class="btn-kp btn-card-slide" onclick="openSectionConfigModal()">
       <i class="fa-solid fa-wand-magic-sparkles"></i> Chỉnh Card & Slide
     </button>
-    <button class="btn-kp btn-primary" onclick="openItemEditorModal(null)">
+    <button id="floatingAddItemBtn" class="btn-kp btn-primary" onclick="openItemEditorModal(null)">
       <i class="fa-solid fa-plus"></i> Thêm mới nội dung
     </button>
   </div>
+  <div id="floatingSearchSlot" style="width:100%; min-width:0;"></div>
   <div id="floatingSecBulkRow" class="floating-sec-bulk-row">
     <button class="btn-kp btn-danger bulk-edit-toggle-btn" id="floatingBtnBulkDelete" onclick="bulkDeleteSelected()">
       <i class="fa-solid fa-trash-can"></i> Xóa đã chọn (<span id="floatingSelectedCount">0</span>)
@@ -807,32 +1798,37 @@ html.dark .grid-col-btn.active {
   </div>
 </div>
 
-<!-- Drawer Menu Admin -->
+<!-- Nút nổi cuộn lên đầu trang -->
+<button id="scrollTopBtn" type="button" class="icon-btn liquid-glass-strong scroll-top-btn" onclick="scrollToTopSmooth()" title="Cuộn lên đầu trang" aria-label="Cuộn lên đầu trang">
+  <i class="fa-solid fa-arrow-up" style="color:var(--accent);"></i>
+</button>
+
+<!-- Drawer / Sidebar Menu Admin -->
 <div class="backdrop-overlay" id="adminMenuBackdrop" onclick="closeAdminDrawer()"></div>
 <aside id="adminDrawer" class="kp-drawer liquid-glass-strong">
-  <div style="padding:14px; border-bottom:1px solid var(--glass-border); display:flex; align-items:center; justify-content:space-between;">
+  <div class="drawer-header-box" style="padding:14px; border-bottom:1px solid var(--glass-border); display:flex; align-items:center; justify-content:space-between;">
     <div class="nav-brand" onclick="toggleThemeSlow4s()" title="Bấm đổi giao diện Sáng/Tối 4s">
       <img src="CydiaIcon.png" onerror="this.src='https://placehold.co/64x64/007aff/fff?text=KP'">
       <span>KPazz <small>Admin</small></span>
     </div>
-    <button class="icon-btn" onclick="closeAdminDrawer()"><i class="fa-solid fa-xmark"></i></button>
+    <button class="icon-btn drawer-close-btn" onclick="closeAdminDrawer()"><i class="fa-solid fa-xmark"></i></button>
   </div>
 
-  <div style="padding:14px; overflow-y:auto; flex:1; display:flex; flex-direction:column;">
+  <div class="drawer-body-box" style="padding:14px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:10px;">
     <!-- Nút Dashboard -->
-    <button class="drawer-dash-btn" onclick="switchAdminView('dashboard'); closeAdminDrawer();">
-      <i class="fa-solid fa-chart-pie"></i> Dashboard
+    <button class="drawer-dash-btn" onclick="switchAdminView('dashboard'); closeAdminDrawer();" title="Dashboard">
+      <i class="fa-solid fa-chart-pie"></i> <span class="drawer-dash-label">Dashboard</span>
     </button>
 
     <!-- Nút chỉnh Slide, Card ngay bên dưới nút Dashboard -->
-    <button class="btn-kp btn-card-slide" style="width:100%; justify-content:flex-start; margin-bottom:44px;" onclick="switchAdminView('setup'); closeAdminDrawer();">
-      <i class="fa-solid fa-sliders"></i> Cấu hình Slide, Card & Thứ tự
+    <button class="btn-kp btn-card-slide drawer-setup-btn" style="width:100%; justify-content:flex-start; margin-bottom:36px;" onclick="switchAdminView('setup'); closeAdminDrawer();" title="Cấu hình Slide, Card & Thứ tự">
+      <i class="fa-solid fa-sliders"></i> <span class="drawer-setup-label">Cấu hình Slide, Card & Thứ tự</span>
     </button>
 
-    <div style="font-size:11.5px; font-weight:700; color:var(--text-muted); margin-bottom:8px; text-transform:uppercase;">Quản lý chuyên mục Tabs</div>
-    <div id="adminMenuSections" style="display:flex; flex-direction:column; gap:6px; margin-bottom:16px;"></div>
+    <div class="drawer-sec-heading" style="font-size:11.5px; font-weight:700; color:var(--text-muted); margin-bottom:4px; text-transform:uppercase;">Quản lý chuyên mục Tabs</div>
+    <div id="adminMenuSections" style="display:flex; flex-direction:column; gap:10px; margin-bottom:16px;"></div>
 
-    <div style="margin-top:auto; padding-top:14px; border-top:1px solid var(--glass-border); text-align:center; font-size:12px; color:var(--text-muted);">
+    <div class="drawer-footer-copy" style="margin-top:auto; padding-top:14px; border-top:1px solid var(--glass-border); text-align:center; font-size:12px; color:var(--text-muted);">
       Bản quyền KPazz Admin @<span class="auto-year"></span>
     </div>
   </div>
@@ -855,8 +1851,51 @@ html.dark .grid-col-btn.active {
       </div>
     </div>
 
-    <!-- Bộ đếm số lượng nội dung các Section (chạy từ 0 -> tổng số, phóng to +5px màu đỏ 3s) -->
+    <!-- Bộ đếm số lượng nội dung các Section (chạy từ 0 -> vượt đỉnh rồi tụt về tổng số trong 1.5s) -->
     <div id="dashboardCountersGrid" class="dashboard-counters-grid cols-3"></div>
+
+    <!-- Chia đôi trên PC: 50% bên trái là Slide Hero mới nhất, 50% bên phải là Biểu đồ cột + Biểu đồ tròn -->
+    <div class="dashboard-hero-charts-split">
+      <!-- Slide Hero bên trái: hiển thị tối đa 6 nội dung mới nhất theo thứ tự thêm mới nhất trước -->
+      <div id="latestHeroSlidePanel" class="liquid-glass hero-latest-section"></div>
+
+      <!-- Cột phải: Biểu đồ cột (Tuần/Tháng/Năm) + Biểu đồ tròn (Ngày/Tháng/Năm) -->
+      <div class="right-charts-column">
+        <div id="barChartCardPanel" class="liquid-glass chart-panel-card">
+          <div class="chart-panel-head">
+            <h3 style="margin:0; font-size:15.5px;"><i class="fa-solid fa-chart-column" style="color:var(--accent);"></i> Nội dung giữa các mục JSON</h3>
+            <div class="chart-tabs-group" id="barPeriodTabs">
+              <button type="button" class="chart-tab-btn active" data-period="week" onclick="setBarChartPeriod('week')">Tuần</button>
+              <button type="button" class="chart-tab-btn" data-period="month" onclick="setBarChartPeriod('month')">Tháng</button>
+              <button type="button" class="chart-tab-btn" data-period="year" onclick="setBarChartPeriod('year')">Năm</button>
+            </div>
+          </div>
+          <div id="barChartContainer"></div>
+        </div>
+
+        <div id="pieChartCardPanel" class="liquid-glass chart-panel-card">
+          <div class="chart-panel-head">
+            <h3 style="margin:0; font-size:15.5px;"><i class="fa-solid fa-chart-pie" style="color:#a855f7;"></i> Cập nhật so sánh Ngày / Tháng / Năm</h3>
+            <div class="chart-tabs-group" id="piePeriodTabs">
+              <button type="button" class="chart-tab-btn active" data-pie="day" onclick="setPieChartPeriod('day')">Ngày</button>
+              <button type="button" class="chart-tab-btn" data-pie="month" onclick="setPieChartPeriod('month')">Tháng</button>
+              <button type="button" class="chart-tab-btn" data-pie="year" onclick="setPieChartPeriod('year')">Năm</button>
+            </div>
+          </div>
+          <div id="pieChartContainer"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Biểu đồ Progressbar số lượng Ảnh, HTML, JSON, File trong từng thư mục -->
+    <div class="charts-grid-layout">
+      <div id="progressChartCardPanel" class="liquid-glass chart-panel-card">
+        <div class="chart-panel-head">
+          <h3 style="margin:0; font-size:15.5px;"><i class="fa-solid fa-bars-progress" style="color:#10b981;"></i> Thống kê Ảnh, HTML, JSON & File theo từng thư mục</h3>
+        </div>
+        <div id="progressStatsContainer"></div>
+      </div>
+    </div>
 
     <!-- Lịch sử chỉnh sửa, thêm mới, xóa nội dung -->
     <div class="liquid-glass" style="border-radius:20px; padding:18px;">
@@ -878,7 +1917,8 @@ html.dark .grid-col-btn.active {
           <h2 id="mgrSectionTitle" style="margin:0; font-size:19px;"></h2>
           <span id="mgrSectionFile" style="font-size:12px; color:var(--text-muted);"></span>
         </div>
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <div class="sec-actions-glass-wrap" id="inlineMainActionsWrap">
+          <div class="liquid-glass-backdrop" id="inlineMainGlassBackdrop"></div>
           <button id="inlineCardSlideBtn" class="btn-kp btn-card-slide sec-action-reveal" onclick="openSectionConfigModal()">
             <i class="fa-solid fa-wand-magic-sparkles"></i> Chỉnh Card & Slide
           </button>
@@ -894,30 +1934,39 @@ html.dark .grid-col-btn.active {
             <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAllItems(this.checked)">
             <label for="selectAllCheckbox" style="font-size:13px; font-weight:700; cursor:pointer;">Chọn tất cả nội dung để xóa hàng loạt</label>
           </div>
-          <button class="btn-kp btn-danger bulk-edit-toggle-btn" id="btnBulkDelete" onclick="bulkDeleteSelected()">
-            <i class="fa-solid fa-trash-can"></i> Xóa đã chọn (<span id="selectedCount">0</span>)
-          </button>
-          <button id="btnBulkEditShared" class="btn-kp btn-edit-highlight bulk-edit-toggle-btn" onclick="openBulkSharedEditorModal()">
-            <i class="fa-solid fa-layer-group"></i> Sửa hàng loạt (<span id="bulkEditSelectedCount">0</span>)
-          </button>
+          <div class="sec-actions-glass-wrap" id="inlineBulkActionsWrap" style="padding:4px 6px; border-radius:14px;">
+            <div class="liquid-glass-backdrop" id="inlineBulkGlassBackdrop"></div>
+            <button class="btn-kp btn-danger bulk-edit-toggle-btn" id="btnBulkDelete" onclick="bulkDeleteSelected()">
+              <i class="fa-solid fa-trash-can"></i> Xóa đã chọn (<span id="selectedCount">0</span>)
+            </button>
+            <button id="btnBulkEditShared" class="btn-kp btn-edit-highlight bulk-edit-toggle-btn" onclick="openBulkSharedEditorModal()">
+              <i class="fa-solid fa-layer-group"></i> Sửa hàng loạt (<span id="bulkEditSelectedCount">0</span>)
+            </button>
+          </div>
         </div>
 
         <div class="grid-selector-group" id="secGridSelector">
-          <button type="button" class="grid-col-btn" data-sec-cols="1" onclick="setSectionItemsCols(1)" title="1 thẻ 1 dòng">1 dòng</button>
-          <button type="button" class="grid-col-btn active" data-sec-cols="2" onclick="setSectionItemsCols(2)" title="2 thẻ 1 dòng">2 dòng</button>
+          <button type="button" class="grid-col-btn" data-sec-cols="1" onclick="setSectionItemsCols(1)" title="1 grid">1</button>
+          <button type="button" class="grid-col-btn" data-sec-cols="2" onclick="setSectionItemsCols(2)" title="2 grid">2</button>
+          <button type="button" class="grid-col-btn sec-grid-3-6-btn" data-sec-cols="3" onclick="setSectionItemsCols(3)" title="3 grid">3</button>
+          <button type="button" class="grid-col-btn sec-grid-3-6-btn" data-sec-cols="4" onclick="setSectionItemsCols(4)" title="4 grid">4</button>
+          <button type="button" class="grid-col-btn sec-grid-3-6-btn" data-sec-cols="5" onclick="setSectionItemsCols(5)" title="5 grid">5</button>
+          <button type="button" class="grid-col-btn sec-grid-3-6-btn active" data-sec-cols="6" onclick="setSectionItemsCols(6)" title="6 grid">6</button>
         </div>
       </div>
 
       <!-- Khung tìm kiếm nội dung có trong mục ngay dưới ô chọn Grid -->
-      <div class="sec-search-box">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" id="secSearchInput" placeholder="Tìm kiếm nội dung có trong mục..." oninput="filterSectionItems(this.value)">
-        <button type="button" class="field-mini-btn btn-clear-highlight" title="Xóa từ khóa tìm kiếm" onclick="clearSectionSearch()">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+      <div id="secSearchAnchor" style="min-height:46px; margin-bottom:12px;">
+        <div class="sec-search-box" id="secSearchBox">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="secSearchInput" placeholder="Tìm kiếm nội dung có trong mục..." oninput="filterSectionItems(this.value)">
+          <button type="button" class="field-mini-btn btn-clear-highlight" title="Xóa từ khóa tìm kiếm" onclick="clearSectionSearch()">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
       </div>
 
-      <div id="mgrItemsList" class="mgr-items-grid cols-2"></div>
+      <div id="mgrItemsList" class="mgr-items-grid cols-6"></div>
     </div>
   </div>
 
@@ -934,13 +1983,40 @@ html.dark .grid-col-btn.active {
     </div>
   </div>
 
-  <footer class="liquid-glass" style="border-radius:18px; padding:14px; text-align:center; font-size:12.5px; color:var(--text-muted); margin-top:24px;">
+  <footer class="transparent-footer">
     KPazz Admin Control Panel © <span class="auto-year"></span>
   </footer>
 </main>
 
 <!-- ======================================================================
-     POPUP ĐẨY CODE LÊN SERVER GITHUB REPO (NHẬP PAT TOKEN)
+     POPUP THÔNG BÁO LỖI & TRẠNG THÁI (HIỂN THỊ ĐÚNG 6 MỤC/LẦN, CUỘN ĐỂ XEM TIẾP)
+     ====================================================================== -->
+<div class="kp-modal-backdrop" id="notificationsModal">
+  <div class="kp-modal-box liquid-glass-strong" style="width:min(540px, 100%);">
+    <div class="modal-fixed-header">
+      <h3 style="margin:0; font-size:17px;">
+        <i class="fa-solid fa-bell" style="color:#f59e0b;"></i> Thông báo & Trạng thái (<span id="notifModalCount">0</span>)
+      </h3>
+      <button class="icon-btn" onclick="closeAdminModal('notificationsModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="modal-scroll-content">
+      <div id="notificationsListBody" class="notifications-scroll-list"></div>
+    </div>
+
+    <div class="modal-fixed-footer">
+      <button type="button" class="btn-kp btn-clear-logs-red" id="btnClearNotifList" onclick="clearNotificationsSequential()">
+        <i class="fa-solid fa-trash"></i> Xóa danh sách
+      </button>
+      <button type="button" class="btn-kp btn-glass" onclick="closeAdminModal('notificationsModal')">
+        Đóng
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================
+     POPUP ĐẨY CODE LÊN SERVER GITHUB REPO (NHẬP PAT TOKEN NẾU HẾT PHIÊN)
      ====================================================================== -->
 <div class="kp-modal-backdrop" id="githubPushModal">
   <div class="kp-modal-box liquid-glass-strong" style="width:min(460px, 100%);">
@@ -953,7 +2029,8 @@ html.dark .grid-col-btn.active {
       <div style="font-size:13px; font-weight:700; color:var(--accent); margin-bottom:10px;">
         Số tệp lưu tạm sẽ đẩy lên: <span id="ghModalStagedCount">0</span>
       </div>
-      <div class="field-group" style="margin-bottom:8px;">
+      <div id="ghSessionActiveBanner" style="display:none; padding:10px 12px; border-radius:12px; background:rgba(16,185,129,0.14); border:1px solid rgba(16,185,129,0.35); color:#10b981; font-size:12.5px; font-weight:700; margin-bottom:10px;"></div>
+      <div class="field-group" id="ghPatInputGroup" style="margin-bottom:8px;">
         <label class="field-hint" style="margin-bottom:6px;">Nhập mã Personal Access Token (PAT):</label>
         <div class="pat-input-wrap">
           <input type="password" id="ghPatInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off">
@@ -1040,6 +2117,11 @@ html.dark .grid-col-btn.active {
 </div>
 
 <script>
+const isPcViewport = () => window.innerWidth >= 960;
+const CHART_ANIM_DURATION_MS = 1500;
+const SESSION_DURATION_MS = 30 * 60 * 1000;
+const AUTH_STORAGE_KEY = 'kp_admin_pat_session';
+
 const AdminState = {
   setup: null,
   sectionsData: {},
@@ -1049,19 +2131,183 @@ const AdminState = {
   tabsDirHandle: null,
   stagedFiles: JSON.parse(localStorage.getItem('kp_staged_files') || '[]'),
   logs: JSON.parse(localStorage.getItem('kp_admin_logs') || '[]'),
+  notifications: JSON.parse(localStorage.getItem('kp_admin_notifications') || '[]'),
+  bellHasUnreadShake: localStorage.getItem('kp_bell_shake') === 'true',
+  sessionPat: '',
+  sessionExpiresAt: 0,
+  sessionTimerInterval: null,
+  sessionExpiredAlerted: false,
   dashGridCols: 3,
-  secItemsCols: 2,
+  secItemsCols: isPcViewport() ? 6 : 2,
   secSearchQuery: '',
-  clearingLogs: false
+  clearingLogs: false,
+  clearingNotifications: false,
+  barPeriod: 'week',
+  piePeriod: 'day',
+  heroSlideIndex: 0,
+  heroSlideTimer: null,
+  heroResumeTimer: null,
+  heroAutoplayEnabled: true,
+  heroSpeedMs: 4500,
+  heroDragging: false,
+  heroDragStartX: 0,
+  heroDragDeltaX: 0,
+  chartAnimState: {
+    bar: { running: false, played: false, raf: null },
+    pie: { running: false, played: false, raf: null },
+    progress: { running: false, played: false, raf: null },
+    counters: { running: false, played: false, raf: null }
+  },
+  visObserver: null,
+  latestPieParams: { targetDeg1: 0, targetDeg2: 0, activeVal: 0, totalBase: 0 }
 };
 
 document.querySelectorAll('.auto-year').forEach(e => e.textContent = new Date().getFullYear());
 
+function formatRemainingTime(ms) {
+  const safeMs = Math.max(0, ms);
+  const totalSec = Math.ceil(safeMs / 1000);
+  const mins = Math.floor(totalSec / 60);
+  const secs = totalSec % 60;
+  return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+function isAuthSessionValid() {
+  return Boolean(AdminState.sessionPat && AdminState.sessionExpiresAt && Date.now() < AdminState.sessionExpiresAt);
+}
+
+function showAdminGate(alertText = '') {
+  const gate = document.getElementById('adminPatGate');
+  const alertBox = document.getElementById('gateAlertBox');
+  const statusEl = document.getElementById('gateStatusMsg');
+  const inputEl = document.getElementById('gatePatInput');
+  if (alertBox) {
+    if (alertText) {
+      alertBox.style.display = 'block';
+      alertBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${alertText}`;
+    } else {
+      alertBox.style.display = 'none';
+      alertBox.innerHTML = '';
+    }
+  }
+  if (statusEl) statusEl.innerHTML = '';
+  if (inputEl) inputEl.value = '';
+  if (gate) gate.classList.add('show');
+}
+
+function hideAdminGate() {
+  const gate = document.getElementById('adminPatGate');
+  if (gate) gate.classList.remove('show');
+}
+
+function clearAuthSession(expiredAlert = false) {
+  AdminState.sessionPat = '';
+  AdminState.sessionExpiresAt = 0;
+  localStorage.removeItem(AUTH_STORAGE_KEY);
+  if (expiredAlert && !AdminState.sessionExpiredAlerted) {
+    AdminState.sessionExpiredAlerted = true;
+    addNotificationItem('Phiên đăng nhập Admin 30 phút đã hết hạn. Vui lòng đăng nhập lại bằng Pass PAT!', 'error', true);
+    showAdminGate('Phiên đăng nhập 30 phút đã hết hạn. Vui lòng nhập lại Pass PAT để tiếp tục.');
+  } else if (!isAuthSessionValid()) {
+    showAdminGate();
+  }
+  renderNotificationsModalList();
+}
+
+async function verifyGithubPatToken(pat) {
+  const trimmed = (pat || '').trim();
+  if (!trimmed) {
+    throw new Error('Vui lòng nhập Pass PAT.');
+  }
+  const res = await fetch('https://api.github.com/user', {
+    headers: {
+      'Authorization': `Bearer ${trimmed}`,
+      'Accept': 'application/vnd.github+json'
+    }
+  });
+  if (!res.ok) {
+    throw new Error(res.status === 401 ? 'Pass PAT không hợp lệ hoặc đã hết hạn trên GitHub.' : `Lỗi xác thực GitHub (${res.status}).`);
+  }
+  const userObj = await res.json().catch(() => ({}));
+  return userObj.login || 'GitHub';
+}
+
+async function submitAdminGatePat() {
+  const inputEl = document.getElementById('gatePatInput');
+  const statusEl = document.getElementById('gateStatusMsg');
+  const btn = document.getElementById('btnVerifyGatePat');
+  const pat = (inputEl?.value || '').trim();
+
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang xác thực...';
+  statusEl.innerHTML = '<span style="color:var(--accent);font-weight:600;">Đang kiểm tra Pass PAT với GitHub...</span>';
+
+  try {
+    const loginName = await verifyGithubPatToken(pat);
+    AdminState.sessionPat = pat;
+    AdminState.sessionExpiresAt = Date.now() + SESSION_DURATION_MS;
+    AdminState.sessionExpiredAlerted = false;
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify({
+      pat: AdminState.sessionPat,
+      expiresAt: AdminState.sessionExpiresAt
+    }));
+    localStorage.setItem('kp_gh_pat', pat);
+
+    hideAdminGate();
+    addNotificationItem(`Đã xác thực Pass PAT (${loginName}). Phiên làm việc hiệu lực 30 phút.`, 'info', true);
+    renderNotificationsModalList();
+  } catch (err) {
+    statusEl.innerHTML = `<span style="color:#ef4444;font-weight:700;"><i class="fa-solid fa-circle-exclamation"></i> ${err.message}</span>`;
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-key"></i> Xác nhận & Vào Admin';
+  }
+}
+
+function initSessionWatcher() {
+  try {
+    const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.pat && Number(parsed.expiresAt) > Date.now()) {
+        AdminState.sessionPat = parsed.pat;
+        AdminState.sessionExpiresAt = Number(parsed.expiresAt);
+        AdminState.sessionExpiredAlerted = false;
+        hideAdminGate();
+      } else {
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+        showAdminGate();
+      }
+    } else {
+      showAdminGate();
+    }
+  } catch {
+    localStorage.removeItem(AUTH_STORAGE_KEY);
+    showAdminGate();
+  }
+
+  if (AdminState.sessionTimerInterval) clearInterval(AdminState.sessionTimerInterval);
+  AdminState.sessionTimerInterval = setInterval(() => {
+    if (AdminState.sessionPat && AdminState.sessionExpiresAt > 0) {
+      if (Date.now() >= AdminState.sessionExpiresAt) {
+        clearAuthSession(true);
+      } else {
+        const clockEl = document.getElementById('sessionRemainingClock');
+        if (clockEl) {
+          clockEl.textContent = formatRemainingTime(AdminState.sessionExpiresAt - Date.now());
+        }
+      }
+    }
+  }, 1000);
+}
+
+initSessionWatcher();
+
 function updateGithubPushButtonCount() {
   const count = AdminState.stagedFiles.length;
-  const labelEl = document.getElementById('ghPushBtnLabel');
-  if (labelEl) {
-    labelEl.textContent = `Đẩy lên server ${count}`;
+  const countEl = document.getElementById('ghPushBtnCount');
+  if (countEl) {
+    countEl.textContent = count;
   }
   const modalCountEl = document.getElementById('ghModalStagedCount');
   if (modalCountEl) {
@@ -1069,6 +2315,305 @@ function updateGithubPushButtonCount() {
   }
 }
 updateGithubPushButtonCount();
+
+function syncBellShakeState() {
+  const iconEl = document.getElementById('notifBellIcon');
+  if (!iconEl) return;
+  iconEl.classList.toggle('bell-shaking', Boolean(AdminState.bellHasUnreadShake && (AdminState.notifications.length > 0 || isAuthSessionValid())));
+}
+
+function setBellShake(shouldShake) {
+  AdminState.bellHasUnreadShake = Boolean(shouldShake);
+  localStorage.setItem('kp_bell_shake', AdminState.bellHasUnreadShake ? 'true' : 'false');
+  syncBellShakeState();
+}
+
+function updateNotificationBadgeCount() {
+  const sessionRowOffset = isAuthSessionValid() ? 1 : 0;
+  const count = AdminState.notifications.length + sessionRowOffset;
+  const badgeEl = document.getElementById('notifBellCount');
+  if (badgeEl) badgeEl.textContent = count;
+  const modalCountEl = document.getElementById('notifModalCount');
+  if (modalCountEl) modalCountEl.textContent = count;
+  if (AdminState.notifications.length === 0 && !isAuthSessionValid()) setBellShake(false);
+}
+
+function addNotificationItem(message, type = 'info', triggerShake = true) {
+  AdminState.notifications.unshift({
+    id: 'n_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    time: new Date().toLocaleString('vi-VN'),
+    message,
+    type
+  });
+  AdminState.notifications = AdminState.notifications.slice(0, 50);
+  localStorage.setItem('kp_admin_notifications', JSON.stringify(AdminState.notifications));
+  updateNotificationBadgeCount();
+  if (triggerShake) setBellShake(true);
+  if (document.getElementById('notificationsModal')?.classList.contains('open')) {
+    renderNotificationsModalList();
+  }
+}
+
+function deleteSingleNotificationById(notifId) {
+  const cardEl = document.querySelector(`.notif-swipe-card[data-notif-id="${CSS.escape(notifId)}"]`);
+  AdminState.notifications = AdminState.notifications.filter(n => n.id !== notifId);
+  localStorage.setItem('kp_admin_notifications', JSON.stringify(AdminState.notifications));
+  updateNotificationBadgeCount();
+
+  if (cardEl) {
+    cardEl.classList.add('removing');
+    setTimeout(() => {
+      renderNotificationsModalList();
+    }, 220);
+  } else {
+    renderNotificationsModalList();
+  }
+}
+
+function applyNotificationsSixItemCap(listEl) {
+  if (!listEl) return;
+  const cards = Array.from(listEl.children).filter(el => el.classList.contains('notif-swipe-card'));
+  if (cards.length <= 6) {
+    listEl.style.maxHeight = '';
+    return;
+  }
+  let capHeight = 0;
+  for (let i = 0; i < 6; i++) {
+    const h = cards[i].getBoundingClientRect().height || 60;
+    capHeight += h;
+    if (i < 5) capHeight += 8;
+  }
+  listEl.style.maxHeight = `${Math.ceil(capHeight)}px`;
+}
+
+function bindNotifSwipeInteractions() {
+  const cards = Array.from(document.querySelectorAll('#notificationsListBody .notif-swipe-card[data-notif-id]'));
+  cards.forEach(card => {
+    const mainRow = card.querySelector('.notif-swipe-main');
+    if (!mainRow) return;
+
+    let startX = 0;
+    let deltaX = 0;
+    let isDragging = false;
+    let longPressTimer = null;
+    let longPressTriggered = false;
+    let swipedOpenSide = null;
+
+    const closeOtherCards = () => {
+      document.querySelectorAll('#notificationsListBody .notif-swipe-card').forEach(other => {
+        if (other !== card) {
+          other.classList.remove('swipe-left', 'swipe-right');
+          const m = other.querySelector('.notif-swipe-main');
+          if (m) m.style.transform = '';
+        }
+      });
+    };
+
+    const clearLongPress = () => {
+      if (longPressTimer) {
+        clearTimeout(longPressTimer);
+        longPressTimer = null;
+      }
+    };
+
+    const lockOpenDelete = (side) => {
+      closeOtherCards();
+      swipedOpenSide = side;
+      mainRow.classList.remove('dragging');
+      mainRow.style.transform = '';
+      card.classList.remove('swipe-left', 'swipe-right');
+      card.classList.add(side === 'right' ? 'swipe-right' : 'swipe-left');
+    };
+
+    const lockClosedDelete = () => {
+      swipedOpenSide = null;
+      mainRow.classList.remove('dragging');
+      mainRow.style.transform = '';
+      card.classList.remove('swipe-left', 'swipe-right');
+    };
+
+    const beginDrag = (clientX) => {
+      isDragging = true;
+      longPressTriggered = false;
+      startX = clientX;
+      deltaX = 0;
+      mainRow.classList.add('dragging');
+      clearLongPress();
+      longPressTimer = setTimeout(() => {
+        if (isDragging && Math.abs(deltaX) < 10) {
+          longPressTriggered = true;
+          isDragging = false;
+          lockOpenDelete('right');
+        }
+      }, 420);
+    };
+
+    const moveDrag = (clientX) => {
+      if (!isDragging) return;
+      deltaX = clientX - startX;
+      if (Math.abs(deltaX) > 10) {
+        clearLongPress();
+      }
+      const basePx = swipedOpenSide === 'left' ? -76 : (swipedOpenSide === 'right' ? 76 : 0);
+      const clamped = Math.max(-84, Math.min(84, basePx + deltaX));
+      mainRow.style.transform = `translateX(${clamped}px)`;
+    };
+
+    const finishDrag = () => {
+      clearLongPress();
+      if (longPressTriggered) {
+        longPressTriggered = false;
+        deltaX = 0;
+        return;
+      }
+      if (!isDragging) return;
+      isDragging = false;
+      mainRow.classList.remove('dragging');
+
+      if (deltaX <= -24) {
+        lockOpenDelete('left');
+      } else if (deltaX >= 24) {
+        lockOpenDelete('right');
+      } else if (swipedOpenSide) {
+        if (Math.abs(deltaX) < 6) {
+          lockClosedDelete();
+        } else {
+          lockOpenDelete(swipedOpenSide);
+        }
+      } else {
+        mainRow.style.transform = '';
+      }
+      deltaX = 0;
+    };
+
+    mainRow.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches.length > 0) beginDrag(e.touches[0].clientX);
+    }, { passive: true });
+
+    mainRow.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches.length > 0) moveDrag(e.touches[0].clientX);
+    }, { passive: true });
+
+    mainRow.addEventListener('touchend', finishDrag, { passive: true });
+    mainRow.addEventListener('touchcancel', finishDrag, { passive: true });
+
+    mainRow.addEventListener('mousedown', (e) => {
+      if (e.button !== 0 || e.target.closest('button')) return;
+      beginDrag(e.clientX);
+    });
+
+    mainRow.addEventListener('mousemove', (e) => {
+      if (isDragging) moveDrag(e.clientX);
+    }, { passive: true });
+
+    mainRow.addEventListener('mouseup', () => {
+      if (isDragging) finishDrag();
+    }, { passive: true });
+  });
+}
+
+function renderNotificationsModalList() {
+  updateNotificationBadgeCount();
+  const body = document.getElementById('notificationsListBody');
+  if (!body) return;
+
+  const sessionBannerHtml = isAuthSessionValid()
+    ? `
+      <div class="notif-swipe-card" id="sessionCountdownNotifRow" style="background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.35);">
+        <div class="notif-swipe-main" style="cursor:default;background:rgba(16,185,129,0.12);">
+          <div style="display:flex;align-items:flex-start;gap:8px;min-width:0;flex:1;">
+            <i class="fa-solid fa-hourglass-half" style="color:#10b981;margin-top:2px;flex-shrink:0;"></i>
+            <div style="min-width:0;">
+              <div style="font-weight:800;line-height:1.35;">Phiên đăng nhập PAT còn lại: <span id="sessionRemainingClock" style="color:#10b981;">${formatRemainingTime(AdminState.sessionExpiresAt - Date.now())}</span> / 30:00</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">Trong thời gian này có thể đẩy code lên server không cần nhập lại PAT</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `
+    : '';
+
+  const logsHtml = AdminState.notifications.map((n, idx) => {
+    const isErr = n.type === 'error';
+    const iconClass = isErr ? 'fa-triangle-exclamation' : 'fa-circle-info';
+    const iconColor = isErr ? '#ef4444' : '#38bdf8';
+    return `
+      <div class="notif-swipe-card" data-notif-id="${n.id}" data-notif-idx="${idx}">
+        <button type="button" class="notif-side-delete-btn left-side" onclick="deleteSingleNotificationById('${n.id}')">Xóa</button>
+        <div class="notif-swipe-main">
+          <div style="display:flex;align-items:flex-start;gap:8px;min-width:0;flex:1;">
+            <i class="fa-solid ${iconClass}" style="color:${iconColor};margin-top:2px;flex-shrink:0;"></i>
+            <div style="min-width:0;">
+              <div style="font-weight:700;line-height:1.35;">${n.message}</div>
+              <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${n.time}</div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="notif-side-delete-btn right-side" onclick="deleteSingleNotificationById('${n.id}')">Xóa</button>
+      </div>
+    `;
+  }).join('');
+
+  if (!sessionBannerHtml && !logsHtml) {
+    body.style.maxHeight = '';
+    body.innerHTML = `<div style="font-size:13px;color:var(--text-muted);text-align:center;padding:14px;">Danh sách thông báo hiện đang trống (0).</div>`;
+    return;
+  }
+
+  body.innerHTML = sessionBannerHtml + logsHtml;
+  applyNotificationsSixItemCap(body);
+  bindNotifSwipeInteractions();
+}
+
+function openNotificationsModal() {
+  setBellShake(false);
+  renderNotificationsModalList();
+  openAdminModal('notificationsModal');
+  requestAnimationFrame(() => {
+    applyNotificationsSixItemCap(document.getElementById('notificationsListBody'));
+  });
+}
+
+function clearNotificationsSequential() {
+  if (AdminState.clearingNotifications) return;
+  const items = Array.from(document.querySelectorAll('#notificationsListBody .notif-swipe-card[data-notif-idx]'));
+  if (!items.length) {
+    AdminState.notifications = [];
+    localStorage.setItem('kp_admin_notifications', JSON.stringify([]));
+    setBellShake(false);
+    renderNotificationsModalList();
+    if (!isAuthSessionValid()) closeAdminModal('notificationsModal');
+    return;
+  }
+
+  AdminState.clearingNotifications = true;
+  const btn = document.getElementById('btnClearNotifList');
+  if (btn) btn.disabled = true;
+
+  items.forEach((el, idx) => {
+    setTimeout(() => {
+      el.classList.add('removing');
+      AdminState.notifications.shift();
+      localStorage.setItem('kp_admin_notifications', JSON.stringify(AdminState.notifications));
+      updateNotificationBadgeCount();
+      setTimeout(() => {
+        el.remove();
+        if (idx === items.length - 1) {
+          AdminState.clearingNotifications = false;
+          if (btn) btn.disabled = false;
+          AdminState.notifications = [];
+          localStorage.setItem('kp_admin_notifications', JSON.stringify([]));
+          setBellShake(false);
+          renderNotificationsModalList();
+          if (!isAuthSessionValid()) closeAdminModal('notificationsModal');
+        }
+      }, 220);
+    }, idx * 90);
+  });
+}
+
+updateNotificationBadgeCount();
+syncBellShakeState();
 
 // Giao diện Sáng/Tối theo giờ & chuyển đổi chậm 4s
 (function initTheme() {
@@ -1082,6 +2627,7 @@ updateGithubPushButtonCount();
 function toggleThemeSlow4s() {
   const isDark = document.documentElement.classList.toggle('dark');
   localStorage.setItem('kp_theme_manual', isDark ? 'dark' : 'light');
+  addNotificationItem(`Đã chuyển giao diện sang chế độ ${isDark ? 'Tối' : 'Sáng'}`, 'info');
 }
 
 function setDashboardGridCols(cols) {
@@ -1098,16 +2644,34 @@ function setDashboardGridCols(cols) {
 }
 
 function setSectionItemsCols(cols) {
-  const validCols = Number(cols) === 1 ? 1 : 2;
+  const maxCols = isPcViewport() ? 6 : 2;
+  let validCols = Number(cols);
+  if (!Number.isFinite(validCols) || validCols < 1) validCols = isPcViewport() ? 6 : 2;
+  if (validCols > maxCols) validCols = maxCols;
+
   AdminState.secItemsCols = validCols;
   const list = document.getElementById('mgrItemsList');
   if (list) {
-    list.classList.toggle('cols-2', validCols === 2);
+    list.classList.remove('cols-1', 'cols-2', 'cols-3', 'cols-4', 'cols-5', 'cols-6');
+    if (validCols >= 2) {
+      list.classList.add(`cols-${validCols}`);
+    }
   }
   document.querySelectorAll('#secGridSelector .grid-col-btn').forEach(btn => {
     btn.classList.toggle('active', Number(btn.dataset.secCols) === validCols);
   });
 }
+
+window.addEventListener('resize', () => {
+  if (!isPcViewport() && AdminState.secItemsCols > 2) {
+    setSectionItemsCols(2);
+    renderSectionItemsList();
+  }
+  updateFloatingSecActions();
+  if (document.getElementById('notificationsModal')?.classList.contains('open')) {
+    applyNotificationsSixItemCap(document.getElementById('notificationsListBody'));
+  }
+}, { passive: true });
 
 function filterSectionItems(query) {
   AdminState.secSearchQuery = (query || '').trim().toLowerCase();
@@ -1121,6 +2685,10 @@ function clearSectionSearch() {
   renderSectionItemsList();
 }
 
+function scrollToTopSmooth() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 function handleCardSelectClick(event, itemId) {
   if (event.target.closest('button') || event.target.closest('input[type="checkbox"]')) {
     return;
@@ -1131,20 +2699,64 @@ function handleCardSelectClick(event, itemId) {
   toggleItemSelect(itemId, nextChecked);
 }
 
+// Tính chiều dài cố định dựa trên 2 nút trên cùng (Chỉnh Card & Slide + Thêm mới nội dung)
+function lockFloatingWidthToTwoTopButtons() {
+  const floatingBox = document.getElementById('floatingSecActions');
+  const mainRow = document.getElementById('floatingSecMainRow');
+  if (!floatingBox || !mainRow) return;
+
+  const prevVis = floatingBox.classList.contains('visible');
+  const prevOp = floatingBox.style.opacity;
+  const prevTr = floatingBox.style.transition;
+  const prevW = floatingBox.style.width;
+
+  floatingBox.style.transition = 'none';
+  floatingBox.style.width = 'max-content';
+  floatingBox.style.opacity = '0';
+  floatingBox.classList.add('visible');
+
+  const rowRect = mainRow.getBoundingClientRect();
+  const lockedOuterWidth = Math.round(rowRect.width + 24);
+
+  floatingBox.style.width = `${lockedOuterWidth}px`;
+  floatingBox.style.opacity = prevOp;
+  if (!prevVis) {
+    floatingBox.classList.remove('visible');
+  } else {
+    floatingBox.style.width = prevW || `${lockedOuterWidth}px`;
+    floatingBox.style.width = `${lockedOuterWidth}px`;
+  }
+  void floatingBox.offsetWidth;
+  floatingBox.style.transition = prevTr || '';
+}
+
 function updateFloatingSecActions() {
   const secView = document.getElementById('viewSectionManager');
   const selectAllRow = document.getElementById('selectAllRow');
   const floatingBox = document.getElementById('floatingSecActions');
   const inlineCardSlideBtn = document.getElementById('inlineCardSlideBtn');
   const inlineAddItemBtn = document.getElementById('inlineAddItemBtn');
+  const inlineMainBackdrop = document.getElementById('inlineMainGlassBackdrop');
   const navbar = document.getElementById('adminNavbar');
+  const searchAnchor = document.getElementById('secSearchAnchor');
+  const floatingSearchSlot = document.getElementById('floatingSearchSlot');
+  const searchBox = document.getElementById('secSearchBox');
 
   if (!secView || secView.style.display === 'none' || !selectAllRow || !floatingBox) {
-    if (floatingBox) floatingBox.classList.remove('visible');
+    if (floatingBox) {
+      floatingBox.classList.remove('visible');
+    }
     if (inlineCardSlideBtn) inlineCardSlideBtn.classList.remove('faded-out');
     if (inlineAddItemBtn) inlineAddItemBtn.classList.remove('faded-out');
+    if (inlineMainBackdrop) inlineMainBackdrop.classList.remove('active');
+    if (searchBox && searchAnchor && searchBox.parentElement !== searchAnchor) {
+      searchBox.classList.remove('docked-in-floating');
+      searchAnchor.appendChild(searchBox);
+    }
     return;
   }
+
+  lockFloatingWidthToTwoTopButtons();
 
   const navBottom = navbar.getBoundingClientRect().bottom;
   const rowTop = selectAllRow.getBoundingClientRect().top;
@@ -1154,10 +2766,20 @@ function updateFloatingSecActions() {
     floatingBox.classList.add('visible');
     if (inlineCardSlideBtn) inlineCardSlideBtn.classList.add('faded-out');
     if (inlineAddItemBtn) inlineAddItemBtn.classList.add('faded-out');
+    if (inlineMainBackdrop) inlineMainBackdrop.classList.remove('active');
+    if (searchBox && floatingSearchSlot && searchBox.parentElement !== floatingSearchSlot) {
+      searchBox.classList.add('docked-in-floating');
+      floatingSearchSlot.appendChild(searchBox);
+    }
   } else {
     floatingBox.classList.remove('visible');
     if (inlineCardSlideBtn) inlineCardSlideBtn.classList.remove('faded-out');
     if (inlineAddItemBtn) inlineAddItemBtn.classList.remove('faded-out');
+    if (inlineMainBackdrop) inlineMainBackdrop.classList.add('active');
+    if (searchBox && searchAnchor && searchBox.parentElement !== searchAnchor) {
+      searchBox.classList.remove('docked-in-floating');
+      searchAnchor.appendChild(searchBox);
+    }
   }
 
   syncBulkButtonsVisibility(isFloatingActive);
@@ -1167,6 +2789,7 @@ function syncBulkButtonsVisibility(isFloatingActive = false) {
   const count = AdminState.selectedIds.size;
   const inlineDelBtn = document.getElementById('btnBulkDelete');
   const inlineEditBtn = document.getElementById('btnBulkEditShared');
+  const inlineBulkBackdrop = document.getElementById('inlineBulkGlassBackdrop');
   const floatingBulkRow = document.getElementById('floatingSecBulkRow');
   const floatingDelBtn = document.getElementById('floatingBtnBulkDelete');
   const floatingEditBtn = document.getElementById('floatingBtnBulkEditShared');
@@ -1178,9 +2801,11 @@ function syncBulkButtonsVisibility(isFloatingActive = false) {
 
   const showDelete = count > 0;
   const showBulkEdit = count >= 2;
+  const hasAnyInlineBulk = showDelete || showBulkEdit;
 
   if (inlineDelBtn) inlineDelBtn.classList.toggle('show-bulk-edit', showDelete && !isFloatingActive);
   if (inlineEditBtn) inlineEditBtn.classList.toggle('show-bulk-edit', showBulkEdit && !isFloatingActive);
+  if (inlineBulkBackdrop) inlineBulkBackdrop.classList.toggle('active', hasAnyInlineBulk && !isFloatingActive);
 
   if (floatingBulkRow) {
     floatingBulkRow.classList.toggle('active', isFloatingActive && (showDelete || showBulkEdit));
@@ -1189,8 +2814,127 @@ function syncBulkButtonsVisibility(isFloatingActive = false) {
   if (floatingEditBtn) floatingEditBtn.classList.toggle('show-bulk-edit', isFloatingActive && showBulkEdit);
 }
 
+function overshootSettleValue(t, targetVal, overshootRatio = 1.22) {
+  if (targetVal <= 0) return 0;
+  if (t <= 0) return 0;
+  if (t >= 1) return targetVal;
+  if (t < 0.65) {
+    const p = t / 0.65;
+    const easeOut = 1 - Math.pow(1 - p, 2.2);
+    return targetVal * overshootRatio * easeOut;
+  } else {
+    const p = (t - 0.65) / 0.35;
+    const easeInOut = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    const peak = targetVal * overshootRatio;
+    return peak + (targetVal - peak) * easeInOut;
+  }
+}
+
+function resetSingleChartToZero(chartKey) {
+  const st = AdminState.chartAnimState[chartKey];
+  if (!st) return;
+  if (st.raf) {
+    cancelAnimationFrame(st.raf);
+    st.raf = null;
+  }
+  st.running = false;
+  st.played = false;
+
+  if (chartKey === 'bar') {
+    document.querySelectorAll('#barChartContainer .bar-col-fill').forEach(el => {
+      el.style.height = '0%';
+    });
+  } else if (chartKey === 'pie') {
+    const ringEl = document.getElementById('donutRingAnim');
+    const centerNumEl = document.getElementById('donutCenterNum');
+    if (ringEl) ringEl.style.background = `conic-gradient(#10b981 0deg 0deg, #3b82f6 0deg 0deg, #f59e0b 0deg 0deg)`;
+    if (centerNumEl) centerNumEl.textContent = '0';
+  } else if (chartKey === 'progress') {
+    document.querySelectorAll('#progressStatsContainer .progress-fill').forEach(el => {
+      el.style.width = '0%';
+    });
+  } else if (chartKey === 'counters') {
+    document.querySelectorAll('#dashboardCountersGrid .counter-value').forEach(el => {
+      el.classList.remove('finished-pop');
+      el.textContent = '0';
+    });
+  }
+}
+
+function isElementInViewport(el) {
+  if (!el) return false;
+  const r = el.getBoundingClientRect();
+  const vh = window.innerHeight || document.documentElement.clientHeight;
+  return r.bottom > 0 && r.top < vh;
+}
+
+function setupPerBlockVisibilityObserver() {
+  if (AdminState.visObserver) {
+    AdminState.visObserver.disconnect();
+    AdminState.visObserver = null;
+  }
+  if (!('IntersectionObserver' in window)) return;
+
+  const blocks = [
+    { id: 'dashboardCountersGrid', key: 'counters', run: runDashboardCountersOvershoot },
+    { id: 'barChartCardPanel', key: 'bar', run: runBarChartOvershoot },
+    { id: 'pieChartCardPanel', key: 'pie', run: runPieChartOvershoot },
+    { id: 'progressChartCardPanel', key: 'progress', run: runProgressChartOvershoot }
+  ];
+
+  AdminState.visObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const cfg = entry.target._visCfg;
+      if (!cfg) return;
+      if (entry.isIntersecting) {
+        const st = AdminState.chartAnimState[cfg.key];
+        if (st && !st.running && !st.played) {
+          cfg.run();
+        }
+      } else {
+        resetSingleChartToZero(cfg.key);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  blocks.forEach(cfg => {
+    const el = document.getElementById(cfg.id);
+    if (!el) return;
+    el._visCfg = cfg;
+    AdminState.visObserver.observe(el);
+  });
+}
+
 window.addEventListener('scroll', () => {
-  document.getElementById('adminNavbar').classList.toggle('scrolled-10', window.scrollY >= 10);
+  const curY = window.scrollY;
+  document.getElementById('adminNavbar').classList.toggle('scrolled-10', curY >= 10);
+
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+  if (scrollTopBtn) {
+    scrollTopBtn.classList.toggle('visible', curY > 180);
+  }
+
+  const dashView = document.getElementById('viewDashboard');
+  if (dashView && dashView.style.display !== 'none' && Object.keys(AdminState.sectionsData).length > 0) {
+    const blocks = [
+      { id: 'dashboardCountersGrid', key: 'counters', run: runDashboardCountersOvershoot },
+      { id: 'barChartCardPanel', key: 'bar', run: runBarChartOvershoot },
+      { id: 'pieChartCardPanel', key: 'pie', run: runPieChartOvershoot },
+      { id: 'progressChartCardPanel', key: 'progress', run: runProgressChartOvershoot }
+    ];
+    blocks.forEach(b => {
+      const el = document.getElementById(b.id);
+      if (!el) return;
+      const inView = isElementInViewport(el);
+      const st = AdminState.chartAnimState[b.key];
+      if (!inView && (st.running || st.played)) {
+        resetSingleChartToZero(b.key);
+      } else if (inView && !st.running && !st.played) {
+        b.run();
+      }
+    });
+  }
+
   updateFloatingSecActions();
 }, { passive: true });
 
@@ -1209,10 +2953,26 @@ document.querySelectorAll('.kp-modal-backdrop').forEach(b => {
   b.addEventListener('click', e => { if (e.target === b) b.classList.remove('open'); });
 });
 
-// Mở Popup đẩy dữ liệu lên GitHub Repo mặc định tài khoản kpazz (chỉ hiện ô nhập PAT)
 function openGithubPushModal() {
-  const savedPat = localStorage.getItem('kp_gh_pat') || '';
-  document.getElementById('ghPatInput').value = savedPat;
+  const activeSession = isAuthSessionValid();
+  const bannerEl = document.getElementById('ghSessionActiveBanner');
+  const patGroupEl = document.getElementById('ghPatInputGroup');
+  const patInputEl = document.getElementById('ghPatInput');
+
+  if (activeSession) {
+    const remStr = formatRemainingTime(AdminState.sessionExpiresAt - Date.now());
+    if (bannerEl) {
+      bannerEl.style.display = 'block';
+      bannerEl.innerHTML = `<i class="fa-solid fa-circle-check"></i> Đang dùng Pass PAT từ phiên đăng nhập hiện tại (còn <b>${remStr}</b>) — không cần nhập lại PAT.`;
+    }
+    if (patGroupEl) patGroupEl.style.display = 'none';
+    if (patInputEl) patInputEl.value = AdminState.sessionPat;
+  } else {
+    if (bannerEl) bannerEl.style.display = 'none';
+    if (patGroupEl) patGroupEl.style.display = 'block';
+    if (patInputEl) patInputEl.value = '';
+  }
+
   document.getElementById('ghPushStatusMsg').innerHTML = '';
   updateGithubPushButtonCount();
   openAdminModal('githubPushModal');
@@ -1226,16 +2986,24 @@ function utf8ToBase64(str) {
 }
 
 async function executeGithubPush() {
-  const pat = document.getElementById('ghPatInput').value.trim();
   const statusEl = document.getElementById('ghPushStatusMsg');
   const btn = document.getElementById('btnConfirmGithubPush');
+
+  if (AdminState.sessionExpiresAt > 0 && Date.now() >= AdminState.sessionExpiresAt) {
+    clearAuthSession(true);
+    closeAdminModal('githubPushModal');
+    return;
+  }
+
+  const pat = isAuthSessionValid()
+    ? AdminState.sessionPat
+    : (document.getElementById('ghPatInput')?.value || '').trim();
 
   if (!pat) {
     statusEl.innerHTML = '<span style="color:#ef4444;font-weight:700;"><i class="fa-solid fa-circle-exclamation"></i> Vui lòng nhập mã PAT trước khi đẩy dữ liệu.</span>';
     return;
   }
 
-  localStorage.setItem('kp_gh_pat', pat);
   btn.disabled = true;
   btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang đẩy...';
   statusEl.innerHTML = '<span style="color:var(--accent);font-weight:600;">Đang kết nối tới server GitHub...</span>';
@@ -1317,16 +3085,17 @@ async function executeGithubPush() {
 
     statusEl.innerHTML = `<span style="color:#10b981;font-weight:700;"><i class="fa-solid fa-circle-check"></i> Đã đẩy thành công ${pushedCount} tệp dữ liệu lên GitHub!</span>`;
     addAdminLog(`Đã đẩy ${pushedCount} tệp JSON lên server GitHub (${repoName})`);
+    addNotificationItem(`Tải code lên GitHub thành công: ${pushedCount} tệp (${repoName})`, 'info');
     setTimeout(() => closeAdminModal('githubPushModal'), 1400);
   } catch (err) {
     statusEl.innerHTML = `<span style="color:#ef4444;font-weight:700;"><i class="fa-solid fa-triangle-exclamation"></i> ${err.message}</span>`;
+    addNotificationItem(`Lỗi tải code lên GitHub: ${err.message}`, 'error');
   } finally {
     btn.disabled = false;
     btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Đẩy lên Server';
   }
 }
 
-// Lưu tạm thời dữ liệu (chỉ lưu localStorage để đồng bộ ngay, chưa đẩy lên GitHub cho tới khi ấn nút đẩy lên server)
 async function persistJsonFile(fileName, dataObj) {
   const jsonText = JSON.stringify(dataObj, null, 2);
   localStorage.setItem('kp_override_' + fileName, jsonText);
@@ -1387,7 +3156,26 @@ function clearAdminLogsSequential() {
   });
 }
 
-// Tải dữ liệu và kiểm tra tình trạng file trong thư mục Tabs
+function syncPcNavbarTabActive() {
+  const dashView = document.getElementById('viewDashboard');
+  const setupView = document.getElementById('viewSetupManager');
+  const secView = document.getElementById('viewSectionManager');
+
+  const isDash = Boolean(dashView && dashView.style.display !== 'none');
+  const isSetup = Boolean(setupView && setupView.style.display !== 'none');
+  const isSection = Boolean(secView && secView.style.display !== 'none');
+
+  const dashBtn = document.getElementById('pcQuickDashBtn');
+  if (dashBtn) dashBtn.classList.toggle('active-dash', isDash);
+
+  const setupBtn = document.getElementById('pcQuickSetupBtn');
+  if (setupBtn) setupBtn.style.outline = isSetup ? '2px solid #ffffff' : 'none';
+
+  document.querySelectorAll('#pcNavbarTabs .pc-nav-tab-chip').forEach(chip => {
+    chip.classList.toggle('active', Boolean(isSection && chip.dataset.secFile === AdminState.currentSecFile));
+  });
+}
+
 async function initAdmin() {
   const healthIssues = [];
   try {
@@ -1400,50 +3188,721 @@ async function initAdmin() {
     }
   } catch (e) {
     healthIssues.push('Lỗi đọc file cấu hình: Tabs/setup.json');
+    addNotificationItem('Lỗi đọc file cấu hình: Tabs/setup.json', 'error');
     AdminState.setup = { slotsection: [], sections: {}, catalogs: { loadingStyles: [], slideStyles: [], cardStyles: [] } };
   }
 
   const menuSecBox = document.getElementById('adminMenuSections');
+  const pcNavTabsBox = document.getElementById('pcNavbarTabs');
   menuSecBox.innerHTML = '';
+  if (pcNavTabsBox) pcNavTabsBox.innerHTML = '';
 
   for (const secFile of (AdminState.setup.slotsection || [])) {
     const jsonFile = secFile.replace('.html', '.json');
+    let htmlExists = false;
     try {
       const hCheck = await fetch(`Tabs/${secFile}`);
-      if (!hCheck.ok) healthIssues.push(`Thiếu file giao diện: Tabs/${secFile}`);
-    } catch { healthIssues.push(`Lỗi kết nối file: Tabs/${secFile}`); }
+      if (!hCheck.ok) {
+        healthIssues.push(`Thiếu file giao diện: Tabs/${secFile}`);
+        addNotificationItem(`Thiếu file giao diện: Tabs/${secFile}`, 'error');
+      } else htmlExists = true;
+    } catch {
+      healthIssues.push(`Lỗi kết nối file: Tabs/${secFile}`);
+      addNotificationItem(`Lỗi kết nối file: Tabs/${secFile}`, 'error');
+    }
 
     let items = [];
+    let jsonExists = false;
     const override = localStorage.getItem('kp_override_' + jsonFile);
     if (override) {
       items = JSON.parse(override);
+      jsonExists = true;
     } else {
       try {
         const jRes = await fetch(`Tabs/${jsonFile}`);
-        if (!jRes.ok) healthIssues.push(`Thiếu file dữ liệu: Tabs/${jsonFile}`);
-        else items = await jRes.json();
-      } catch { healthIssues.push(`Lỗi cú pháp JSON tại: Tabs/${jsonFile}`); }
+        if (!jRes.ok) {
+          healthIssues.push(`Thiếu file dữ liệu: Tabs/${jsonFile}`);
+          addNotificationItem(`Thiếu file dữ liệu: Tabs/${jsonFile}`, 'error');
+        } else {
+          items = await jRes.json();
+          jsonExists = true;
+        }
+      } catch {
+        healthIssues.push(`Lỗi cú pháp JSON tại: Tabs/${jsonFile}`);
+        addNotificationItem(`Lỗi cú pháp JSON tại: Tabs/${jsonFile}`, 'error');
+      }
     }
 
     const meta = AdminState.setup.sections[secFile] || { title: secFile, icon: 'fa-folder', iconColor: '#007aff' };
-    AdminState.sectionsData[secFile] = { meta, items, jsonFile };
+    AdminState.sectionsData[secFile] = { meta, items, jsonFile, htmlExists, jsonExists };
 
     const btn = document.createElement('button');
     btn.className = 'btn-kp btn-menu-section';
+    btn.title = `${meta.title} (${items.length})`;
     btn.innerHTML = `
-      <span class="menu-sec-left"><i class="fa-solid ${meta.icon}" style="color:#ffffff;"></i> <span>${meta.title}</span></span>
+      <span class="menu-sec-left"><i class="fa-solid ${meta.icon}" style="color:#ffffff;"></i> <span class="menu-sec-label">${meta.title}</span></span>
       <span class="menu-sec-badge">${items.length}</span>
     `;
     btn.onclick = () => { openSectionManager(secFile); closeAdminDrawer(); };
     menuSecBox.appendChild(btn);
+
+    if (pcNavTabsBox) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'pc-nav-tab-chip';
+      chip.dataset.secFile = secFile;
+      chip.title = meta.title;
+      chip.innerHTML = `<i class="fa-solid ${meta.icon}"></i> <span>${meta.title}</span>`;
+      chip.onclick = () => { openSectionManager(secFile); };
+      pcNavTabsBox.appendChild(chip);
+    }
+  }
+
+  if (AdminState.notifications.length === 0) {
+    addNotificationItem(
+      healthIssues.length === 0
+        ? 'Dữ liệu cập nhật: Tất cả tệp Tabs HTML & JSON đã sẵn sàng'
+        : `Phát hiện ${healthIssues.length} cảnh báo tệp tin trong thư mục Tabs`,
+      healthIssues.length === 0 ? 'info' : 'error',
+      false
+    );
   }
 
   updateGithubPushButtonCount();
+  updateNotificationBadgeCount();
+  syncBellShakeState();
   renderDashboard(healthIssues);
   renderAdminLogs();
+  syncPcNavbarTabActive();
+  setupPerBlockVisibilityObserver();
 }
 
-// Dashboard: Báo cáo thiếu/lỗi file + Bộ đếm số lượng chạy 0 -> N và phóng to +5px màu đỏ giữ 3s
+function getLatestMergedItems(maxCount = 6) {
+  const merged = [];
+  for (const [secFile, obj] of Object.entries(AdminState.sectionsData)) {
+    const items = obj.items || [];
+    items.forEach((item, indexInJson) => {
+      const ts = Date.parse(item.date || '') || 0;
+      merged.push({
+        ...item,
+        _secFile: secFile,
+        _secTitle: obj.meta?.title || secFile,
+        _ts: ts,
+        _orderScore: ts > 0 ? ts : (items.length - indexInJson)
+      });
+    });
+  }
+  merged.sort((a, b) => b._orderScore - a._orderScore);
+  return merged.slice(0, maxCount);
+}
+
+function clearHeroTimers() {
+  if (AdminState.heroSlideTimer) {
+    clearInterval(AdminState.heroSlideTimer);
+    AdminState.heroSlideTimer = null;
+  }
+  if (AdminState.heroResumeTimer) {
+    clearTimeout(AdminState.heroResumeTimer);
+    AdminState.heroResumeTimer = null;
+  }
+}
+
+function toggleHeroAutoplayMode() {
+  AdminState.heroAutoplayEnabled = !AdminState.heroAutoplayEnabled;
+  updateHeroAutoplayButtonUI();
+  if (AdminState.heroAutoplayEnabled) {
+    startHeroAutoplay();
+  } else {
+    clearHeroTimers();
+  }
+}
+
+function updateHeroAutoplayButtonUI() {
+  const btn = document.getElementById('heroAutoplayToggleBtn');
+  if (!btn) return;
+  if (AdminState.heroAutoplayEnabled) {
+    btn.className = 'hero-mini-btn active-play';
+    btn.innerHTML = '<i class="fa-solid fa-pause"></i> Auto: Bật';
+  } else {
+    btn.className = 'hero-mini-btn paused-play';
+    btn.innerHTML = '<i class="fa-solid fa-play"></i> Auto: Tắt';
+  }
+}
+
+function changeHeroSpeed(msVal) {
+  const parsed = Number(msVal);
+  AdminState.heroSpeedMs = Number.isFinite(parsed) && parsed >= 1000 ? parsed : 4500;
+  if (AdminState.heroAutoplayEnabled && !AdminState.heroDragging) {
+    startHeroAutoplay();
+  }
+}
+
+function pauseHeroAutoplayTemporarily(delayMs = 3500) {
+  if (AdminState.heroSlideTimer) {
+    clearInterval(AdminState.heroSlideTimer);
+    AdminState.heroSlideTimer = null;
+  }
+  if (AdminState.heroResumeTimer) {
+    clearTimeout(AdminState.heroResumeTimer);
+    AdminState.heroResumeTimer = null;
+  }
+  if (!AdminState.heroAutoplayEnabled) return;
+  AdminState.heroResumeTimer = setTimeout(() => {
+    startHeroAutoplay();
+  }, delayMs);
+}
+
+function startHeroAutoplay() {
+  if (AdminState.heroSlideTimer) {
+    clearInterval(AdminState.heroSlideTimer);
+    AdminState.heroSlideTimer = null;
+  }
+  if (!AdminState.heroAutoplayEnabled || AdminState.heroDragging) return;
+  const total = getLatestMergedItems(6).length;
+  if (total > 1) {
+    AdminState.heroSlideTimer = setInterval(() => {
+      stepHeroSlide(1);
+    }, AdminState.heroSpeedMs);
+  }
+}
+
+function renderLatestHeroSlide() {
+  const panel = document.getElementById('latestHeroSlidePanel');
+  if (!panel) return;
+
+  clearHeroTimers();
+
+  const latestItems = getLatestMergedItems(6);
+  if (!latestItems.length) {
+    panel.innerHTML = `
+      <div class="hero-latest-head">
+        <h3 style="margin:0; font-size:16px;"><i class="fa-solid fa-fire" style="color:#ff2d55;"></i> Nội dung mới cập nhật</h3>
+        <span style="font-size:12px; color:var(--text-muted);">0 / 6 mục</span>
+      </div>
+      <div style="font-size:13px; color:var(--text-muted);">Chưa có dữ liệu nội dung nào trong các tệp JSON.</div>
+    `;
+    return;
+  }
+
+  if (AdminState.heroSlideIndex >= latestItems.length) {
+    AdminState.heroSlideIndex = 0;
+  }
+
+  panel.innerHTML = `
+    <div class="hero-latest-head">
+      <h3 style="margin:0; font-size:16px;"><i class="fa-solid fa-fire" style="color:#ff2d55;"></i> Nội dung mới cập nhật (${latestItems.length} mới nhất)</h3>
+      <div class="hero-controls-bar">
+        <button type="button" id="heroAutoplayToggleBtn" class="hero-mini-btn ${AdminState.heroAutoplayEnabled ? 'active-play' : 'paused-play'}" onclick="toggleHeroAutoplayMode()" title="Bật/Tắt tự động chạy Slide">
+          ${AdminState.heroAutoplayEnabled ? '<i class="fa-solid fa-pause"></i> Auto: Bật' : '<i class="fa-solid fa-play"></i> Auto: Tắt'}
+        </button>
+        <select class="hero-speed-select" id="heroSpeedSelect" onchange="changeHeroSpeed(this.value)" title="Chọn tốc độ chuyển Slide">
+          <option value="2000" ${AdminState.heroSpeedMs === 2000 ? 'selected' : ''}>Nhanh (2s)</option>
+          <option value="4500" ${AdminState.heroSpeedMs === 4500 ? 'selected' : ''}>Vừa (4.5s)</option>
+          <option value="8000" ${AdminState.heroSpeedMs === 8000 ? 'selected' : ''}>Chậm (8s)</option>
+        </select>
+        <button type="button" class="icon-btn" style="width:32px;height:32px;font-size:12px;" onclick="pauseHeroAutoplayTemporarily(4000); stepHeroSlide(-1);" aria-label="Slide trước"><i class="fa-solid fa-chevron-left"></i></button>
+        <button type="button" class="icon-btn" style="width:32px;height:32px;font-size:12px;" onclick="pauseHeroAutoplayTemporarily(4000); stepHeroSlide(1);" aria-label="Slide kế tiếp"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+    <div class="hero-slide-viewport" id="heroSlideViewport">
+      <div class="hero-slide-track" id="heroSlideTrack" style="transform: translateX(-${AdminState.heroSlideIndex * 100}%);">
+        ${latestItems.map((it) => `
+          <div class="hero-slide-item" onclick="if (Math.abs(AdminState.heroDragDeltaX) < 8) { openSectionManager('${it._secFile}'); setTimeout(() => openItemEditorModal('${it.id}'), 60); }">
+            <img src="${it.banner || it.icon || ''}" class="hero-slide-banner" onerror="this.src='https://placehold.co/640x320/007aff/fff?text=KPazz'">
+            <div style="min-width:0;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:6px;">
+                <span style="font-size:11px; font-weight:800; padding:3px 9px; border-radius:999px; background:rgba(0,122,255,0.14); color:var(--accent);">${it._secTitle}</span>
+                <span style="font-size:11.5px; color:var(--text-muted); font-weight:700;"><i class="fa-regular fa-calendar"></i> ${it.date || 'N/A'}</span>
+              </div>
+              <div style="font-size:16px; font-weight:800; margin-bottom:6px;" class="clamp-1">${it.title || 'Không có tiêu đề'}</div>
+              <div style="font-size:12.5px; color:var(--text-sub); line-height:1.45; margin-bottom:8px;" class="clamp-2">${it.description || ''}</div>
+              <div style="font-size:11.5px; color:var(--text-muted);">
+                ${it.version ? `Phiên bản: <b>${it.version}</b> • ` : ''}Tác giả: <b>${it.author || 'KPazz Team'}</b>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="hero-slide-dots" id="heroSlideDots">
+      ${latestItems.map((_, idx) => `
+        <button type="button" class="hero-slide-dot ${idx === AdminState.heroSlideIndex ? 'active' : ''}" onclick="pauseHeroAutoplayTemporarily(4000); goToHeroSlide(${idx});" aria-label="Slide ${idx + 1}"></button>
+      `).join('')}
+    </div>
+  `;
+
+  bindHeroSwipeEvents();
+  startHeroAutoplay();
+}
+
+function bindHeroSwipeEvents() {
+  const viewport = document.getElementById('heroSlideViewport');
+  const track = document.getElementById('heroSlideTrack');
+  if (!viewport || !track) return;
+
+  const onStart = (clientX) => {
+    AdminState.heroDragging = true;
+    AdminState.heroDragStartX = clientX;
+    AdminState.heroDragDeltaX = 0;
+    if (AdminState.heroSlideTimer) {
+      clearInterval(AdminState.heroSlideTimer);
+      AdminState.heroSlideTimer = null;
+    }
+    if (AdminState.heroResumeTimer) {
+      clearTimeout(AdminState.heroResumeTimer);
+      AdminState.heroResumeTimer = null;
+    }
+    track.classList.add('dragging');
+  };
+
+  const onMove = (clientX) => {
+    if (!AdminState.heroDragging) return;
+    AdminState.heroDragDeltaX = clientX - AdminState.heroDragStartX;
+    const width = viewport.clientWidth || 1;
+    const baseOffset = -(AdminState.heroSlideIndex * 100);
+    const deltaPct = (AdminState.heroDragDeltaX / width) * 100;
+    track.style.transform = `translateX(${baseOffset + deltaPct}%)`;
+  };
+
+  const onEnd = () => {
+    if (!AdminState.heroDragging) return;
+    AdminState.heroDragging = false;
+    track.classList.remove('dragging');
+    const threshold = 45;
+    if (AdminState.heroDragDeltaX < -threshold) {
+      stepHeroSlide(1);
+    } else if (AdminState.heroDragDeltaX > threshold) {
+      stepHeroSlide(-1);
+    } else {
+      goToHeroSlide(AdminState.heroSlideIndex);
+    }
+    if (AdminState.heroAutoplayEnabled) {
+      startHeroAutoplay();
+    }
+    setTimeout(() => { AdminState.heroDragDeltaX = 0; }, 50);
+  };
+
+  viewport.addEventListener('touchstart', (e) => {
+    if (e.touches && e.touches.length > 0) onStart(e.touches[0].clientX);
+  }, { passive: true });
+
+  viewport.addEventListener('touchmove', (e) => {
+    if (e.touches && e.touches.length > 0) onMove(e.touches[0].clientX);
+  }, { passive: true });
+
+  viewport.addEventListener('touchend', onEnd, { passive: true });
+  viewport.addEventListener('touchcancel', onEnd, { passive: true });
+
+  viewport.addEventListener('mousedown', (e) => {
+    if (e.button !== 0) return;
+    onStart(e.clientX);
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (AdminState.heroDragging) onMove(e.clientX);
+  }, { passive: true });
+
+  window.addEventListener('mouseup', () => {
+    if (AdminState.heroDragging) onEnd();
+  }, { passive: true });
+}
+
+function goToHeroSlide(idx) {
+  const total = getLatestMergedItems(6).length;
+  if (!total) return;
+  AdminState.heroSlideIndex = ((idx % total) + total) % total;
+  const track = document.getElementById('heroSlideTrack');
+  if (track) track.style.transform = `translateX(-${AdminState.heroSlideIndex * 100}%)`;
+  document.querySelectorAll('#heroSlideDots .hero-slide-dot').forEach((dot, i) => {
+    dot.classList.toggle('active', i === AdminState.heroSlideIndex);
+  });
+}
+
+function stepHeroSlide(delta) {
+  goToHeroSlide(AdminState.heroSlideIndex + delta);
+}
+
+function runBarChartOvershoot() {
+  const fills = Array.from(document.querySelectorAll('#barChartContainer .bar-col-fill'));
+  if (!fills.length) return;
+  if (AdminState.chartAnimState.bar.raf) cancelAnimationFrame(AdminState.chartAnimState.bar.raf);
+
+  AdminState.chartAnimState.bar.running = true;
+  AdminState.chartAnimState.bar.played = false;
+
+  const targets = fills.map(el => ({
+    el,
+    pct: Number(el.dataset.targetPct) || 0
+  }));
+
+  const startMs = performance.now();
+  function frame(now) {
+    const t = Math.min(1, (now - startMs) / CHART_ANIM_DURATION_MS);
+    targets.forEach(({ el, pct }) => {
+      if (pct <= 0) {
+        el.style.height = '0%';
+      } else {
+        const curPct = Math.max(0, Math.min(100, overshootSettleValue(t, pct, 1.22)));
+        el.style.height = `${curPct}%`;
+      }
+    });
+    if (t < 1) {
+      AdminState.chartAnimState.bar.raf = requestAnimationFrame(frame);
+    } else {
+      targets.forEach(({ el, pct }) => { el.style.height = `${pct}%`; });
+      AdminState.chartAnimState.bar.raf = null;
+      AdminState.chartAnimState.bar.running = false;
+      AdminState.chartAnimState.bar.played = true;
+    }
+  }
+  AdminState.chartAnimState.bar.raf = requestAnimationFrame(frame);
+}
+
+function runPieChartOvershoot() {
+  const { targetDeg1, targetDeg2, activeVal, totalBase } = AdminState.latestPieParams;
+  const centerNumEl = document.getElementById('donutCenterNum');
+  const ringEl = document.getElementById('donutRingAnim');
+  if (!ringEl) return;
+  if (AdminState.chartAnimState.pie.raf) cancelAnimationFrame(AdminState.chartAnimState.pie.raf);
+
+  AdminState.chartAnimState.pie.running = true;
+  AdminState.chartAnimState.pie.played = false;
+
+  const startMs = performance.now();
+  function frame(now) {
+    const t = Math.min(1, (now - startMs) / CHART_ANIM_DURATION_MS);
+    if (totalBase <= 0) {
+      ringEl.style.background = `conic-gradient(rgba(148,163,184,0.22) 0deg 360deg)`;
+      if (centerNumEl) centerNumEl.textContent = 0;
+    } else {
+      const d1 = Math.max(0, Math.min(360, overshootSettleValue(t, targetDeg1, 1.18)));
+      const d2 = Math.max(d1, Math.min(360, overshootSettleValue(t, targetDeg2, 1.14)));
+      ringEl.style.background = `conic-gradient(#10b981 0deg ${d1}deg, #3b82f6 ${d1}deg ${d2}deg, #f59e0b ${d2}deg 360deg)`;
+      if (centerNumEl) {
+        centerNumEl.textContent = Math.max(0, Math.round(overshootSettleValue(t, activeVal, 1.22)));
+      }
+    }
+    if (t < 1) {
+      AdminState.chartAnimState.pie.raf = requestAnimationFrame(frame);
+    } else {
+      ringEl.style.background = totalBase > 0
+        ? `conic-gradient(#10b981 0deg ${targetDeg1}deg, #3b82f6 ${targetDeg1}deg ${targetDeg2}deg, #f59e0b ${targetDeg2}deg 360deg)`
+        : `conic-gradient(rgba(148,163,184,0.22) 0deg 360deg)`;
+      if (centerNumEl) centerNumEl.textContent = activeVal;
+      AdminState.chartAnimState.pie.raf = null;
+      AdminState.chartAnimState.pie.running = false;
+      AdminState.chartAnimState.pie.played = true;
+    }
+  }
+  AdminState.chartAnimState.pie.raf = requestAnimationFrame(frame);
+}
+
+function runProgressChartOvershoot() {
+  const fills = Array.from(document.querySelectorAll('#progressStatsContainer .progress-fill'));
+  if (!fills.length) return;
+  if (AdminState.chartAnimState.progress.raf) cancelAnimationFrame(AdminState.chartAnimState.progress.raf);
+
+  AdminState.chartAnimState.progress.running = true;
+  AdminState.chartAnimState.progress.played = false;
+
+  const targets = fills.map(el => ({
+    el,
+    pct: Number(el.dataset.targetPct) || 0
+  }));
+
+  const startMs = performance.now();
+  function frame(now) {
+    const t = Math.min(1, (now - startMs) / CHART_ANIM_DURATION_MS);
+    targets.forEach(({ el, pct }) => {
+      if (pct <= 0) {
+        el.style.width = '0%';
+      } else {
+        const curPct = Math.max(0, Math.min(100, overshootSettleValue(t, pct, 1.2)));
+        el.style.width = `${curPct}%`;
+      }
+    });
+    if (t < 1) {
+      AdminState.chartAnimState.progress.raf = requestAnimationFrame(frame);
+    } else {
+      targets.forEach(({ el, pct }) => { el.style.width = `${pct}%`; });
+      AdminState.chartAnimState.progress.raf = null;
+      AdminState.chartAnimState.progress.running = false;
+      AdminState.chartAnimState.progress.played = true;
+    }
+  }
+  AdminState.chartAnimState.progress.raf = requestAnimationFrame(frame);
+}
+
+function runDashboardCountersOvershoot() {
+  const counterEls = Array.from(document.querySelectorAll('#dashboardCountersGrid .counter-value'));
+  if (!counterEls.length) return;
+  if (AdminState.chartAnimState.counters.raf) cancelAnimationFrame(AdminState.chartAnimState.counters.raf);
+
+  AdminState.chartAnimState.counters.running = true;
+  AdminState.chartAnimState.counters.played = false;
+
+  const items = counterEls.map(el => {
+    el.classList.remove('finished-pop');
+    el.textContent = '0';
+    return {
+      el,
+      target: Number(el.dataset.target) || 0
+    };
+  });
+
+  const startMs = performance.now();
+  function frame(now) {
+    const t = Math.min(1, (now - startMs) / CHART_ANIM_DURATION_MS);
+    items.forEach(({ el, target }) => {
+      const curVal = Math.max(0, Math.round(overshootSettleValue(t, target, 1.25)));
+      el.textContent = curVal;
+    });
+    if (t < 1) {
+      AdminState.chartAnimState.counters.raf = requestAnimationFrame(frame);
+    } else {
+      items.forEach(({ el, target }) => {
+        el.textContent = target;
+        el.classList.add('finished-pop');
+        setTimeout(() => el.classList.remove('finished-pop'), CHART_ANIM_DURATION_MS);
+      });
+      AdminState.chartAnimState.counters.raf = null;
+      AdminState.chartAnimState.counters.running = false;
+      AdminState.chartAnimState.counters.played = true;
+    }
+  }
+  AdminState.chartAnimState.counters.raf = requestAnimationFrame(frame);
+}
+
+function setBarChartPeriod(period) {
+  AdminState.barPeriod = ['week', 'month', 'year'].includes(period) ? period : 'week';
+  document.querySelectorAll('#barPeriodTabs .chart-tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.period === AdminState.barPeriod);
+  });
+  renderBarChart();
+}
+
+function countItemByPeriod(item, period) {
+  const ts = Date.parse(item.date || '');
+  if (!Number.isFinite(ts)) return period === 'year';
+  const now = new Date();
+  const diffDays = (now.getTime() - ts) / (1000 * 60 * 60 * 24);
+  if (period === 'week') return diffDays >= 0 && diffDays <= 7;
+  if (period === 'month') return diffDays >= 0 && diffDays <= 31;
+  return diffDays >= 0 && diffDays <= 366;
+}
+
+function renderBarChart() {
+  const box = document.getElementById('barChartContainer');
+  if (!box) return;
+  const entries = Object.entries(AdminState.sectionsData);
+  if (!entries.length) {
+    box.innerHTML = `<div style="font-size:13px;color:var(--text-muted);">Không có dữ liệu biểu đồ cột.</div>`;
+    return;
+  }
+
+  const rows = entries.map(([, obj]) => {
+    const exactCount = (obj.items || []).filter(it => countItemByPeriod(it, AdminState.barPeriod)).length;
+    return {
+      label: obj.meta?.title || obj.jsonFile,
+      count: exactCount,
+      color: obj.meta?.iconColor || '#007aff'
+    };
+  });
+
+  const maxVal = Math.max(...rows.map(r => r.count), 1);
+
+  box.innerHTML = `
+    <div class="bar-chart-wrap">
+      ${rows.map((r, i) => {
+        const targetPct = r.count > 0 ? Math.max(8, Math.round((r.count / maxVal) * 82)) : 0;
+        return `
+          <div class="bar-col-item" title="${r.label}: ${r.count}">
+            <span class="bar-col-val">${r.count}</span>
+            <div class="bar-col-track">
+              <div class="bar-col-fill" id="barFill_${i}" data-target-pct="${targetPct}" style="height:0%; background: linear-gradient(180deg, ${r.color}, var(--accent));"></div>
+            </div>
+            <span class="bar-col-label">${r.label}</span>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+
+  if (isElementInViewport(document.getElementById('barChartCardPanel'))) {
+    runBarChartOvershoot();
+  }
+}
+
+function setPieChartPeriod(period) {
+  AdminState.piePeriod = ['day', 'month', 'year'].includes(period) ? period : 'day';
+  document.querySelectorAll('#piePeriodTabs .chart-tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.pie === AdminState.piePeriod);
+  });
+  renderPieChart();
+}
+
+function renderPieChart() {
+  const box = document.getElementById('pieChartContainer');
+  if (!box) return;
+
+  const allItems = [];
+  for (const obj of Object.values(AdminState.sectionsData)) {
+    for (const it of (obj.items || [])) allItems.push(it);
+  }
+
+  const now = new Date();
+  let dayCount = 0;
+  let monthCount = 0;
+  let yearCount = 0;
+
+  for (const it of allItems) {
+    const d = new Date(it.date || '');
+    if (Number.isNaN(d.getTime())) continue;
+    const diffDays = (now.getTime() - d.getTime()) / (1000 * 60 * 60 * 24);
+    if (diffDays >= 0 && diffDays <= 1.5) dayCount++;
+    if (diffDays >= 0 && diffDays <= 31) monthCount++;
+    if (diffDays >= 0 && diffDays <= 366) yearCount++;
+  }
+
+  const totalBase = dayCount + monthCount + yearCount;
+  const pDay = totalBase > 0 ? Math.round((dayCount / totalBase) * 100) : 0;
+  const pMonth = totalBase > 0 ? Math.round((monthCount / totalBase) * 100) : 0;
+  const pYear = totalBase > 0 ? Math.max(0, 100 - pDay - pMonth) : 0;
+
+  const targetDeg1 = totalBase > 0 ? Math.round((dayCount / totalBase) * 360) : 0;
+  const targetDeg2 = totalBase > 0 ? targetDeg1 + Math.round((monthCount / totalBase) * 360) : 0;
+
+  const activeVal = AdminState.piePeriod === 'day' ? dayCount : (AdminState.piePeriod === 'month' ? monthCount : yearCount);
+  const activeLabel = AdminState.piePeriod === 'day' ? 'Ngày' : (AdminState.piePeriod === 'month' ? 'Tháng' : 'Năm');
+
+  AdminState.latestPieParams = { targetDeg1, targetDeg2, activeVal, totalBase };
+
+  box.innerHTML = `
+    <div class="donut-chart-box">
+      <div class="donut-ring" id="donutRingAnim" style="background: conic-gradient(#10b981 0deg 0deg, #3b82f6 0deg 0deg, #f59e0b 0deg 0deg);">
+        <div class="donut-center-text">
+          <div style="font-size:18px;font-weight:900;color:var(--accent);" id="donutCenterNum">0</div>
+          <div style="font-size:10.5px;color:var(--text-muted);font-weight:700;">${activeLabel}</div>
+        </div>
+      </div>
+      <div class="donut-legend">
+        <div class="donut-legend-row">
+          <span><span class="donut-swatch" style="background:#10b981;"></span>Theo Ngày</span>
+          <span>${dayCount} (${pDay}%)</span>
+        </div>
+        <div class="donut-legend-row">
+          <span><span class="donut-swatch" style="background:#3b82f6;"></span>Theo Tháng</span>
+          <span>${monthCount} (${pMonth}%)</span>
+        </div>
+        <div class="donut-legend-row">
+          <span><span class="donut-swatch" style="background:#f59e0b;"></span>Theo Năm</span>
+          <span>${yearCount} (${pYear}%)</span>
+        </div>
+      </div>
+    </div>
+  `;
+
+  if (isElementInViewport(document.getElementById('pieChartCardPanel'))) {
+    runPieChartOvershoot();
+  }
+}
+
+function renderProgressStats() {
+  const box = document.getElementById('progressStatsContainer');
+  if (!box) return;
+
+  const entries = Object.entries(AdminState.sectionsData);
+  if (!entries.length) {
+    box.innerHTML = `<div style="font-size:13px;color:var(--text-muted);">Không có dữ liệu thư mục để thống kê.</div>`;
+    return;
+  }
+
+  let totalImages = 0;
+  let totalHtml = 0;
+  let totalJson = 0;
+  let totalFiles = 0;
+
+  const perFolder = entries.map(([secFile, obj]) => {
+    const items = obj.items || [];
+    let imgCount = 0;
+    let fileCount = 0;
+    for (const it of items) {
+      if (it.icon && String(it.icon).trim()) imgCount++;
+      if (it.banner && String(it.banner).trim()) imgCount++;
+      if (Array.isArray(it.screenshots)) imgCount += it.screenshots.filter(Boolean).length;
+      if (Array.isArray(it.downloadLinks)) fileCount += it.downloadLinks.filter(l => l && (l.url || l.name)).length;
+    }
+    const htmlCount = obj.htmlExists ? 1 : 0;
+    const jsonCount = obj.jsonExists ? 1 : 0;
+
+    totalImages += imgCount;
+    totalHtml += htmlCount;
+    totalJson += jsonCount;
+    totalFiles += fileCount;
+
+    return {
+      title: obj.meta?.title || secFile,
+      jsonFile: obj.jsonFile,
+      imgCount,
+      htmlCount,
+      jsonCount,
+      fileCount
+    };
+  });
+
+  const maxAny = Math.max(totalImages, totalHtml, totalJson, totalFiles, 1);
+  const summaryBars = [
+    { label: 'Số lượng Ảnh (Icon/Banner/Shot)', count: totalImages, color: '#007aff' },
+    { label: 'Số lượng tệp HTML (Tabs/*.html)', count: totalHtml, color: '#f97316' },
+    { label: 'Số lượng tệp JSON (Tabs/*.json)', count: totalJson, color: '#10b981' },
+    { label: 'Số lượng File / Link tải đính kèm', count: totalFiles, color: '#a855f7' }
+  ];
+
+  box.innerHTML = `
+    <div class="progress-list-grid" style="margin-bottom:14px;">
+      ${summaryBars.map((b, idx) => {
+        const pct = b.count > 0 ? Math.min(82, Math.max(4, Math.round((b.count / maxAny) * 82))) : 0;
+        return `
+          <div class="progress-stat-row">
+            <div class="progress-stat-top">
+              <span>${b.label}</span>
+              <span style="color:${b.color};">${b.count}</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progSummary_${idx}" data-target-pct="${pct}" style="width:0%; background:${b.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+    <div style="font-size:12px; font-weight:800; color:var(--text-sub); margin-bottom:8px;">Chi tiết theo từng chuyên mục / tệp trong thư mục Tabs:</div>
+    <div class="progress-list-grid">
+      ${perFolder.map((f, idx) => {
+        const sum = f.imgCount + f.htmlCount + f.jsonCount + f.fileCount;
+        const pct = sum > 0 ? Math.min(82, Math.max(6, Math.round((sum / Math.max(maxAny, sum, 1)) * 82))) : 0;
+        return `
+          <div class="progress-stat-row">
+            <div class="progress-stat-top">
+              <span class="clamp-1">${f.title} (${f.jsonFile})</span>
+              <span style="color:var(--accent);">${sum} mục</span>
+            </div>
+            <div class="progress-track" style="margin-bottom:6px;">
+              <div class="progress-fill" id="progFolder_${idx}" data-target-pct="${pct}" style="width:0%; background:var(--accent);"></div>
+            </div>
+            <div style="font-size:11px; color:var(--text-muted);">
+              Ảnh: <b>${f.imgCount}</b> • HTML: <b>${f.htmlCount}</b> • JSON: <b>${f.jsonCount}</b> • File: <b>${f.fileCount}</b>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+
+  if (isElementInViewport(document.getElementById('progressChartCardPanel'))) {
+    runProgressChartOvershoot();
+  }
+}
+
 function renderDashboard(issues) {
   const healthBox = document.getElementById('fileHealthPanel');
   if (issues.length === 0) {
@@ -1480,24 +3939,14 @@ function renderDashboard(issues) {
     </div>
   `).join('');
 
-  entries.forEach(([, obj], idx) => {
-    const el = document.getElementById(`dash-counter-${idx}`);
-    const target = obj.items.length;
-    let current = 0;
-    const stepTime = Math.max(40, Math.floor(800 / Math.max(target, 1)));
-    const timer = setInterval(() => {
-      if (current < target) {
-        current++;
-        el.textContent = current;
-      } else {
-        clearInterval(timer);
-        el.classList.add('finished-pop');
-        setTimeout(() => {
-          el.classList.remove('finished-pop');
-        }, 3000);
-      }
-    }, stepTime);
-  });
+  if (isElementInViewport(grid)) {
+    runDashboardCountersOvershoot();
+  }
+  renderLatestHeroSlide();
+  renderBarChart();
+  renderPieChart();
+  renderProgressStats();
+  setupPerBlockVisibilityObserver();
 }
 
 function switchAdminView(view) {
@@ -1505,6 +3954,7 @@ function switchAdminView(view) {
   document.getElementById('viewSectionManager').style.display = view === 'section' ? 'block' : 'none';
   document.getElementById('viewSetupManager').style.display = view === 'setup' ? 'block' : 'none';
   if (view === 'setup') renderSetupManager();
+  syncPcNavbarTabActive();
   updateFloatingSecActions();
 }
 
@@ -1561,7 +4011,6 @@ function renderSectionItemsList() {
   }).join('');
 }
 
-// Quản lý nội dung của từng Section
 function openSectionManager(secFile) {
   AdminState.currentSecFile = secFile;
   AdminState.selectedIds.clear();
@@ -1606,7 +4055,7 @@ function updateBulkDeleteBtn() {
 }
 
 function getAllBulkEditableFields(items) {
-  const defs = [
+  return [
     { key: 'isApp', label: 'Loại nội dung (isApp)', type: 'boolean' },
     { key: 'title', label: 'Tiêu đề ứng dụng / bài viết', type: 'text', rows: 1 },
     { key: 'description', label: 'Mô tả ngắn bên ngoài Card', type: 'text', rows: 2 },
@@ -1627,8 +4076,6 @@ function getAllBulkEditableFields(items) {
     { key: 'rating', label: 'Điểm đánh giá sao', type: 'number', rows: 1 },
     { key: 'downloadLinks', label: 'Danh sách link tải (Mỗi dòng: Tên Server | URL)', type: 'downloadLinks', rows: 5 }
   ];
-
-  return defs;
 }
 
 function formatBulkFieldValue(item, def) {
@@ -1742,6 +4189,7 @@ async function saveBulkSharedChanges() {
 
   await persistJsonFile(secObj.jsonFile, secObj.items);
   addAdminLog(`Đã lưu tạm sửa hàng loạt ${selectedItems.length} mục trong ${secObj.jsonFile} (chờ đẩy server)`);
+  addNotificationItem(`Chỉnh sửa dữ liệu hàng loạt: ${selectedItems.length} mục trong ${secObj.jsonFile}`, 'info');
   closeAdminModal('bulkSharedEditorModal');
   location.reload();
 }
@@ -1752,15 +4200,18 @@ async function deleteSingleItem(id) {
   secObj.items = secObj.items.filter(i => i.id !== id);
   await persistJsonFile(secObj.jsonFile, secObj.items);
   addAdminLog(`Đã xóa tạm thời 1 mục (${id}) trong ${secObj.jsonFile}`);
+  addNotificationItem(`Đã xóa 1 nội dung (${id}) trong ${secObj.jsonFile}`, 'info');
   location.reload();
 }
 
 async function bulkDeleteSelected() {
   if (!confirm(`Xác nhận xóa ${AdminState.selectedIds.size} nội dung đã chọn?`)) return;
   const secObj = AdminState.sectionsData[AdminState.currentSecFile];
+  const delCount = AdminState.selectedIds.size;
   secObj.items = secObj.items.filter(i => !AdminState.selectedIds.has(i.id));
   await persistJsonFile(secObj.jsonFile, secObj.items);
-  addAdminLog(`Đã xóa tạm thời hàng loạt ${AdminState.selectedIds.size} mục trong ${secObj.jsonFile}`);
+  addAdminLog(`Đã xóa tạm thời hàng loạt ${delCount} mục trong ${secObj.jsonFile}`);
+  addNotificationItem(`Đã xóa hàng loạt ${delCount} nội dung trong ${secObj.jsonFile}`, 'info');
   location.reload();
 }
 
@@ -1778,7 +4229,6 @@ async function pasteToField(id) {
   }
 }
 
-// Tạo ô nhập tự động giãn theo nội dung + Nút X xóa nhanh & nút Dán nằm bên phải dòng mô tả + Nút giữ kéo giãn ở góc dưới phải
 function createAutoExpandField(id, label, placeholder, value = '', rows = 1) {
   return `
     <div class="field-group">
@@ -1825,7 +4275,6 @@ function startDragResize(e, targetId) {
   window.addEventListener('touchend', onUp);
 }
 
-// Mở Popup Thêm mới / Chỉnh sửa đầy đủ toàn bộ các trường của JSON
 function openItemEditorModal(itemId) {
   AdminState.editingItemId = itemId;
   const secObj = AdminState.sectionsData[AdminState.currentSecFile];
@@ -1917,9 +4366,11 @@ async function saveCurrentEditedItem() {
     const idx = secObj.items.findIndex(i => i.id === AdminState.editingItemId);
     if (idx !== -1) secObj.items[idx] = payload;
     addAdminLog(`Đã lưu tạm "${payload.title}" trong ${secObj.jsonFile} (chưa đẩy GitHub)`);
+    addNotificationItem(`Chỉnh sửa dữ liệu: "${payload.title}" (${secObj.jsonFile})`, 'info');
   } else {
     secObj.items.unshift(payload);
     addAdminLog(`Đã thêm tạm "${payload.title}" vào ${secObj.jsonFile} (chưa đẩy GitHub)`);
+    addNotificationItem(`Thêm mới dữ liệu: "${payload.title}" (${secObj.jsonFile})`, 'info');
   }
 
   await persistJsonFile(secObj.jsonFile, secObj.items);
@@ -1927,7 +4378,6 @@ async function saveCurrentEditedItem() {
   location.reload();
 }
 
-// Chỉnh Card Style (40 kiểu chi tiết) & Slide Style (20 kiểu chi tiết) cho Section đang chọn
 function openSectionConfigModal() {
   const secFile = AdminState.currentSecFile;
   const meta = AdminState.setup.sections[secFile];
@@ -2006,11 +4456,11 @@ async function saveSectionConfig() {
 
   await persistJsonFile('setup.json', AdminState.setup);
   addAdminLog(`Đã lưu tạm cấu hình Card/Slide cho ${secFile} (chưa đẩy GitHub)`);
+  addNotificationItem(`Dữ liệu cập nhật: Cấu hình Card/Slide cho ${secFile}`, 'info');
   closeAdminModal('secConfigModal');
   location.reload();
 }
 
-// Cấu hình toàn cục setup.json (Thứ tự slotsection, Loading 20 kiểu, Slide Hero)
 function renderSetupManager() {
   const loads = AdminState.setup.catalogs?.loadingStyles || [];
   const cards = AdminState.setup.catalogs?.cardStyles || [];
@@ -2063,6 +4513,7 @@ async function saveGlobalSetupConfig() {
 
   await persistJsonFile('setup.json', AdminState.setup);
   addAdminLog('Đã lưu tạm cấu hình toàn cục Tabs/setup.json (chưa đẩy GitHub)');
+  addNotificationItem('Dữ liệu cập nhật: Cấu hình toàn cục Tabs/setup.json', 'info');
   location.reload();
 }
 
