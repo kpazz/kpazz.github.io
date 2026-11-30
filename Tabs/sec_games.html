@@ -1,0 +1,71 @@
+<section id="section-box-games" class="kp-sec-games-container liquid-glass" style="border-radius:24px; padding:16px;">
+  <style>
+    .kp-sec-games-container .sec-games-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px; cursor: pointer; gap: 10px;
+    }
+    .kp-sec-games-track {
+      display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth;
+    }
+    .kp-sec-games-card {
+      min-width: 245px; max-width: 260px; flex-shrink: 0;
+      border-radius: 18px; overflow: hidden;
+      background: rgba(255,255,255,0.22); border: 1px solid var(--glass-border);
+    }
+  </style>
+
+  <div class="sec-games-header" onclick="openSectionAllPopup('sec_games.html')">
+    <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+      <div style="width:40px;height:40px;border-radius:12px;background:rgba(255,45,85,0.16);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <i id="secGamesIcon" class="fa-solid fa-gamepad" style="color:#ff2d55;font-size:18px;"></i>
+      </div>
+      <div style="min-width:0;">
+        <h2 id="secGamesTitle" class="clamp-1" style="margin:0; font-size:17px; font-weight:800;">Trò Chơi Đã Mở Khóa</h2>
+        <p id="secGamesSub" class="clamp-1" style="margin:2px 0 0; font-size:12.5px; color:var(--text-sub);">Chạm để lọc toàn bộ game</p>
+      </div>
+    </div>
+    <span style="font-size:12px; font-weight:700; color:#ff2d55; white-space:nowrap;">
+      Tất cả <i class="fa-solid fa-angle-right"></i>
+    </span>
+  </div>
+
+  <div id="secGamesTrack" class="kp-sec-games-track"></div>
+</section>
+
+<script>
+(function initSecGames() {
+  const secObj = KPazzStore.sectionsData['sec_games.html'];
+  if (!secObj) return;
+  const { meta, items } = secObj;
+  document.getElementById('secGamesTitle').textContent = meta.title;
+  document.getElementById('secGamesSub').textContent = meta.subtitle;
+  document.getElementById('secGamesIcon').className = `fa-solid ${meta.icon}`;
+  document.getElementById('secGamesIcon').style.color = meta.iconColor;
+
+  const track = document.getElementById('secGamesTrack');
+  track.innerHTML = items.map(item => `
+    <article class="kp-card kp-sec-games-card" onclick="openItemDetail('${item.id}')">
+      <div style="position:relative; height:135px;">
+        <img src="${item.banner || item.icon}" style="width:100%;height:100%;object-fit:cover;">
+        <span class="time-badge" style="position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,0.72);color:#fff;">
+          ${formatRelativeDateLabel(item.date)}
+        </span>
+      </div>
+      <div style="padding:11px;">
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;">
+          <img src="${item.icon}" style="width:42px;height:42px;border-radius:11px;object-fit:cover;flex-shrink:0;">
+          <div style="min-width:0;flex:1;">
+            <h3 class="clamp-2" style="margin:0 0 2px;font-size:13.5px;font-weight:800;">${item.title}</h3>
+            <p class="clamp-2" style="margin:0;font-size:11.5px;color:var(--text-sub);">${item.description}</p>
+          </div>
+        </div>
+        ${item.isApp ? `
+          <button class="btn-kp btn-primary" style="width:100%;padding:7px;font-size:12px;background:linear-gradient(135deg,#ff2d55,#d91b42);" onclick="openDownloadPopup('${item.id}', event)">
+            <i class="fa-solid fa-gamepad"></i> Tải Game (${item.fileSize})
+          </button>
+        ` : ''}
+      </div>
+    </article>
+  `).join('');
+})();
+</script>

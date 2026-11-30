@@ -1,315 +1,2072 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KPazz Admin Dashboard</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <style>
-    :root {
-      --bg-gradient: radial-gradient(circle at 20% 20%, #dbeafe 0%, transparent 45%), #eef2f7;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --glass-bg: rgba(255, 255, 255, 0.65);
-      --glass-border: rgba(255, 255, 255, 0.85);
-      --accent: #2563eb;
-      --danger: #ef4444;
-    }
-    html.dark {
-      --bg-gradient: radial-gradient(circle at 20% 20%, rgba(30, 58, 138, 0.35) 0%, transparent 45%), #070b14;
-      --text-primary: #f8fafc;
-      --text-secondary: #94a3b8;
-      --glass-bg: rgba(15, 23, 42, 0.65);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --accent: #38bdf8;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg-gradient);
-      background-attachment: fixed;
-      color: var(--text-primary);
-      padding-top: 76px;
-    }
-    .liquid-glass {
-      background: var(--glass-bg);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid var(--glass-border);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-    }
-    header {
-      position: fixed;
-      top: 5px;
-      left: 5px;
-      width: calc(100% - 10px);
-      height: 60px;
-      border-radius: 18px;
-      padding: 0 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 100;
-    }
-    .container { max-width: 1200px; margin: 0 auto; padding: 16px; }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-    .stat-card { padding: 16px; border-radius: 20px; }
-    .stat-card h3 { font-size: 1.6rem; margin-top: 6px; color: var(--accent); }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    input, select, textarea {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.18);
-      color: var(--text-primary);
-      font-size: 0.85rem;
-    }
-    .btn {
-      padding: 9px 15px;
-      border-radius: 12px;
-      border: none;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn.danger { background: var(--danger); }
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
-    th, td { padding: 10px; text-align: left; border-bottom: 1px solid var(--glass-border); font-size: 0.85rem; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>KPazz Admin - Hệ Thống Quản Trị Dữ Liệu Tabs</title>
+<link rel="icon" type="image/png" href="CydiaIcon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root {
+  --bg-page: linear-gradient(135deg, #e8f0fe 0%, #f3e8ff 50%, #e0f2fe 100%);
+  --glass-bg: rgba(255, 255, 255, 0.94);
+  --glass-bg-strong: rgba(255, 255, 255, 0.98);
+  --glass-input: rgba(255, 255, 255, 0.98);
+  --glass-border: rgba(255, 255, 255, 0.96);
+  --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.14);
+  --item-card-bg: rgba(255, 255, 255, 0.98);
+  --item-card-border: rgba(148, 163, 184, 0.24);
+  --text-main: #0f172a;
+  --text-sub: #475569;
+  --text-muted: #64748b;
+  --accent: #007aff;
+  --accent-glow: rgba(0, 122, 255, 0.25);
+  --theme-speed: 4s;
+}
+html.dark {
+  --bg-page: linear-gradient(135deg, #090d16 0%, #111827 50%, #0f172a 100%);
+  --glass-bg: rgba(22, 28, 45, 0.65);
+  --glass-bg-strong: rgba(26, 34, 54, 0.90);
+  --glass-input: rgba(42, 53, 82, 0.95);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.48);
+  --item-card-bg: rgba(255, 255, 255, 0.22);
+  --item-card-border: rgba(255, 255, 255, 0.15);
+  --text-main: #f8fafc;
+  --text-sub: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-glow: rgba(56, 189, 248, 0.28);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: color var(--theme-speed) ease;
+}
+input, textarea, select { font-size: 16px !important; }
+
+input[type="checkbox"] {
+  accent-color: #16a34a;
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.page-bg-layer {
+  position: fixed; inset: 0; z-index: -2;
+  background: var(--bg-page);
+  transition: background var(--theme-speed) ease;
+}
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: background var(--theme-speed) ease, border-color var(--theme-speed) ease;
+}
+.liquid-glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: background var(--theme-speed) ease;
+}
+
+.mgr-item-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 11px;
+  border-radius: 16px;
+  background: var(--item-card-bg);
+  border: 1px solid var(--item-card-border);
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+  transition: background var(--theme-speed) ease, border-color var(--theme-speed) ease, transform 0.25s ease;
+  min-width: 0;
+  cursor: pointer;
+}
+.mgr-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.mgr-item-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.mgr-item-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 800;
+  font-size: 13.5px;
+}
+.mgr-item-body {
+  flex: 1;
+  min-width: 0;
+}
+.mgr-item-desc {
+  font-size: 12px;
+  color: var(--text-sub);
+  line-height: 1.35;
+}
+.mgr-item-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 3px;
+  line-height: 1.35;
+}
+.mgr-item-actions {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  justify-content: space-between;
+  padding-top: 7px;
+  border-top: 1px solid var(--glass-border);
+}
+.mgr-item-actions .btn-kp {
+  flex: 1;
+  height: 34px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.mgr-items-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+.mgr-items-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Navbar Admin đồng bộ Index, nút trên navbar cân đối chiều cao & đẹp mắt */
+.kp-navbar {
+  position: fixed; top: 0; left: 0; right: 0; height: 64px; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 14px; gap: 10px;
+  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kp-navbar.scrolled-10 { top: 8px; left: 8px; right: 8px; border-radius: 20px; }
+
+.nav-brand { display: flex; align-items: center; gap: 8px; cursor: pointer; flex-shrink: 0; }
+.nav-brand img { width: 32px; height: 32px; border-radius: 9px; }
+.nav-brand span { font-weight: 800; font-size: 17px; letter-spacing: -0.2px; }
+.nav-brand small { font-size: 11px; color: var(--accent); font-weight: 700; }
+
+.icon-btn {
+  width: 38px; height: 38px; border-radius: 12px;
+  border: 1px solid var(--glass-border); background: rgba(255,255,255,0.22);
+  color: var(--text-main); display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; flex-shrink: 0; font-size: 15px;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.icon-btn:active { transform: scale(0.95); }
+
+.btn-kp {
+  border: none; border-radius: 12px; padding: 0 13px;
+  height: 38px;
+  font-size: 12.5px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  white-space: nowrap; line-height: 1;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-kp:active { transform: scale(0.96); }
+
+/* Hiệu ứng ẩn/hiện mượt mà cho cụm nút sửa hàng loạt */
+.bulk-edit-toggle-btn {
+  opacity: 0;
+  transform: translateX(-8px) scale(0.95);
+  pointer-events: none;
+  max-width: 0;
+  padding: 0;
+  overflow: hidden;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              padding 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bulk-edit-toggle-btn.show-bulk-edit {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+  pointer-events: auto;
+  max-width: 240px;
+  padding: 0 13px;
+}
+
+.kp-navbar .nav-actions {
+  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+}
+.kp-navbar .btn-kp.btn-github {
+  height: 38px;
+  min-width: 112px;
+  padding: 0 13px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  box-shadow: 0 3px 10px rgba(21, 128, 61, 0.28);
+}
+.kp-navbar .btn-home-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  padding: 0;
+  font-size: 15px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+@media (max-width: 420px) {
+  .kp-navbar { padding: 0 10px; gap: 6px; }
+  .nav-brand span { font-size: 15.5px; }
+  .kp-navbar .nav-actions { gap: 6px; }
+  .kp-navbar .btn-kp.btn-github { min-width: auto; padding: 0 10px; font-size: 12px; }
+}
+
+.btn-primary { background: linear-gradient(135deg, #007aff, #0056d6); color: #fff; }
+.btn-success { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+.btn-github { background: linear-gradient(135deg, #15803d, #166534); color: #ffffff; border: 1px solid rgba(255,255,255,0.28); }
+.btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); color: #fff; }
+.btn-glass { background: rgba(255,255,255,0.25); color: var(--text-main); border: 1px solid var(--glass-border); }
+.btn-clear-logs-red {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 3px 10px rgba(220, 38, 38, 0.28);
+}
+
+/* Các nút trong phần Quản lý chuyên mục Tabs nổi bật hơn nền và đồng nhất màu */
+.btn-menu-section {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 3px 10px rgba(29, 78, 216, 0.26);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: auto;
+  min-height: 40px;
+  padding: 8px 12px;
+}
+html.dark .btn-menu-section {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #ffffff;
+  border: 1px solid rgba(219, 234, 254, 0.32);
+  box-shadow: 0 3px 12px rgba(59, 130, 246, 0.3);
+}
+.menu-sec-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  text-align: left;
+  line-height: 1.3;
+  white-space: normal;
+}
+.menu-sec-badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+html.dark .menu-sec-badge {
+  background: rgba(15, 23, 42, 0.42);
+  color: #e0f2fe;
+  border: 1px solid rgba(224, 242, 254, 0.4);
+}
+
+/* Màu nền nút sửa & sửa hàng loạt màu xanh lá đậm, chữ và icon màu trắng */
+.btn-edit-highlight {
+  background: linear-gradient(135deg, #15803d, #166534);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: 0 3px 12px rgba(21, 128, 61, 0.38);
+}
+.btn-edit-highlight i {
+  color: #ffffff;
+}
+html.dark .btn-edit-highlight {
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: #ffffff;
+  border: 1px solid rgba(220, 252, 231, 0.45);
+  box-shadow: 0 4px 16px rgba(22, 163, 74, 0.42);
+}
+html.dark .btn-edit-highlight i {
+  color: #ffffff;
+}
+
+.btn-cancel-highlight {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 3px 10px rgba(234, 88, 12, 0.28);
+}
+html.dark .btn-cancel-highlight {
+  background: linear-gradient(135deg, #fb923c, #ea580c);
+  color: #ffffff;
+  border: 1px solid rgba(255, 237, 213, 0.35);
+  box-shadow: 0 3px 12px rgba(251, 146, 60, 0.32);
+}
+
+.btn-clear-highlight {
+  background: linear-gradient(135deg, #f43f5e, #e11d48);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 2px 8px rgba(225, 29, 72, 0.28);
+}
+html.dark .btn-clear-highlight {
+  background: linear-gradient(135deg, #fb7185, #e11d48);
+  color: #ffffff;
+  border: 1px solid rgba(255, 228, 230, 0.35);
+}
+
+.btn-paste-highlight {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 2px 8px rgba(5, 150, 105, 0.28);
+}
+html.dark .btn-paste-highlight {
+  background: linear-gradient(135deg, #34d399, #059669);
+  color: #06281e;
+  border: 1px solid rgba(209, 250, 229, 0.4);
+}
+
+/* Nút Chỉnh Slide, Card trong menu & nút Chỉnh Card & Slide nổi bật trên cả nền sáng và nền tối */
+.btn-card-slide {
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 4px 14px rgba(109, 40, 217, 0.32);
+}
+html.dark .btn-card-slide {
+  background: linear-gradient(135deg, #a855f7, #7e22ce);
+  color: #ffffff;
+  border: 1px solid rgba(243, 232, 255, 0.35);
+  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.36);
+}
+
+/* Giữ vị trí cố định không giật trang khi 2 nút inline mờ dần sang cụm nổi */
+.sec-action-reveal {
+  opacity: 1;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sec-action-reveal.faded-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Cụm nút nổi bên dưới phải navbar khi cuộn chạm tới dòng chọn tất cả */
+.floating-sec-actions {
+  position: fixed;
+  top: 79px; /* 64px navbar + 15px */
+  right: 14px;
+  z-index: 990;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.floating-sec-actions.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.floating-sec-main-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.floating-sec-bulk-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.floating-sec-bulk-row.active {
+  max-height: 46px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Drawer Menu Admin */
+.backdrop-overlay {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px); z-index: 1100; opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
+}
+.backdrop-overlay.show { opacity: 1; pointer-events: auto; }
+.kp-drawer {
+  position: fixed; top: 5px; bottom: 5px; left: 5px; width: min(320px, calc(100vw - 24px));
+  border-radius: 22px; z-index: 1150; display: flex; flex-direction: column; overflow: hidden;
+  transform: translateX(calc(-100% - 20px)); transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kp-drawer.open { transform: translateX(0); }
+
+.drawer-dash-btn {
+  width: 100%; height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 14px; background: rgba(0,122,255,0.14); color: var(--accent);
+  font-weight: 800; font-size: 14.5px; border: 1px solid var(--glass-border);
+  cursor: pointer; margin-bottom: 10px;
+}
+
+/* Main Admin Container */
+.admin-main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 80px 14px 40px;
+}
+
+/* Khung tìm kiếm nội dung trong mục ngay dưới ô chọn Grid */
+.sec-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--glass-input);
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  border-radius: 14px;
+  padding: 6px 10px;
+  margin-bottom: 12px;
+}
+.sec-search-box i.fa-magnifying-glass {
+  color: var(--accent);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.sec-search-box input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  outline: none;
+  height: 32px;
+  font-family: inherit;
+}
+
+/* Bộ chọn số cột Grid */
+.grid-selector-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.16);
+  border: 1px solid var(--glass-border);
+}
+.grid-col-btn {
+  height: 28px;
+  min-width: 34px;
+  padding: 0 9px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-sub);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+.grid-col-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 2px 8px var(--accent-glow);
+}
+html.dark .grid-col-btn.active {
+  color: #071324;
+}
+
+/* Grid thẻ đếm Dashboard mặc định 3 thẻ 1 hàng, hỗ trợ đổi 1, 2 hoặc 3 cột */
+.dashboard-counters-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.dashboard-counters-grid.cols-1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+.dashboard-counters-grid.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.dashboard-counters-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.dash-counter-card {
+  border-radius: 20px;
+  padding: 16px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.dash-counter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.dash-counter-icon {
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.dash-counter-title {
+  font-weight: 700;
+  font-size: 13.5px;
+  text-align: right;
+  min-width: 0;
+  line-height: 1.3;
+}
+.dash-counter-center {
+  text-align: center;
+  padding: 2px 0;
+}
+.dash-counter-file {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-align: center;
+  word-break: break-word;
+}
+@media (max-width: 640px) {
+  .dashboard-counters-grid:not(.cols-1):not(.cols-2) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .dashboard-counters-grid:not(.cols-1):not(.cols-2) .dash-counter-card {
+    padding: 11px 8px;
+    border-radius: 16px;
+    gap: 7px;
+  }
+  .dashboard-counters-grid:not(.cols-1):not(.cols-2) .dash-counter-icon {
+    font-size: 14px;
+  }
+  .dashboard-counters-grid:not(.cols-1):not(.cols-2) .dash-counter-title {
+    font-size: 11px;
+  }
+  .dashboard-counters-grid:not(.cols-1):not(.cols-2) .counter-value {
+    font-size: 24px;
+  }
+  .dashboard-counters-grid:not(.cols-1):not(.cols-2) .counter-value.finished-pop {
+    font-size: 29px !important;
+  }
+  .dashboard-counters-grid:not(.cols-1):not(.cols-2) .dash-counter-file {
+    font-size: 10px;
+  }
+}
+
+/* Hiệu ứng xóa từng mục nhật ký lần lượt */
+.log-entry-item {
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.2);
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  transition: opacity 0.25s ease, transform 0.25s ease, max-height 0.25s ease, margin 0.25s ease, padding 0.25s ease;
+  max-height: 80px;
+  overflow: hidden;
+}
+.log-entry-item.removing {
+  opacity: 0;
+  transform: translateX(24px) scale(0.96);
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: -8px;
+}
+
+/* Bộ đếm Dashboard: phóng to hơn 5px kèm màu đỏ giữ im 3s khi đếm xong */
+.counter-value {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--accent);
+  transition: font-size 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  display: inline-block;
+}
+.counter-value.finished-pop {
+  font-size: 37px !important; /* Phóng to hơn 5px */
+  color: #ff2d55 !important;
+}
+
+/* Ô nhập dữ liệu sáng nổi bật, tự giãn theo nội dung & có nút kéo giãn góc dưới phải */
+.field-group { margin-bottom: 14px; }
+.field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.field-hint { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); flex: 1; }
+.field-inline-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+.field-mini-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s ease;
+}
+.field-mini-btn:active { transform: scale(0.94); }
+
+.pat-input-wrap {
+  position: relative;
+  background: var(--glass-input);
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  border-radius: 16px;
+  padding: 6px 8px 6px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pat-input-wrap input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  outline: none;
+  font-family: inherit;
+}
+.pat-action-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  cursor: pointer;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+.pat-action-btn:active { transform: scale(0.94); }
+
+.bright-field-box {
+  position: relative;
+  background: var(--glass-input);
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  border-radius: 14px;
+  padding: 8px 26px 8px 12px;
+  display: flex;
+  align-items: flex-start;
+}
+.bright-field-box textarea, .bright-field-box input, .bright-field-box select {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  outline: none;
+  resize: none;
+  font-family: inherit;
+  line-height: 1.45;
+  overflow: hidden;
+}
+/* Nút giữ kéo giãn ô nhập dữ liệu ở mép dưới phải */
+.resize-grip-handle {
+  position: absolute;
+  bottom: 3px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  cursor: ns-resize;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  user-select: none;
+}
+
+/* Popup Admin & Thanh Lưu/Hủy cố định không dịch chuyển */
+.kp-modal-backdrop {
+  position: fixed; inset: 0; background: rgba(10, 15, 28, 0.58);
+  backdrop-filter: blur(8px); z-index: 1200;
+  display: flex; align-items: center; justify-content: center; padding: 12px;
+  opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
+}
+.kp-modal-backdrop.open { opacity: 1; pointer-events: auto; }
+.kp-modal-box {
+  width: min(760px, 100%); max-height: 92vh; border-radius: 24px;
+  display: flex; flex-direction: column; overflow: hidden;
+  transform: translateY(20px) scale(0.96); transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.kp-modal-backdrop.open .kp-modal-box { transform: translateY(0) scale(1); }
+
+.modal-fixed-header {
+  padding: 14px 18px; border-bottom: 1px solid var(--glass-border);
+  display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
+}
+.modal-scroll-content {
+  padding: 18px; overflow-y: auto; flex: 1;
+}
+.modal-fixed-footer {
+  padding: 12px 18px; border-top: 1px solid var(--glass-border);
+  background: var(--glass-bg-strong);
+  display: flex; justify-content: flex-end; gap: 10px; flex-shrink: 0;
+}
+
+.clamp-1 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+</style>
 </head>
 <body>
-  <header class="liquid-glass">
-    <div style="display:flex;align-items:center;gap:10px;cursor:pointer;" onclick="document.documentElement.classList.toggle('dark')">
-      <img src="CydiaIcon.png" onerror="this.src='https://placehold.co/48x48/2563eb/ffffff?text=KP'" style="width:32px;height:32px;border-radius:8px;" />
-      <strong>KPazz Admin Panel</strong>
-    </div>
-    <div style="display:flex;gap:10px;">
-      <a href="index.html" class="btn" style="text-decoration:none;"><i class="fa-solid fa-house"></i> Trang chủ</a>
-    </div>
-  </header>
 
-  <div class="container">
-    <!-- Thống kê file & dữ liệu -->
-    <div class="stats-grid">
-      <div class="stat-card liquid-glass">
-        <span style="color:var(--text-secondary);font-size:0.82rem;"><i class="fa-solid fa-file-code"></i> File JSON đang quản lý</span>
-        <h3 id="stat-filename">sec_APPios.json</h3>
-      </div>
-      <div class="stat-card liquid-glass">
-        <span style="color:var(--text-secondary);font-size:0.82rem;"><i class="fa-solid fa-layer-group"></i> Tổng số mục</span>
-        <h3 id="stat-total-items">0</h3>
-      </div>
-      <div class="stat-card liquid-glass">
-        <span style="color:var(--text-secondary);font-size:0.82rem;"><i class="fa-solid fa-mobile-screen"></i> Số lượng App có link tải</span>
-        <h3 id="stat-total-apps">0</h3>
-      </div>
-      <div class="stat-card liquid-glass">
-        <span style="color:var(--text-secondary);font-size:0.82rem;"><i class="fa-solid fa-hard-drive"></i> Kích thước JSON ước tính</span>
-        <h3 id="stat-json-size">0 KB</h3>
-      </div>
-    </div>
+<div class="page-bg-layer"></div>
 
-    <!-- Chọn file JSON & Xuất file -->
-    <div class="liquid-glass" style="padding:18px;border-radius:22px;margin-bottom:20px;">
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px;">
-        <div style="display:flex;gap:10px;align-items:center;">
-          <select id="json-file-selector" style="width:230px;" onchange="loadSelectedJson(this.value)">
-            <option value="Tabs/sec_APPios.json">Tabs/sec_APPios.json</option>
-            <option value="Tabs/sec_Jailbreak.json">Tabs/sec_Jailbreak.json</option>
-            <option value="Tabs/sec_Media.json">Tabs/sec_Media.json</option>
-            <option value="Tabs/sec_TechTips.json">Tabs/sec_TechTips.json</option>
-            <option value="Tabs/Slidehero.json">Tabs/Slidehero.json</option>
-          </select>
-          <input type="file" id="upload-local-json" accept=".json" style="width:220px;" />
-        </div>
-        <button class="btn" onclick="exportUpdatedJson()"><i class="fa-solid fa-file-export"></i> Xuất / Tải JSON đã sửa</button>
-      </div>
-
-      <!-- Form Thêm / Sửa Item -->
-      <h4 style="margin-bottom:10px;"><i class="fa-solid fa-pen-to-square"></i> Thêm / Cập nhật nội dung</h4>
-      <input type="hidden" id="edit-index" value="-1" />
-      <div class="form-grid">
-        <input id="f-title" placeholder="Tiêu đề *" />
-        <input id="f-author" placeholder="Tác giả" />
-        <input id="f-version" placeholder="Phiên bản (vd: 2.1.0)" />
-        <input id="f-date" type="date" />
-        <input id="f-icon" placeholder="Link Icon (URL)" />
-        <input id="f-banner" placeholder="Link Banner (URL)" />
-        <input id="f-category" placeholder="Thể loại" />
-        <input id="f-filesize" placeholder="Dung lượng (vd: 54 MB)" />
-        <input id="f-format" placeholder="Định dạng file (IPA/APK/PDF)" />
-        <select id="f-isapp">
-          <option value="true">Là Ứng dụng (Có nút tải)</option>
-          <option value="false">Bài viết / Tin tức (Không nút tải)</option>
-        </select>
-        <input id="f-video" placeholder="Link Video review (tuỳ chọn)" />
-        <input id="f-screens" placeholder="Link list screenshot (cách nhau dấu phẩy)" />
-      </div>
-      <div class="form-grid">
-        <textarea id="f-desc" rows="2" placeholder="Mô tả chi tiết..."></textarea>
-        <textarea id="f-links" rows="2" placeholder="Link tải (Định dạng: Tên Server|URL, cách nhau dấu phẩy)"></textarea>
-      </div>
-      <button class="btn" onclick="saveItemForm()"><i class="fa-solid fa-floppy-disk"></i> Lưu mục này</button>
-    </div>
-
-    <!-- Bảng danh sách mục trong JSON -->
-    <div class="liquid-glass" style="padding:18px;border-radius:22px;overflow-x:auto;">
-      <h4><i class="fa-solid fa-list-check"></i> Danh sách nội dung trong JSON</h4>
-      <table>
-        <thead>
-          <tr>
-            <th>Icon</th>
-            <th>Tiêu đề</th>
-            <th>Tác giả</th>
-            <th>Phiên bản</th>
-            <th>Loại</th>
-            <th>Thao tác</th>
-          </tr>
-        </thead>
-        <tbody id="admin-items-tbody"></tbody>
-      </table>
+<!-- Navbar Admin -->
+<header id="adminNavbar" class="kp-navbar liquid-glass">
+  <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+    <button class="icon-btn" onclick="openAdminDrawer()" aria-label="Mở menu"><i class="fa-solid fa-bars" style="color:var(--accent);"></i></button>
+    <div class="nav-brand" onclick="switchAdminView('dashboard')" title="Về trang Dashboard">
+      <img src="CydiaIcon.png" onerror="this.src='https://placehold.co/64x64/007aff/fff?text=KP'">
+      <span>KPazz <small>Admin</small></span>
     </div>
   </div>
 
-  <script>
-    let currentJsonData = { sectionTitle: "", items: [] };
+  <div class="nav-actions">
+    <button class="btn-kp btn-github" onclick="openGithubPushModal()" title="Đẩy toàn bộ dữ liệu Tabs lên GitHub Repo">
+      <i class="fa-brands fa-github"></i> <span id="ghPushBtnLabel">Đẩy lên server 0</span>
+    </button>
+    <a href="index.html" class="btn-kp btn-primary btn-home-icon" style="text-decoration:none;" title="Trang Chủ" aria-label="Trang Chủ">
+      <i class="fa-solid fa-house"></i>
+    </a>
+  </div>
+</header>
 
-    if (localStorage.getItem("kp_theme") === "dark") {
-      document.documentElement.classList.add("dark");
+<!-- Cụm nút nổi bên dưới phải navbar khi cuộn chạm tới dòng chọn tất cả -->
+<div id="floatingSecActions" class="floating-sec-actions liquid-glass-strong">
+  <div class="floating-sec-main-row">
+    <button class="btn-kp btn-card-slide" onclick="openSectionConfigModal()">
+      <i class="fa-solid fa-wand-magic-sparkles"></i> Chỉnh Card & Slide
+    </button>
+    <button class="btn-kp btn-primary" onclick="openItemEditorModal(null)">
+      <i class="fa-solid fa-plus"></i> Thêm mới nội dung
+    </button>
+  </div>
+  <div id="floatingSecBulkRow" class="floating-sec-bulk-row">
+    <button class="btn-kp btn-danger bulk-edit-toggle-btn" id="floatingBtnBulkDelete" onclick="bulkDeleteSelected()">
+      <i class="fa-solid fa-trash-can"></i> Xóa đã chọn (<span id="floatingSelectedCount">0</span>)
+    </button>
+    <button id="floatingBtnBulkEditShared" class="btn-kp btn-edit-highlight bulk-edit-toggle-btn" onclick="openBulkSharedEditorModal()">
+      <i class="fa-solid fa-layer-group"></i> Sửa hàng loạt (<span id="floatingBulkEditCount">0</span>)
+    </button>
+  </div>
+</div>
+
+<!-- Drawer Menu Admin -->
+<div class="backdrop-overlay" id="adminMenuBackdrop" onclick="closeAdminDrawer()"></div>
+<aside id="adminDrawer" class="kp-drawer liquid-glass-strong">
+  <div style="padding:14px; border-bottom:1px solid var(--glass-border); display:flex; align-items:center; justify-content:space-between;">
+    <div class="nav-brand" onclick="toggleThemeSlow4s()" title="Bấm đổi giao diện Sáng/Tối 4s">
+      <img src="CydiaIcon.png" onerror="this.src='https://placehold.co/64x64/007aff/fff?text=KP'">
+      <span>KPazz <small>Admin</small></span>
+    </div>
+    <button class="icon-btn" onclick="closeAdminDrawer()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <div style="padding:14px; overflow-y:auto; flex:1; display:flex; flex-direction:column;">
+    <!-- Nút Dashboard -->
+    <button class="drawer-dash-btn" onclick="switchAdminView('dashboard'); closeAdminDrawer();">
+      <i class="fa-solid fa-chart-pie"></i> Dashboard
+    </button>
+
+    <!-- Nút chỉnh Slide, Card ngay bên dưới nút Dashboard -->
+    <button class="btn-kp btn-card-slide" style="width:100%; justify-content:flex-start; margin-bottom:44px;" onclick="switchAdminView('setup'); closeAdminDrawer();">
+      <i class="fa-solid fa-sliders"></i> Cấu hình Slide, Card & Thứ tự
+    </button>
+
+    <div style="font-size:11.5px; font-weight:700; color:var(--text-muted); margin-bottom:8px; text-transform:uppercase;">Quản lý chuyên mục Tabs</div>
+    <div id="adminMenuSections" style="display:flex; flex-direction:column; gap:6px; margin-bottom:16px;"></div>
+
+    <div style="margin-top:auto; padding-top:14px; border-top:1px solid var(--glass-border); text-align:center; font-size:12px; color:var(--text-muted);">
+      Bản quyền KPazz Admin @<span class="auto-year"></span>
+    </div>
+  </div>
+</aside>
+
+<!-- Nội dung chính Admin -->
+<main class="admin-main">
+  <!-- VIEW 1: DASHBOARD RIÊNG BIỆT -->
+  <div id="viewDashboard">
+    <!-- Báo cáo kiểm tra tình trạng file trong thư mục Tabs -->
+    <div id="fileHealthPanel" class="liquid-glass" style="border-radius:20px; padding:16px; margin-bottom:18px;"></div>
+
+    <!-- Thanh tùy chọn Grid 1, 2 hoặc 3 cột cho Dashboard (mặc định 3) -->
+    <div style="display:flex; justify-content:flex-end; align-items:center; gap:8px; margin-bottom:10px;">
+      <span style="font-size:12px; font-weight:700; color:var(--text-sub);">Hiển thị Grid:</span>
+      <div class="grid-selector-group" id="dashGridSelector">
+        <button type="button" class="grid-col-btn" data-cols="1" onclick="setDashboardGridCols(1)">1</button>
+        <button type="button" class="grid-col-btn" data-cols="2" onclick="setDashboardGridCols(2)">2</button>
+        <button type="button" class="grid-col-btn active" data-cols="3" onclick="setDashboardGridCols(3)">3</button>
+      </div>
+    </div>
+
+    <!-- Bộ đếm số lượng nội dung các Section (chạy từ 0 -> tổng số, phóng to +5px màu đỏ 3s) -->
+    <div id="dashboardCountersGrid" class="dashboard-counters-grid cols-3"></div>
+
+    <!-- Lịch sử chỉnh sửa, thêm mới, xóa nội dung -->
+    <div class="liquid-glass" style="border-radius:20px; padding:18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; font-size:16px;"><i class="fa-solid fa-clock-rotate-left" style="color:var(--accent);"></i> Lịch sử chỉnh sửa & thay đổi dữ liệu</h3>
+        <button class="btn-kp btn-clear-logs-red" id="btnClearAdminLogs" onclick="clearAdminLogsSequential()">
+          <i class="fa-solid fa-trash"></i> Xóa nhật ký
+        </button>
+      </div>
+      <div id="adminHistoryLogs" style="display:flex; flex-direction:column; gap:8px; max-height:280px; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: QUẢN LÝ NỘI DUNG TỪNG SECTION (THÊM / SỬA / XÓA 1 HOẶC XÓA NHIỀU + CHỈNH SLIDE/CARD) -->
+  <div id="viewSectionManager" style="display:none;">
+    <div class="liquid-glass" style="border-radius:22px; padding:14px; margin-bottom:16px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+        <div>
+          <h2 id="mgrSectionTitle" style="margin:0; font-size:19px;"></h2>
+          <span id="mgrSectionFile" style="font-size:12px; color:var(--text-muted);"></span>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button id="inlineCardSlideBtn" class="btn-kp btn-card-slide sec-action-reveal" onclick="openSectionConfigModal()">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Chỉnh Card & Slide
+          </button>
+          <button id="inlineAddItemBtn" class="btn-kp btn-primary sec-action-reveal" onclick="openItemEditorModal(null)">
+            <i class="fa-solid fa-plus"></i> Thêm mới nội dung
+          </button>
+        </div>
+      </div>
+
+      <div id="selectAllRow" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAllItems(this.checked)">
+            <label for="selectAllCheckbox" style="font-size:13px; font-weight:700; cursor:pointer;">Chọn tất cả nội dung để xóa hàng loạt</label>
+          </div>
+          <button class="btn-kp btn-danger bulk-edit-toggle-btn" id="btnBulkDelete" onclick="bulkDeleteSelected()">
+            <i class="fa-solid fa-trash-can"></i> Xóa đã chọn (<span id="selectedCount">0</span>)
+          </button>
+          <button id="btnBulkEditShared" class="btn-kp btn-edit-highlight bulk-edit-toggle-btn" onclick="openBulkSharedEditorModal()">
+            <i class="fa-solid fa-layer-group"></i> Sửa hàng loạt (<span id="bulkEditSelectedCount">0</span>)
+          </button>
+        </div>
+
+        <div class="grid-selector-group" id="secGridSelector">
+          <button type="button" class="grid-col-btn" data-sec-cols="1" onclick="setSectionItemsCols(1)" title="1 thẻ 1 dòng">1 dòng</button>
+          <button type="button" class="grid-col-btn active" data-sec-cols="2" onclick="setSectionItemsCols(2)" title="2 thẻ 1 dòng">2 dòng</button>
+        </div>
+      </div>
+
+      <!-- Khung tìm kiếm nội dung có trong mục ngay dưới ô chọn Grid -->
+      <div class="sec-search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="secSearchInput" placeholder="Tìm kiếm nội dung có trong mục..." oninput="filterSectionItems(this.value)">
+        <button type="button" class="field-mini-btn btn-clear-highlight" title="Xóa từ khóa tìm kiếm" onclick="clearSectionSearch()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="mgrItemsList" class="mgr-items-grid cols-2"></div>
+    </div>
+  </div>
+
+  <!-- VIEW 3: CẤU HÌNH SETUP.JSON (SLIDE HERO, THỨ TỰ SLOTSECTION, 20 LOADING) -->
+  <div id="viewSetupManager" style="display:none;">
+    <div class="liquid-glass" style="border-radius:22px; padding:18px;">
+      <h2 style="margin:0 0 14px; font-size:19px;"><i class="fa-solid fa-sliders" style="color:var(--accent);"></i> Cấu hình hệ thống (Tabs/setup.json)</h2>
+      <div id="setupFormContainer"></div>
+      <div style="margin-top:16px; display:flex; gap:10px;">
+        <button class="btn-kp btn-primary" onclick="saveGlobalSetupConfig()">
+          <i class="fa-solid fa-floppy-disk"></i> Lưu cấu hình & Tải lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="liquid-glass" style="border-radius:18px; padding:14px; text-align:center; font-size:12.5px; color:var(--text-muted); margin-top:24px;">
+    KPazz Admin Control Panel © <span class="auto-year"></span>
+  </footer>
+</main>
+
+<!-- ======================================================================
+     POPUP ĐẨY CODE LÊN SERVER GITHUB REPO (NHẬP PAT TOKEN)
+     ====================================================================== -->
+<div class="kp-modal-backdrop" id="githubPushModal">
+  <div class="kp-modal-box liquid-glass-strong" style="width:min(460px, 100%);">
+    <div class="modal-fixed-header">
+      <h3 style="margin:0; font-size:17px;"><i class="fa-brands fa-github" style="color:var(--accent);"></i> Đẩy dữ liệu lên GitHub</h3>
+      <button class="icon-btn" onclick="closeAdminModal('githubPushModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="modal-scroll-content">
+      <div style="font-size:13px; font-weight:700; color:var(--accent); margin-bottom:10px;">
+        Số tệp lưu tạm sẽ đẩy lên: <span id="ghModalStagedCount">0</span>
+      </div>
+      <div class="field-group" style="margin-bottom:8px;">
+        <label class="field-hint" style="margin-bottom:6px;">Nhập mã Personal Access Token (PAT):</label>
+        <div class="pat-input-wrap">
+          <input type="password" id="ghPatInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off">
+          <button type="button" class="pat-action-btn btn-clear-highlight" title="Xóa nhanh" onclick="document.getElementById('ghPatInput').value='';"><i class="fa-solid fa-xmark"></i></button>
+          <button type="button" class="pat-action-btn btn-paste-highlight" title="Dán" onclick="pasteToField('ghPatInput')"><i class="fa-solid fa-paste"></i></button>
+        </div>
+      </div>
+      <div id="ghPushStatusMsg" style="font-size:12.5px; color:var(--text-sub); margin-top:8px; line-height:1.45;"></div>
+    </div>
+
+    <div class="modal-fixed-footer">
+      <button class="btn-kp btn-cancel-highlight" onclick="closeAdminModal('githubPushModal')">
+        <i class="fa-solid fa-xmark"></i> Hủy bỏ
+      </button>
+      <button class="btn-kp btn-github" id="btnConfirmGithubPush" onclick="executeGithubPush()">
+        <i class="fa-solid fa-cloud-arrow-up"></i> Đẩy lên Server
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================
+     POPUP CHỈNH SỬA HÀNG LOẠT TOÀN BỘ THÀNH PHẦN CHO CÁC MỤC ĐANG CHỌN
+     ====================================================================== -->
+<div class="kp-modal-backdrop" id="bulkSharedEditorModal">
+  <div class="kp-modal-box liquid-glass-strong">
+    <div class="modal-fixed-header">
+      <h3 id="bulkSharedHeading" style="margin:0; font-size:17px;"><i class="fa-solid fa-layer-group" style="color:var(--accent);"></i> Chỉnh sửa hàng loạt</h3>
+      <button class="icon-btn" onclick="closeAdminModal('bulkSharedEditorModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="modal-scroll-content" id="bulkSharedFieldsBody"></div>
+
+    <div class="modal-fixed-footer">
+      <button class="btn-kp btn-cancel-highlight" onclick="closeAdminModal('bulkSharedEditorModal')">
+        <i class="fa-solid fa-xmark"></i> Hủy bỏ
+      </button>
+      <button class="btn-kp btn-primary" onclick="saveBulkSharedChanges()">
+        <i class="fa-solid fa-floppy-disk"></i> Lưu tạm thời
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================
+     POPUP THÊM / CHỈNH SỬA NỘI DUNG JSON (NÚT LƯU & HỦY CỐ ĐỊNH, Ô TỰ GIÃN + KÉO GIÃN)
+     ====================================================================== -->
+<div class="kp-modal-backdrop" id="itemEditorModal">
+  <div class="kp-modal-box liquid-glass-strong">
+    <div class="modal-fixed-header">
+      <h3 id="editorModalHeading" style="margin:0; font-size:17px;"><i class="fa-solid fa-pen-to-square" style="color:var(--accent);"></i> Chỉnh sửa nội dung</h3>
+      <button class="icon-btn" onclick="closeAdminModal('itemEditorModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="modal-scroll-content" id="editorFieldsBody"></div>
+
+    <!-- Thanh nút Lưu và Hủy luôn cố định không dịch chuyển -->
+    <div class="modal-fixed-footer">
+      <button class="btn-kp btn-cancel-highlight" onclick="closeAdminModal('itemEditorModal')">
+        <i class="fa-solid fa-xmark"></i> Hủy bỏ
+      </button>
+      <button class="btn-kp btn-primary" onclick="saveCurrentEditedItem()">
+        <i class="fa-solid fa-floppy-disk"></i> Lưu tạm thời
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================================================================
+     POPUP CHỈNH CARD STYLE (40 KIỂU) & SLIDE STYLE (20 KIỂU) CHI TIẾT CHO SECTION
+     ====================================================================== -->
+<div class="kp-modal-backdrop" id="secConfigModal">
+  <div class="kp-modal-box liquid-glass-strong">
+    <div class="modal-fixed-header">
+      <h3 style="margin:0; font-size:17px;"><i class="fa-solid fa-palette" style="color:#a855f7;"></i> Cấu hình hiển thị & Chuyển động Section</h3>
+      <button class="icon-btn" onclick="closeAdminModal('secConfigModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-scroll-content" id="secConfigFields"></div>
+    <div class="modal-fixed-footer">
+      <button class="btn-kp btn-cancel-highlight" onclick="closeAdminModal('secConfigModal')"><i class="fa-solid fa-xmark"></i> Hủy bỏ</button>
+      <button class="btn-kp btn-primary" onclick="saveSectionConfig()"><i class="fa-solid fa-check"></i> Lưu tạm thời</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const AdminState = {
+  setup: null,
+  sectionsData: {},
+  currentSecFile: null,
+  editingItemId: null,
+  selectedIds: new Set(),
+  tabsDirHandle: null,
+  stagedFiles: JSON.parse(localStorage.getItem('kp_staged_files') || '[]'),
+  logs: JSON.parse(localStorage.getItem('kp_admin_logs') || '[]'),
+  dashGridCols: 3,
+  secItemsCols: 2,
+  secSearchQuery: '',
+  clearingLogs: false
+};
+
+document.querySelectorAll('.auto-year').forEach(e => e.textContent = new Date().getFullYear());
+
+function updateGithubPushButtonCount() {
+  const count = AdminState.stagedFiles.length;
+  const labelEl = document.getElementById('ghPushBtnLabel');
+  if (labelEl) {
+    labelEl.textContent = `Đẩy lên server ${count}`;
+  }
+  const modalCountEl = document.getElementById('ghModalStagedCount');
+  if (modalCountEl) {
+    modalCountEl.textContent = count;
+  }
+}
+updateGithubPushButtonCount();
+
+// Giao diện Sáng/Tối theo giờ & chuyển đổi chậm 4s
+(function initTheme() {
+  const saved = localStorage.getItem('kp_theme_manual');
+  if (saved) document.documentElement.classList.toggle('dark', saved === 'dark');
+  else {
+    const h = new Date().getHours();
+    document.documentElement.classList.toggle('dark', h >= 18 || h < 6);
+  }
+})();
+function toggleThemeSlow4s() {
+  const isDark = document.documentElement.classList.toggle('dark');
+  localStorage.setItem('kp_theme_manual', isDark ? 'dark' : 'light');
+}
+
+function setDashboardGridCols(cols) {
+  const validCols = [1, 2, 3].includes(Number(cols)) ? Number(cols) : 3;
+  AdminState.dashGridCols = validCols;
+  const grid = document.getElementById('dashboardCountersGrid');
+  if (grid) {
+    grid.classList.remove('cols-1', 'cols-2', 'cols-3');
+    grid.classList.add(`cols-${validCols}`);
+  }
+  document.querySelectorAll('#dashGridSelector .grid-col-btn').forEach(btn => {
+    btn.classList.toggle('active', Number(btn.dataset.cols) === validCols);
+  });
+}
+
+function setSectionItemsCols(cols) {
+  const validCols = Number(cols) === 1 ? 1 : 2;
+  AdminState.secItemsCols = validCols;
+  const list = document.getElementById('mgrItemsList');
+  if (list) {
+    list.classList.toggle('cols-2', validCols === 2);
+  }
+  document.querySelectorAll('#secGridSelector .grid-col-btn').forEach(btn => {
+    btn.classList.toggle('active', Number(btn.dataset.secCols) === validCols);
+  });
+}
+
+function filterSectionItems(query) {
+  AdminState.secSearchQuery = (query || '').trim().toLowerCase();
+  renderSectionItemsList();
+}
+
+function clearSectionSearch() {
+  const input = document.getElementById('secSearchInput');
+  if (input) input.value = '';
+  AdminState.secSearchQuery = '';
+  renderSectionItemsList();
+}
+
+function handleCardSelectClick(event, itemId) {
+  if (event.target.closest('button') || event.target.closest('input[type="checkbox"]')) {
+    return;
+  }
+  const chk = document.querySelector(`.item-chk[value="${CSS.escape(itemId)}"]`);
+  const nextChecked = !AdminState.selectedIds.has(itemId);
+  if (chk) chk.checked = nextChecked;
+  toggleItemSelect(itemId, nextChecked);
+}
+
+function updateFloatingSecActions() {
+  const secView = document.getElementById('viewSectionManager');
+  const selectAllRow = document.getElementById('selectAllRow');
+  const floatingBox = document.getElementById('floatingSecActions');
+  const inlineCardSlideBtn = document.getElementById('inlineCardSlideBtn');
+  const inlineAddItemBtn = document.getElementById('inlineAddItemBtn');
+  const navbar = document.getElementById('adminNavbar');
+
+  if (!secView || secView.style.display === 'none' || !selectAllRow || !floatingBox) {
+    if (floatingBox) floatingBox.classList.remove('visible');
+    if (inlineCardSlideBtn) inlineCardSlideBtn.classList.remove('faded-out');
+    if (inlineAddItemBtn) inlineAddItemBtn.classList.remove('faded-out');
+    return;
+  }
+
+  const navBottom = navbar.getBoundingClientRect().bottom;
+  const rowTop = selectAllRow.getBoundingClientRect().top;
+  const isFloatingActive = navBottom >= rowTop;
+
+  if (isFloatingActive) {
+    floatingBox.classList.add('visible');
+    if (inlineCardSlideBtn) inlineCardSlideBtn.classList.add('faded-out');
+    if (inlineAddItemBtn) inlineAddItemBtn.classList.add('faded-out');
+  } else {
+    floatingBox.classList.remove('visible');
+    if (inlineCardSlideBtn) inlineCardSlideBtn.classList.remove('faded-out');
+    if (inlineAddItemBtn) inlineAddItemBtn.classList.remove('faded-out');
+  }
+
+  syncBulkButtonsVisibility(isFloatingActive);
+}
+
+function syncBulkButtonsVisibility(isFloatingActive = false) {
+  const count = AdminState.selectedIds.size;
+  const inlineDelBtn = document.getElementById('btnBulkDelete');
+  const inlineEditBtn = document.getElementById('btnBulkEditShared');
+  const floatingBulkRow = document.getElementById('floatingSecBulkRow');
+  const floatingDelBtn = document.getElementById('floatingBtnBulkDelete');
+  const floatingEditBtn = document.getElementById('floatingBtnBulkEditShared');
+
+  document.getElementById('selectedCount').textContent = count;
+  document.getElementById('floatingSelectedCount').textContent = count;
+  document.getElementById('bulkEditSelectedCount').textContent = count;
+  document.getElementById('floatingBulkEditCount').textContent = count;
+
+  const showDelete = count > 0;
+  const showBulkEdit = count >= 2;
+
+  if (inlineDelBtn) inlineDelBtn.classList.toggle('show-bulk-edit', showDelete && !isFloatingActive);
+  if (inlineEditBtn) inlineEditBtn.classList.toggle('show-bulk-edit', showBulkEdit && !isFloatingActive);
+
+  if (floatingBulkRow) {
+    floatingBulkRow.classList.toggle('active', isFloatingActive && (showDelete || showBulkEdit));
+  }
+  if (floatingDelBtn) floatingDelBtn.classList.toggle('show-bulk-edit', isFloatingActive && showDelete);
+  if (floatingEditBtn) floatingEditBtn.classList.toggle('show-bulk-edit', isFloatingActive && showBulkEdit);
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('adminNavbar').classList.toggle('scrolled-10', window.scrollY >= 10);
+  updateFloatingSecActions();
+}, { passive: true });
+
+function openAdminDrawer() {
+  document.getElementById('adminDrawer').classList.add('open');
+  document.getElementById('adminMenuBackdrop').classList.add('show');
+}
+function closeAdminDrawer() {
+  document.getElementById('adminDrawer').classList.remove('open');
+  document.getElementById('adminMenuBackdrop').classList.remove('show');
+}
+
+function openAdminModal(id) { document.getElementById(id).classList.add('open'); }
+function closeAdminModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.kp-modal-backdrop').forEach(b => {
+  b.addEventListener('click', e => { if (e.target === b) b.classList.remove('open'); });
+});
+
+// Mở Popup đẩy dữ liệu lên GitHub Repo mặc định tài khoản kpazz (chỉ hiện ô nhập PAT)
+function openGithubPushModal() {
+  const savedPat = localStorage.getItem('kp_gh_pat') || '';
+  document.getElementById('ghPatInput').value = savedPat;
+  document.getElementById('ghPushStatusMsg').innerHTML = '';
+  updateGithubPushButtonCount();
+  openAdminModal('githubPushModal');
+}
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  bytes.forEach(b => { bin += String.fromCharCode(b); });
+  return btoa(bin);
+}
+
+async function executeGithubPush() {
+  const pat = document.getElementById('ghPatInput').value.trim();
+  const statusEl = document.getElementById('ghPushStatusMsg');
+  const btn = document.getElementById('btnConfirmGithubPush');
+
+  if (!pat) {
+    statusEl.innerHTML = '<span style="color:#ef4444;font-weight:700;"><i class="fa-solid fa-circle-exclamation"></i> Vui lòng nhập mã PAT trước khi đẩy dữ liệu.</span>';
+    return;
+  }
+
+  localStorage.setItem('kp_gh_pat', pat);
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang đẩy...';
+  statusEl.innerHTML = '<span style="color:var(--accent);font-weight:600;">Đang kết nối tới server GitHub...</span>';
+
+  const owner = 'kpazz';
+  const headers = {
+    'Authorization': `Bearer ${pat}`,
+    'Accept': 'application/vnd.github+json',
+    'Content-Type': 'application/json'
+  };
+
+  try {
+    const reposRes = await fetch(`https://api.github.com/users/${owner}/repos?per_page=100&sort=updated`, { headers });
+    if (!reposRes.ok) {
+      throw new Error(reposRes.status === 401 ? 'Mã PAT không hợp lệ hoặc đã hết hạn.' : `Không thể kết nối GitHub (${reposRes.status}).`);
+    }
+    const repos = await reposRes.json();
+    if (!Array.isArray(repos) || repos.length === 0) {
+      throw new Error('Không tìm thấy repository nào trên tài khoản.');
     }
 
-    async function loadSelectedJson(path) {
-      document.getElementById("stat-filename").textContent = path.split("/").pop();
-      try {
-        const res = await fetch(path + "?t=" + Date.now());
-        currentJsonData = await res.json();
-        renderAdminTable();
-      } catch (e) {
-        alert("Không tải được file trực tiếp (hãy dùng nút Chọn tệp JSON từ máy hoặc chạy qua Local Server).");
+    let targetRepo = repos.find(r => r.name.toLowerCase() === `${owner}.github.io`) || repos[0];
+    for (const r of repos) {
+      const checkTabs = await fetch(`https://api.github.com/repos/${owner}/${r.name}/contents/Tabs/setup.json`, { headers });
+      if (checkTabs.ok) {
+        targetRepo = r;
+        break;
       }
     }
 
-    document.getElementById("upload-local-json").addEventListener("change", function (e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      document.getElementById("stat-filename").textContent = file.name;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        currentJsonData = JSON.parse(ev.target.result);
-        renderAdminTable();
-      };
-      reader.readAsText(file);
-    });
-
-    function renderAdminTable() {
-      const items = currentJsonData.items || [];
-      document.getElementById("stat-total-items").textContent = items.length;
-      document.getElementById("stat-total-apps").textContent = items.filter(i => i.isApp).length;
-      const bytes = new Blob([JSON.stringify(currentJsonData)]).size;
-      document.getElementById("stat-json-size").textContent = (bytes / 1024).toFixed(2) + " KB";
-
-      document.getElementById("admin-items-tbody").innerHTML = items.map((it, idx) => `
-        <tr>
-          <td><img src="${it.icon}" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" /></td>
-          <td><strong>${it.title}</strong></td>
-          <td>${it.author || ""}</td>
-          <td>v${it.version || "1.0"}</td>
-          <td>${it.isApp ? "Ứng dụng" : "Nội dung"}</td>
-          <td style="display:flex;gap:6px;">
-            <button class="btn" style="padding:5px 10px;" onclick="editItem(${idx})"><i class="fa-solid fa-pen"></i></button>
-            <button class="btn danger" style="padding:5px 10px;" onclick="deleteItem(${idx})"><i class="fa-solid fa-trash"></i></button>
-          </td>
-        </tr>
-      `).join("");
-    }
-
-    function saveItemForm() {
-      const idx = parseInt(document.getElementById("edit-index").value, 10);
-      const rawLinks = document.getElementById("f-links").value.trim();
-      const parsedLinks = rawLinks ? rawLinks.split(",").map(pair => {
-        const [server, url] = pair.split("|");
-        return { server: (server || "Link tải").trim(), url: (url || "#").trim() };
-      }) : [];
-
-      const newObj = {
-        title: document.getElementById("f-title").value.trim(),
-        author: document.getElementById("f-author").value.trim() || "KPazz",
-        version: document.getElementById("f-version").value.trim() || "1.0",
-        publishDate: document.getElementById("f-date").value || new Date().toISOString().slice(0, 10),
-        icon: document.getElementById("f-icon").value.trim() || "CydiaIcon.png",
-        banner: document.getElementById("f-banner").value.trim(),
-        category: document.getElementById("f-category").value.trim() || "Tiện ích",
-        filesize: document.getElementById("f-filesize").value.trim(),
-        fileFormat: document.getElementById("f-format").value.trim(),
-        isApp: document.getElementById("f-isapp").value === "true",
-        videoUrl: document.getElementById("f-video").value.trim(),
-        screenshots: document.getElementById("f-screens").value.split(",").map(s => s.trim()).filter(Boolean),
-        description: document.getElementById("f-desc").value.trim(),
-        downloadLinks: parsedLinks
-      };
-
-      if (!newObj.title) return alert("Vui lòng nhập tiêu đề!");
-      if (!currentJsonData.items) currentJsonData.items = [];
-
-      if (idx >= 0) {
-        currentJsonData.items[idx] = newObj;
-        document.getElementById("edit-index").value = "-1";
+    const repoName = targetRepo.name;
+    const filesToPush = [];
+    for (const fileName of AdminState.stagedFiles) {
+      if (fileName === 'setup.json') {
+        filesToPush.push({ path: 'Tabs/setup.json', content: JSON.stringify(AdminState.setup, null, 2) });
       } else {
-        currentJsonData.items.unshift(newObj);
+        const secEntry = Object.values(AdminState.sectionsData).find(s => s.jsonFile === fileName);
+        if (secEntry) {
+          filesToPush.push({ path: `Tabs/${secEntry.jsonFile}`, content: JSON.stringify(secEntry.items, null, 2) });
+        }
       }
-      renderAdminTable();
-      alert("Đã lưu thành công!");
     }
 
-    function editItem(idx) {
-      const it = currentJsonData.items[idx];
-      document.getElementById("edit-index").value = idx;
-      document.getElementById("f-title").value = it.title || "";
-      document.getElementById("f-author").value = it.author || "";
-      document.getElementById("f-version").value = it.version || "";
-      document.getElementById("f-date").value = it.publishDate || "";
-      document.getElementById("f-icon").value = it.icon || "";
-      document.getElementById("f-banner").value = it.banner || "";
-      document.getElementById("f-category").value = it.category || "";
-      document.getElementById("f-filesize").value = it.filesize || "";
-      document.getElementById("f-format").value = it.fileFormat || "";
-      document.getElementById("f-isapp").value = String(Boolean(it.isApp));
-      document.getElementById("f-video").value = it.videoUrl || "";
-      document.getElementById("f-screens").value = (it.screenshots || []).join(", ");
-      document.getElementById("f-desc").value = it.description || "";
-      document.getElementById("f-links").value = (it.downloadLinks || []).map(l => `${l.server}|${l.url}`).join(", ");
+    if (filesToPush.length === 0) {
+      throw new Error('Không có tệp lưu tạm nào cần đẩy lên server.');
     }
 
-    function deleteItem(idx) {
-      if (!confirm("Xoá mục này khỏi JSON?")) return;
-      currentJsonData.items.splice(idx, 1);
-      renderAdminTable();
+    let pushedCount = 0;
+    for (const f of filesToPush) {
+      statusEl.innerHTML = `<span style="color:var(--accent);font-weight:600;">Đang đồng bộ tệp ${f.path} (${pushedCount + 1}/${filesToPush.length})...</span>`;
+      let sha = null;
+      const getFileRes = await fetch(`https://api.github.com/repos/${owner}/${repoName}/contents/${f.path}`, { headers });
+      if (getFileRes.ok) {
+        const existing = await getFileRes.json();
+        sha = existing.sha;
+      }
+
+      const body = {
+        message: `KPazz Admin: Cập nhật ${f.path}`,
+        content: utf8ToBase64(f.content)
+      };
+      if (sha) body.sha = sha;
+
+      const putRes = await fetch(`https://api.github.com/repos/${owner}/${repoName}/contents/${f.path}`, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify(body)
+      });
+      if (!putRes.ok) {
+        const errData = await putRes.json().catch(() => ({}));
+        throw new Error(errData.message || `Lỗi ghi file ${f.path}`);
+      }
+      pushedCount++;
     }
 
-    function exportUpdatedJson() {
-      const blob = new Blob([JSON.stringify(currentJsonData, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = document.getElementById("stat-filename").textContent || "section.json";
-      a.click();
+    AdminState.stagedFiles = [];
+    localStorage.setItem('kp_staged_files', JSON.stringify([]));
+    updateGithubPushButtonCount();
+
+    statusEl.innerHTML = `<span style="color:#10b981;font-weight:700;"><i class="fa-solid fa-circle-check"></i> Đã đẩy thành công ${pushedCount} tệp dữ liệu lên GitHub!</span>`;
+    addAdminLog(`Đã đẩy ${pushedCount} tệp JSON lên server GitHub (${repoName})`);
+    setTimeout(() => closeAdminModal('githubPushModal'), 1400);
+  } catch (err) {
+    statusEl.innerHTML = `<span style="color:#ef4444;font-weight:700;"><i class="fa-solid fa-triangle-exclamation"></i> ${err.message}</span>`;
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Đẩy lên Server';
+  }
+}
+
+// Lưu tạm thời dữ liệu (chỉ lưu localStorage để đồng bộ ngay, chưa đẩy lên GitHub cho tới khi ấn nút đẩy lên server)
+async function persistJsonFile(fileName, dataObj) {
+  const jsonText = JSON.stringify(dataObj, null, 2);
+  localStorage.setItem('kp_override_' + fileName, jsonText);
+  if (!AdminState.stagedFiles.includes(fileName)) {
+    AdminState.stagedFiles.push(fileName);
+    localStorage.setItem('kp_staged_files', JSON.stringify(AdminState.stagedFiles));
+  }
+  updateGithubPushButtonCount();
+}
+
+function addAdminLog(action) {
+  AdminState.logs.unshift({
+    time: new Date().toLocaleString('vi-VN'),
+    action
+  });
+  localStorage.setItem('kp_admin_logs', JSON.stringify(AdminState.logs.slice(0, 40)));
+  renderAdminLogs();
+}
+
+function renderAdminLogs() {
+  const box = document.getElementById('adminHistoryLogs');
+  box.innerHTML = AdminState.logs.map((l, idx) => `
+    <div class="log-entry-item" data-log-index="${idx}">
+      <span><i class="fa-solid fa-circle-check" style="color:#10b981;margin-right:6px;"></i> ${l.action}</span>
+      <span style="font-size:11.5px; color:var(--text-muted); white-space:nowrap;">${l.time}</span>
+    </div>
+  `).join('') || `<div style="font-size:13px;color:var(--text-muted);">Chưa có lịch sử thay đổi nào</div>`;
+}
+
+function clearAdminLogsSequential() {
+  if (AdminState.clearingLogs) return;
+  const items = Array.from(document.querySelectorAll('#adminHistoryLogs .log-entry-item'));
+  if (!items.length) {
+    localStorage.removeItem('kp_admin_logs');
+    AdminState.logs = [];
+    renderAdminLogs();
+    return;
+  }
+
+  AdminState.clearingLogs = true;
+  const btn = document.getElementById('btnClearAdminLogs');
+  if (btn) btn.disabled = true;
+
+  items.forEach((el, idx) => {
+    setTimeout(() => {
+      el.classList.add('removing');
+      AdminState.logs.shift();
+      localStorage.setItem('kp_admin_logs', JSON.stringify(AdminState.logs));
+      setTimeout(() => {
+        el.remove();
+        if (idx === items.length - 1) {
+          AdminState.clearingLogs = false;
+          if (btn) btn.disabled = false;
+          renderAdminLogs();
+        }
+      }, 240);
+    }, idx * 95);
+  });
+}
+
+// Tải dữ liệu và kiểm tra tình trạng file trong thư mục Tabs
+async function initAdmin() {
+  const healthIssues = [];
+  try {
+    const localSetup = localStorage.getItem('kp_override_setup.json');
+    if (localSetup) AdminState.setup = JSON.parse(localSetup);
+    else {
+      const r = await fetch('Tabs/setup.json');
+      if (!r.ok) throw new Error('Không đọc được Tabs/setup.json');
+      AdminState.setup = await r.json();
+    }
+  } catch (e) {
+    healthIssues.push('Lỗi đọc file cấu hình: Tabs/setup.json');
+    AdminState.setup = { slotsection: [], sections: {}, catalogs: { loadingStyles: [], slideStyles: [], cardStyles: [] } };
+  }
+
+  const menuSecBox = document.getElementById('adminMenuSections');
+  menuSecBox.innerHTML = '';
+
+  for (const secFile of (AdminState.setup.slotsection || [])) {
+    const jsonFile = secFile.replace('.html', '.json');
+    try {
+      const hCheck = await fetch(`Tabs/${secFile}`);
+      if (!hCheck.ok) healthIssues.push(`Thiếu file giao diện: Tabs/${secFile}`);
+    } catch { healthIssues.push(`Lỗi kết nối file: Tabs/${secFile}`); }
+
+    let items = [];
+    const override = localStorage.getItem('kp_override_' + jsonFile);
+    if (override) {
+      items = JSON.parse(override);
+    } else {
+      try {
+        const jRes = await fetch(`Tabs/${jsonFile}`);
+        if (!jRes.ok) healthIssues.push(`Thiếu file dữ liệu: Tabs/${jsonFile}`);
+        else items = await jRes.json();
+      } catch { healthIssues.push(`Lỗi cú pháp JSON tại: Tabs/${jsonFile}`); }
     }
 
-    loadSelectedJson("Tabs/sec_APPios.json");
-  </script>
+    const meta = AdminState.setup.sections[secFile] || { title: secFile, icon: 'fa-folder', iconColor: '#007aff' };
+    AdminState.sectionsData[secFile] = { meta, items, jsonFile };
+
+    const btn = document.createElement('button');
+    btn.className = 'btn-kp btn-menu-section';
+    btn.innerHTML = `
+      <span class="menu-sec-left"><i class="fa-solid ${meta.icon}" style="color:#ffffff;"></i> <span>${meta.title}</span></span>
+      <span class="menu-sec-badge">${items.length}</span>
+    `;
+    btn.onclick = () => { openSectionManager(secFile); closeAdminDrawer(); };
+    menuSecBox.appendChild(btn);
+  }
+
+  updateGithubPushButtonCount();
+  renderDashboard(healthIssues);
+  renderAdminLogs();
+}
+
+// Dashboard: Báo cáo thiếu/lỗi file + Bộ đếm số lượng chạy 0 -> N và phóng to +5px màu đỏ giữ 3s
+function renderDashboard(issues) {
+  const healthBox = document.getElementById('fileHealthPanel');
+  if (issues.length === 0) {
+    healthBox.innerHTML = `
+      <div style="display:flex; align-items:center; gap:10px; color:#10b981; font-weight:700; font-size:14px;">
+        <i class="fa-solid fa-shield-check" style="font-size:20px;"></i>
+        <span>Trạng thái thư mục Tabs: Đầy đủ 100% file HTML & JSON, không phát hiện lỗi đọc dữ liệu.</span>
+      </div>
+    `;
+  } else {
+    healthBox.innerHTML = `
+      <div style="color:#ef4444; font-weight:800; font-size:14px; margin-bottom:6px;">
+        <i class="fa-solid fa-triangle-exclamation"></i> Phát hiện ${issues.length} cảnh báo tệp tin trong thư mục Tabs:
+      </div>
+      <ul style="margin:0; padding-left:20px; font-size:13px; color:#ef4444;">
+        ${issues.map(i => `<li>${i}</li>`).join('')}
+      </ul>
+    `;
+  }
+
+  const grid = document.getElementById('dashboardCountersGrid');
+  setDashboardGridCols(AdminState.dashGridCols);
+  const entries = Object.entries(AdminState.sectionsData);
+  grid.innerHTML = entries.map(([secFile, obj], idx) => `
+    <div class="liquid-glass dash-counter-card" onclick="openSectionManager('${secFile}')">
+      <div class="dash-counter-header">
+        <i class="fa-solid ${obj.meta.icon} dash-counter-icon" style="color:${obj.meta.iconColor};"></i>
+        <span class="dash-counter-title">${obj.meta.title}</span>
+      </div>
+      <div class="dash-counter-center">
+        <div class="counter-value" id="dash-counter-${idx}" data-target="${obj.items.length}">0</div>
+      </div>
+      <div class="dash-counter-file">Tệp: Tabs/${obj.jsonFile}</div>
+    </div>
+  `).join('');
+
+  entries.forEach(([, obj], idx) => {
+    const el = document.getElementById(`dash-counter-${idx}`);
+    const target = obj.items.length;
+    let current = 0;
+    const stepTime = Math.max(40, Math.floor(800 / Math.max(target, 1)));
+    const timer = setInterval(() => {
+      if (current < target) {
+        current++;
+        el.textContent = current;
+      } else {
+        clearInterval(timer);
+        el.classList.add('finished-pop');
+        setTimeout(() => {
+          el.classList.remove('finished-pop');
+        }, 3000);
+      }
+    }, stepTime);
+  });
+}
+
+function switchAdminView(view) {
+  document.getElementById('viewDashboard').style.display = view === 'dashboard' ? 'block' : 'none';
+  document.getElementById('viewSectionManager').style.display = view === 'section' ? 'block' : 'none';
+  document.getElementById('viewSetupManager').style.display = view === 'setup' ? 'block' : 'none';
+  if (view === 'setup') renderSetupManager();
+  updateFloatingSecActions();
+}
+
+function renderSectionItemsList() {
+  const list = document.getElementById('mgrItemsList');
+  const secObj = AdminState.sectionsData[AdminState.currentSecFile];
+  if (!list || !secObj) return;
+
+  setSectionItemsCols(AdminState.secItemsCols);
+  const q = AdminState.secSearchQuery;
+  const filteredItems = q
+    ? secObj.items.filter(item => {
+        const hay = [
+          item.id,
+          item.title,
+          item.description,
+          item.author,
+          item.category,
+          item.fileType,
+          item.version,
+          item.systemReq,
+          item.date
+        ].filter(Boolean).join(' ').toLowerCase();
+        return hay.includes(q);
+      })
+    : secObj.items;
+
+  if (!filteredItems.length) {
+    list.innerHTML = `<div style="padding:18px; text-align:center; font-size:13px; color:var(--text-muted); border-radius:14px; background:rgba(255,255,255,0.12);">Không tìm thấy nội dung phù hợp trong mục này.</div>`;
+    return;
+  }
+
+  list.innerHTML = filteredItems.map(item => {
+    const checkedAttr = AdminState.selectedIds.has(item.id) ? 'checked' : '';
+    return `
+      <div class="mgr-item-card" onclick="handleCardSelectClick(event, '${item.id}')">
+        <div class="mgr-card-top">
+          <input type="checkbox" class="item-chk" value="${item.id}" ${checkedAttr} onchange="toggleItemSelect('${item.id}', this.checked)">
+          <img src="${item.icon}" class="mgr-item-icon">
+          <div class="mgr-item-title clamp-1">${item.title}</div>
+        </div>
+        <div class="mgr-item-body">
+          <div class="mgr-item-desc clamp-2">${item.description}</div>
+          <div class="mgr-item-meta">
+            ${item.isApp ? '<span style="color:#10b981;font-weight:700;">[Ứng dụng]</span>' : '<span style="color:#f59e0b;font-weight:700;">[Bài viết]</span>'} • Ngày: ${item.date} • Tác giả: ${item.author}
+          </div>
+        </div>
+        <div class="mgr-item-actions">
+          <button class="btn-kp btn-danger" onclick="deleteSingleItem('${item.id}')"><i class="fa-solid fa-trash"></i></button>
+          <button class="btn-kp btn-edit-highlight" onclick="openItemEditorModal('${item.id}')"><i class="fa-solid fa-pen"></i> Sửa</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// Quản lý nội dung của từng Section
+function openSectionManager(secFile) {
+  AdminState.currentSecFile = secFile;
+  AdminState.selectedIds.clear();
+  AdminState.secSearchQuery = '';
+  const searchInput = document.getElementById('secSearchInput');
+  if (searchInput) searchInput.value = '';
+  document.getElementById('selectAllCheckbox').checked = false;
+  updateBulkDeleteBtn();
+
+  const secObj = AdminState.sectionsData[secFile];
+  document.getElementById('mgrSectionTitle').innerHTML = `<i class="fa-solid ${secObj.meta.icon}" style="color:${secObj.meta.iconColor};"></i> ${secObj.meta.title}`;
+  document.getElementById('mgrSectionFile').textContent = `Dữ liệu đang chỉnh sửa: Tabs/${secObj.jsonFile}`;
+
+  renderSectionItemsList();
+
+  switchAdminView('section');
+  setTimeout(updateFloatingSecActions, 30);
+}
+
+function toggleItemSelect(id, checked) {
+  if (checked) AdminState.selectedIds.add(id);
+  else AdminState.selectedIds.delete(id);
+  updateBulkDeleteBtn();
+}
+function toggleSelectAllItems(checked) {
+  AdminState.selectedIds.clear();
+  document.querySelectorAll('.item-chk').forEach(chk => {
+    chk.checked = checked;
+    if (checked) AdminState.selectedIds.add(chk.value);
+  });
+  updateBulkDeleteBtn();
+}
+function updateBulkDeleteBtn() {
+  const secView = document.getElementById('viewSectionManager');
+  const selectAllRow = document.getElementById('selectAllRow');
+  const navbar = document.getElementById('adminNavbar');
+  const isFloatingActive = Boolean(
+    secView && secView.style.display !== 'none' && selectAllRow && navbar &&
+    navbar.getBoundingClientRect().bottom >= selectAllRow.getBoundingClientRect().top
+  );
+  syncBulkButtonsVisibility(isFloatingActive);
+}
+
+function getAllBulkEditableFields(items) {
+  const defs = [
+    { key: 'isApp', label: 'Loại nội dung (isApp)', type: 'boolean' },
+    { key: 'title', label: 'Tiêu đề ứng dụng / bài viết', type: 'text', rows: 1 },
+    { key: 'description', label: 'Mô tả ngắn bên ngoài Card', type: 'text', rows: 2 },
+    { key: 'icon', label: 'Đường dẫn ảnh Icon vuông', type: 'text', rows: 1 },
+    { key: 'banner', label: 'Đường dẫn ảnh Banner ngang', type: 'text', rows: 1 },
+    { key: 'date', label: 'Ngày đăng (YYYY-MM-DD)', type: 'text', rows: 1 },
+    { key: 'author', label: 'Tên tác giả / Nhà phát triển', type: 'text', rows: 1 },
+    { key: 'category', label: 'Thể loại chuyên mục', type: 'text', rows: 1 },
+    { key: 'fileType', label: 'Loại file tải (IPA, APK, DEB, ZIP...)', type: 'text', rows: 1 },
+    { key: 'fileSize', label: 'Dung lượng file', type: 'text', rows: 1 },
+    { key: 'version', label: 'Phiên bản hiện tại', type: 'text', rows: 1 },
+    { key: 'changelog', label: 'Ghi chú cập nhật mới nhất', type: 'text', rows: 2 },
+    { key: 'versionHistory', label: 'Lịch sử phiên bản (Mỗi dòng: Phiên bản | Nội dung)', type: 'versionHistory', rows: 3 },
+    { key: 'youtubeId', label: 'Mã ID Video YouTube', type: 'text', rows: 1 },
+    { key: 'screenshots', label: 'Danh sách link ảnh Screenshots (Mỗi link 1 dòng)', type: 'lines', rows: 3 },
+    { key: 'content', label: 'Nội dung chi tiết bài viết', type: 'text', rows: 4 },
+    { key: 'systemReq', label: 'Yêu cầu hệ thống', type: 'text', rows: 1 },
+    { key: 'rating', label: 'Điểm đánh giá sao', type: 'number', rows: 1 },
+    { key: 'downloadLinks', label: 'Danh sách link tải (Mỗi dòng: Tên Server | URL)', type: 'downloadLinks', rows: 5 }
+  ];
+
+  return defs;
+}
+
+function formatBulkFieldValue(item, def) {
+  const val = item?.[def.key];
+  if (def.type === 'versionHistory') {
+    return Array.isArray(val) ? val.map(v => `${v.ver || ''} | ${v.note || ''}`).join('\n') : '';
+  }
+  if (def.type === 'lines') {
+    return Array.isArray(val) ? val.join('\n') : (val ?? '');
+  }
+  if (def.type === 'downloadLinks') {
+    return Array.isArray(val) ? val.map(l => `${l.name || ''} | ${l.url || ''}`).join('\n') : '';
+  }
+  return val ?? '';
+}
+
+function parseBulkFieldValue(rawText, def, fallbackItem) {
+  if (def.type === 'number') {
+    const parsed = parseFloat(rawText.trim());
+    return Number.isNaN(parsed) ? (fallbackItem?.[def.key] ?? 4.9) : parsed;
+  }
+  if (def.type === 'versionHistory') {
+    return rawText.split('\n').filter(Boolean).map(line => {
+      const [ver, note] = line.split('|').map(s => s.trim());
+      return { ver: ver || '1.0', note: note || '' };
+    });
+  }
+  if (def.type === 'lines') {
+    return rawText.split('\n').map(s => s.trim()).filter(Boolean);
+  }
+  if (def.type === 'downloadLinks') {
+    return rawText.split('\n').filter(Boolean).map(line => {
+      const [name, url] = line.split('|').map(s => s.trim());
+      return { name: name || 'Link tải', url: url || '#' };
+    });
+  }
+  return rawText.trim();
+}
+
+function openBulkSharedEditorModal() {
+  if (AdminState.selectedIds.size < 2) return;
+  const secObj = AdminState.sectionsData[AdminState.currentSecFile];
+  const selectedItems = secObj.items.filter(i => AdminState.selectedIds.has(i.id));
+  const fieldDefs = getAllBulkEditableFields(selectedItems);
+
+  document.getElementById('bulkSharedHeading').innerHTML =
+    `<i class="fa-solid fa-layer-group" style="color:var(--accent);"></i> Sửa hàng loạt (${selectedItems.length} nội dung đang chọn)`;
+
+  document.getElementById('bulkSharedFieldsBody').innerHTML = fieldDefs.map(def => {
+    const firstVal = selectedItems[0]?.[def.key];
+    const allSame = selectedItems.every(it => JSON.stringify(it?.[def.key] ?? null) === JSON.stringify(firstVal ?? null));
+    if (def.type === 'boolean') {
+      const boolVal = allSame ? Boolean(firstVal) : false;
+      return `
+        <div class="field-group">
+          <div class="field-label-row">
+            <label class="field-hint">${def.label}${allSame ? '' : ' (Khác nhau giữa các mục)'}:</label>
+          </div>
+          <div class="bright-field-box" style="padding:8px 12px;">
+            <select id="bulk_f_${def.key}">
+              <option value="true" ${boolVal ? 'selected' : ''}>Có - Ứng dụng / Game</option>
+              <option value="false" ${!boolVal ? 'selected' : ''}>Không - Bài viết / Tin tức</option>
+            </select>
+          </div>
+        </div>
+      `;
+    }
+    const initialText = allSame ? formatBulkFieldValue(selectedItems[0], def) : '';
+    const placeholder = allSame
+      ? `Nhập giá trị cho ${selectedItems.length} mục...`
+      : `Đang khác nhau giữa ${selectedItems.length} mục (để trống nếu giữ nguyên từng mục)`;
+    return createAutoExpandField(
+      `bulk_f_${def.key}`,
+      `${def.label}:`,
+      placeholder,
+      initialText,
+      def.rows || 1
+    );
+  }).join('');
+
+  setTimeout(() => {
+    document.querySelectorAll('#bulkSharedFieldsBody textarea').forEach(autoResizeTextarea);
+  }, 50);
+
+  openAdminModal('bulkSharedEditorModal');
+}
+
+async function saveBulkSharedChanges() {
+  const secObj = AdminState.sectionsData[AdminState.currentSecFile];
+  const selectedItems = secObj.items.filter(i => AdminState.selectedIds.has(i.id));
+  const fieldDefs = getAllBulkEditableFields(selectedItems);
+
+  const booleanEl = document.getElementById('bulk_f_isApp');
+  const nextIsApp = booleanEl ? booleanEl.value === 'true' : null;
+
+  secObj.items = secObj.items.map(it => {
+    if (!AdminState.selectedIds.has(it.id)) return it;
+    const updated = { ...it };
+    if (nextIsApp !== null) updated.isApp = nextIsApp;
+
+    fieldDefs.forEach(def => {
+      if (def.type === 'boolean') return;
+      const el = document.getElementById(`bulk_f_${def.key}`);
+      if (!el) return;
+      const raw = el.value;
+      if (raw.trim() === '') return;
+      updated[def.key] = parseBulkFieldValue(raw, def, it);
+    });
+    return updated;
+  });
+
+  await persistJsonFile(secObj.jsonFile, secObj.items);
+  addAdminLog(`Đã lưu tạm sửa hàng loạt ${selectedItems.length} mục trong ${secObj.jsonFile} (chờ đẩy server)`);
+  closeAdminModal('bulkSharedEditorModal');
+  location.reload();
+}
+
+async function deleteSingleItem(id) {
+  if (!confirm('Xác nhận xóa nội dung này?')) return;
+  const secObj = AdminState.sectionsData[AdminState.currentSecFile];
+  secObj.items = secObj.items.filter(i => i.id !== id);
+  await persistJsonFile(secObj.jsonFile, secObj.items);
+  addAdminLog(`Đã xóa tạm thời 1 mục (${id}) trong ${secObj.jsonFile}`);
+  location.reload();
+}
+
+async function bulkDeleteSelected() {
+  if (!confirm(`Xác nhận xóa ${AdminState.selectedIds.size} nội dung đã chọn?`)) return;
+  const secObj = AdminState.sectionsData[AdminState.currentSecFile];
+  secObj.items = secObj.items.filter(i => !AdminState.selectedIds.has(i.id));
+  await persistJsonFile(secObj.jsonFile, secObj.items);
+  addAdminLog(`Đã xóa tạm thời hàng loạt ${AdminState.selectedIds.size} mục trong ${secObj.jsonFile}`);
+  location.reload();
+}
+
+async function pasteToField(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  try {
+    const text = await navigator.clipboard.readText();
+    if (typeof text === 'string') {
+      el.value = text;
+      if (el.tagName === 'TEXTAREA') autoResizeTextarea(el);
+    }
+  } catch (err) {
+    el.focus();
+  }
+}
+
+// Tạo ô nhập tự động giãn theo nội dung + Nút X xóa nhanh & nút Dán nằm bên phải dòng mô tả + Nút giữ kéo giãn ở góc dưới phải
+function createAutoExpandField(id, label, placeholder, value = '', rows = 1) {
+  return `
+    <div class="field-group">
+      <div class="field-label-row">
+        <label class="field-hint">${label}</label>
+        <div class="field-inline-tools">
+          <button type="button" class="field-mini-btn btn-clear-highlight" title="Xóa nhanh dữ liệu" onclick="const el=document.getElementById('${id}'); el.value=''; autoResizeTextarea(el);"><i class="fa-solid fa-xmark"></i></button>
+          <button type="button" class="field-mini-btn btn-paste-highlight" title="Dán dữ liệu" onclick="pasteToField('${id}')"><i class="fa-solid fa-paste"></i></button>
+        </div>
+      </div>
+      <div class="bright-field-box">
+        <textarea id="${id}" rows="${rows}" placeholder="${placeholder}" oninput="autoResizeTextarea(this)">${value ?? ''}</textarea>
+        <div class="resize-grip-handle" title="Giữ và kéo để mở rộng ô nhập" onmousedown="startDragResize(event, '${id}')" ontouchstart="startDragResize(event, '${id}')">
+          <i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function autoResizeTextarea(el) {
+  el.style.height = 'auto';
+  el.style.height = (el.scrollHeight) + 'px';
+}
+
+function startDragResize(e, targetId) {
+  e.preventDefault();
+  const ta = document.getElementById(targetId);
+  const startY = e.touches ? e.touches[0].clientY : e.clientY;
+  const startH = ta.offsetHeight;
+  function onMove(ev) {
+    const curY = ev.touches ? ev.touches[0].clientY : ev.clientY;
+    ta.style.height = Math.max(36, startH + (curY - startY)) + 'px';
+  }
+  function onUp() {
+    window.removeEventListener('mousemove', onMove);
+    window.removeEventListener('mouseup', onUp);
+    window.removeEventListener('touchmove', onMove);
+    window.removeEventListener('touchend', onUp);
+  }
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup', onUp);
+  window.addEventListener('touchmove', onMove);
+  window.addEventListener('touchend', onUp);
+}
+
+// Mở Popup Thêm mới / Chỉnh sửa đầy đủ toàn bộ các trường của JSON
+function openItemEditorModal(itemId) {
+  AdminState.editingItemId = itemId;
+  const secObj = AdminState.sectionsData[AdminState.currentSecFile];
+  const item = itemId ? secObj.items.find(i => i.id === itemId) : null;
+
+  document.getElementById('editorModalHeading').innerHTML = item
+    ? `<i class="fa-solid fa-pen-to-square" style="color:var(--accent);"></i> Chỉnh sửa: ${item.title}`
+    : `<i class="fa-solid fa-plus-circle" style="color:#10b981;"></i> Thêm nội dung mới vào ${secObj.meta.title}`;
+
+  const linksText = item?.downloadLinks ? item.downloadLinks.map(l => `${l.name} | ${l.url}`).join('\n') : 'Server 1 - Tốc độ cao | https://kpazz.vn/dl1\nServer 2 - Google Drive | https://kpazz.vn/dl2\nServer 3 - Mega.nz | https://kpazz.vn/dl3\nServer 4 - MediaFire | https://kpazz.vn/dl4\nServer 5 - OTA | https://kpazz.vn/dl5';
+  const shotsText = item?.screenshots ? item.screenshots.join('\n') : '';
+  const verHistText = item?.versionHistory ? item.versionHistory.map(v => `${v.ver} | ${v.note}`).join('\n') : '1.0.0 | Phiên bản phát hành đầu tiên';
+
+  document.getElementById('editorFieldsBody').innerHTML = `
+    <div class="field-group">
+      <div class="field-label-row">
+        <label class="field-hint">Loại nội dung (Chọn "Ứng dụng" để hiện nút tải, lịch sử cập nhật & yêu cầu hệ thống):</label>
+      </div>
+      <div class="bright-field-box" style="padding:8px 12px;">
+        <select id="f_isApp">
+          <option value="true" ${(item ? item.isApp : secObj.meta.isApp) ? 'selected' : ''}>Có - Đây là Ứng dụng / Game (Hiện nút tải xuống)</option>
+          <option value="false" ${!(item ? item.isApp : secObj.meta.isApp) ? 'selected' : ''}>Không - Đây là Bài viết / Tin tức (Ẩn nút tải)</option>
+        </select>
+      </div>
+    </div>
+
+    ${createAutoExpandField('f_id', 'Mã định danh ID duy nhất:', 'Ví dụ: app_11', item?.id || ('item_' + Date.now()))}
+    ${createAutoExpandField('f_title', 'Tiêu đề ứng dụng / bài viết:', 'Ví dụ: TrollStore X Installer Pro', item?.title || '')}
+    ${createAutoExpandField('f_description', 'Mô tả ngắn hiển thị bên ngoài Card (tối đa 2 dòng):', 'Ví dụ: Cài đặt vĩnh viễn file IPA không cần chứng chỉ...', item?.description || '', 2)}
+    ${createAutoExpandField('f_icon', 'Đường dẫn ảnh Icon vuông:', 'Ví dụ: https://example.com/icon.png', item?.icon || 'https://placehold.co/120x120/007aff/fff?text=APP')}
+    ${createAutoExpandField('f_banner', 'Đường dẫn ảnh Banner ngang:', 'Ví dụ: https://example.com/banner.jpg', item?.banner || 'https://placehold.co/640x320/0284c7/fff?text=Banner')}
+    ${createAutoExpandField('f_date', 'Ngày đăng (Định dạng YYYY-MM-DD để tính nhãn Hôm nay / X Ngày Trước):', 'Ví dụ: 2026-11-30', item?.date || new Date().toISOString().slice(0, 10))}
+    ${createAutoExpandField('f_author', 'Tên tác giả / Nhà phát triển:', 'Ví dụ: KPazz Team', item?.author || 'KPazz Team')}
+    ${createAutoExpandField('f_category', 'Thể loại chuyên mục:', 'Ví dụ: Tiện ích hệ thống', item?.category || 'Tiện ích')}
+    ${createAutoExpandField('f_fileType', 'Định dạng file tải (IPA, APK, DEB, ZIP...):', 'Ví dụ: IPA', item?.fileType || 'IPA')}
+    ${createAutoExpandField('f_fileSize', 'Dung lượng tệp tin:', 'Ví dụ: 48.5 MB', item?.fileSize || '45 MB')}
+    ${createAutoExpandField('f_version', 'Phiên bản hiện tại:', 'Ví dụ: 2.1.4', item?.version || '1.0.0')}
+    ${createAutoExpandField('f_changelog', 'Ghi chú cập nhật mới nhất:', 'Ví dụ: Sửa lỗi văng ứng dụng trên iOS 18', item?.changelog || '', 2)}
+    ${createAutoExpandField('f_versionHistory', 'Lịch sử các phiên bản cập nhật (Mỗi dòng: Phiên bản | Nội dung):', 'Ví dụ: 2.1.4 | Hỗ trợ iOS 18', verHistText, 3)}
+    ${createAutoExpandField('f_youtubeId', 'Mã ID Video YouTube (Để trống nếu không có video):', 'Ví dụ: dQw4w9WgXcQ', item?.youtubeId || '')}
+    ${createAutoExpandField('f_screenshots', 'Danh sách link ảnh Screenshots (Mỗi link 1 dòng):', 'Ví dụ: https://example.com/shot1.png', shotsText, 3)}
+    ${createAutoExpandField('f_content', 'Nội dung chi tiết bài viết (Hỗ trợ thẻ <a> để tô đậm link):', 'Ví dụ: Hướng dẫn chi tiết xem tại <a href="https://kpazz.vn">KPazz</a>', item?.content || '', 4)}
+    ${createAutoExpandField('f_systemReq', 'Yêu cầu hệ thống & Tương thích:', 'Ví dụ: Yêu cầu iOS 15.0 trở lên', item?.systemReq || 'iOS 15.0 trở lên')}
+    ${createAutoExpandField('f_rating', 'Điểm đánh giá sao (Từ 1.0 đến 5.0):', 'Ví dụ: 4.9', item?.rating || '4.9')}
+    ${createAutoExpandField('f_downloadLinks', 'Danh sách 5 link tải xuống (Mỗi dòng: Tên Server | URL):', 'Ví dụ: Server 1 | https://...', linksText, 5)}
+  `;
+
+  openAdminModal('itemEditorModal');
+  setTimeout(() => {
+    document.querySelectorAll('#editorFieldsBody textarea').forEach(autoResizeTextarea);
+  }, 50);
+}
+
+async function saveCurrentEditedItem() {
+  const secObj = AdminState.sectionsData[AdminState.currentSecFile];
+  const parseLinks = document.getElementById('f_downloadLinks').value.split('\n').filter(Boolean).map(line => {
+    const [name, url] = line.split('|').map(s => s.trim());
+    return { name: name || 'Link tải', url: url || '#' };
+  });
+  const parseVers = document.getElementById('f_versionHistory').value.split('\n').filter(Boolean).map(line => {
+    const [ver, note] = line.split('|').map(s => s.trim());
+    return { ver: ver || '1.0', note: note || '' };
+  });
+
+  const payload = {
+    id: document.getElementById('f_id').value.trim() || ('item_' + Date.now()),
+    isApp: document.getElementById('f_isApp').value === 'true',
+    title: document.getElementById('f_title').value.trim(),
+    description: document.getElementById('f_description').value.trim(),
+    icon: document.getElementById('f_icon').value.trim(),
+    banner: document.getElementById('f_banner').value.trim(),
+    date: document.getElementById('f_date').value.trim(),
+    author: document.getElementById('f_author').value.trim(),
+    category: document.getElementById('f_category').value.trim(),
+    fileType: document.getElementById('f_fileType').value.trim(),
+    fileSize: document.getElementById('f_fileSize').value.trim(),
+    version: document.getElementById('f_version').value.trim(),
+    changelog: document.getElementById('f_changelog').value.trim(),
+    versionHistory: parseVers,
+    youtubeId: document.getElementById('f_youtubeId').value.trim(),
+    screenshots: document.getElementById('f_screenshots').value.split('\n').map(s => s.trim()).filter(Boolean),
+    content: document.getElementById('f_content').value.trim(),
+    systemReq: document.getElementById('f_systemReq').value.trim(),
+    rating: parseFloat(document.getElementById('f_rating').value) || 4.9,
+    downloadLinks: parseLinks
+  };
+
+  if (AdminState.editingItemId) {
+    const idx = secObj.items.findIndex(i => i.id === AdminState.editingItemId);
+    if (idx !== -1) secObj.items[idx] = payload;
+    addAdminLog(`Đã lưu tạm "${payload.title}" trong ${secObj.jsonFile} (chưa đẩy GitHub)`);
+  } else {
+    secObj.items.unshift(payload);
+    addAdminLog(`Đã thêm tạm "${payload.title}" vào ${secObj.jsonFile} (chưa đẩy GitHub)`);
+  }
+
+  await persistJsonFile(secObj.jsonFile, secObj.items);
+  closeAdminModal('itemEditorModal');
+  location.reload();
+}
+
+// Chỉnh Card Style (40 kiểu chi tiết) & Slide Style (20 kiểu chi tiết) cho Section đang chọn
+function openSectionConfigModal() {
+  const secFile = AdminState.currentSecFile;
+  const meta = AdminState.setup.sections[secFile];
+  const cardCatalog = AdminState.setup.catalogs?.cardStyles || [];
+  const slideCatalog = AdminState.setup.catalogs?.slideStyles || [];
+
+  document.getElementById('secConfigFields').innerHTML = `
+    ${createAutoExpandField('cfg_sec_title', 'Tiêu đề hiển thị của Section:', 'Ví dụ: Ứng Dụng & Tinh Chỉnh', meta.title)}
+    ${createAutoExpandField('cfg_sec_sub', 'Mô tả ngắn của Section:', 'Ví dụ: Kho ứng dụng IPA mới nhất', meta.subtitle)}
+
+    <div class="field-group">
+      <div class="field-label-row">
+        <label class="field-hint">Chọn kiểu Card hiển thị (40 kiểu kèm mô tả bố cục chi tiết):</label>
+      </div>
+      <div class="bright-field-box" style="padding:8px 12px;">
+        <select id="cfg_cardStyle">
+          ${cardCatalog.map(c => `<option value="${c.id}" ${Number(meta.cardStyle)===c.id?'selected':''}>Kiểu ${c.id}: ${c.name} — (${c.desc})</option>`).join('')}
+        </select>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label-row">
+        <label class="field-hint">Chọn kiểu Slide chuyển động (20 kiểu kèm mô tả hướng trượt):</label>
+      </div>
+      <div class="bright-field-box" style="padding:8px 12px;">
+        <select id="cfg_slideStyle">
+          ${slideCatalog.map(s => `<option value="${s.id}" ${Number(meta.slideStyle)===s.id?'selected':''}>Kiểu ${s.id}: ${s.name} | Bố cục: ${s.layout} | Trượt: ${s.motion} | Hướng: ${s.dir}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label-row">
+        <label class="field-hint">Hướng cuộn Slide (Trái / Phải / Trên / Dưới):</label>
+      </div>
+      <div class="bright-field-box" style="padding:8px 12px;">
+        <select id="cfg_direction">
+          <option value="left" ${meta.direction==='left'?'selected':''}>Trượt sang Trái (Left)</option>
+          <option value="right" ${meta.direction==='right'?'selected':''}>Trượt sang Phải (Right)</option>
+          <option value="up" ${meta.direction==='up'?'selected':''}>Trượt lên Trên (Up)</option>
+          <option value="down" ${meta.direction==='down'?'selected':''}>Trượt xuống Dưới (Down)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label-row">
+        <label class="field-hint">Tự động chạy Slide (Autoplay):</label>
+      </div>
+      <div class="bright-field-box" style="padding:8px 12px;">
+        <select id="cfg_autoplay">
+          <option value="true" ${meta.autoplay?'selected':''}>Bật Autoplay tự động trượt</option>
+          <option value="false" ${!meta.autoplay?'selected':''}>Tắt Autoplay (Người dùng tự vuốt)</option>
+        </select>
+      </div>
+    </div>
+
+    ${createAutoExpandField('cfg_speed', 'Tốc độ chuyển Slide (tính bằng mili-giây, ví dụ 3800 = 3.8 giây):', 'Ví dụ: 3800', meta.speed || 3800)}
+    ${createAutoExpandField('cfg_inertial', 'Tốc độ quán tính Inertial Scrolling (từ 0.80 đến 0.98):', 'Ví dụ: 0.92', meta.inertialSpeed || 0.92)}
+  `;
+  openAdminModal('secConfigModal');
+}
+
+async function saveSectionConfig() {
+  const secFile = AdminState.currentSecFile;
+  const meta = AdminState.setup.sections[secFile];
+  meta.title = document.getElementById('cfg_sec_title').value.trim();
+  meta.subtitle = document.getElementById('cfg_sec_sub').value.trim();
+  meta.cardStyle = Number(document.getElementById('cfg_cardStyle').value);
+  meta.slideStyle = Number(document.getElementById('cfg_slideStyle').value);
+  meta.direction = document.getElementById('cfg_direction').value;
+  meta.autoplay = document.getElementById('cfg_autoplay').value === 'true';
+  meta.speed = Number(document.getElementById('cfg_speed').value) || 3800;
+  meta.inertialSpeed = parseFloat(document.getElementById('cfg_inertial').value) || 0.92;
+
+  await persistJsonFile('setup.json', AdminState.setup);
+  addAdminLog(`Đã lưu tạm cấu hình Card/Slide cho ${secFile} (chưa đẩy GitHub)`);
+  closeAdminModal('secConfigModal');
+  location.reload();
+}
+
+// Cấu hình toàn cục setup.json (Thứ tự slotsection, Loading 20 kiểu, Slide Hero)
+function renderSetupManager() {
+  const loads = AdminState.setup.catalogs?.loadingStyles || [];
+  const cards = AdminState.setup.catalogs?.cardStyles || [];
+  const slides = AdminState.setup.catalogs?.slideStyles || [];
+  const hero = AdminState.setup.slideHero || {};
+
+  document.getElementById('setupFormContainer').innerHTML = `
+    ${createAutoExpandField('set_slots', 'Thứ tự hiển thị các Section (Trường "slotsection", mỗi file HTML 1 dòng):', 'Ví dụ:\nsec_apps.html\nsec_games.html\nsec_news.html', (AdminState.setup.slotsection || []).join('\n'), 4)}
+
+    <div class="field-group">
+      <div class="field-label-row">
+        <label class="field-hint">Chọn hiệu ứng tải trang (20 kiểu dưới Navbar & Giữa trang):</label>
+      </div>
+      <div class="bright-field-box" style="padding:8px 12px;">
+        <select id="set_loading">
+          ${loads.map(l => `<option value="${l.id}" ${Number(AdminState.setup.loadingStyle)===l.id?'selected':''}>Kiểu ${l.id}: ${l.name} — (${l.desc})</option>`).join('')}
+        </select>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label-row">
+        <label class="field-hint">Kiểu Card cho Slide Hero (20 kiểu nổi bật):</label>
+      </div>
+      <div class="bright-field-box" style="padding:8px 12px;">
+        <select id="set_heroCard">
+          ${cards.slice(0,20).map(c => `<option value="${c.id}" ${Number(hero.cardStyle)===c.id?'selected':''}>Kiểu ${c.id}: ${c.name} — (${c.desc})</option>`).join('')}
+        </select>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="field-label-row">
+        <label class="field-hint">Kiểu hiệu ứng trượt Slide Hero:</label>
+      </div>
+      <div class="bright-field-box" style="padding:8px 12px;">
+        <select id="set_heroSlide">
+          ${slides.map(s => `<option value="${s.id}" ${Number(hero.slideStyle)===s.id?'selected':''}>Kiểu ${s.id}: ${s.name} (${s.dir})</option>`).join('')}
+        </select>
+      </div>
+    </div>
+  `;
+}
+
+async function saveGlobalSetupConfig() {
+  AdminState.setup.slotsection = document.getElementById('set_slots').value.split('\n').map(s => s.trim()).filter(Boolean);
+  AdminState.setup.loadingStyle = Number(document.getElementById('set_loading').value);
+  AdminState.setup.slideHero.cardStyle = Number(document.getElementById('set_heroCard').value);
+  AdminState.setup.slideHero.slideStyle = Number(document.getElementById('set_heroSlide').value);
+
+  await persistJsonFile('setup.json', AdminState.setup);
+  addAdminLog('Đã lưu tạm cấu hình toàn cục Tabs/setup.json (chưa đẩy GitHub)');
+  location.reload();
+}
+
+initAdmin();
+</script>
 </body>
 </html>

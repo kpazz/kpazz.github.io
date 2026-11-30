@@ -1,0 +1,98 @@
+<section id="kpazz-slide-hero" class="liquid-glass" style="border-radius:24px; padding:16px; position:relative; overflow:hidden;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+    <div style="display:flex; align-items:center; gap:9px;">
+      <i class="fa-solid fa-fire-flame-curved" style="color:#ff3b30; font-size:18px;"></i>
+      <div>
+        <h2 style="margin:0; font-size:17px; font-weight:800;">Nổi Bật Mới Cập Nhật</h2>
+        <span style="font-size:12px; color:var(--text-sub);">6 nội dung mới nhất toàn hệ thống</span>
+      </div>
+    </div>
+    <div style="display:flex; gap:6px;">
+      <button class="icon-btn" style="width:32px;height:32px;" onclick="heroSlideStep(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="icon-btn" style="width:32px;height:32px;" onclick="heroSlideStep(1)"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+
+  <div id="heroTrackContainer" style="display:flex; gap:14px; overflow-x:auto; scroll-behavior:smooth; scrollbar-width:none;"></div>
+</section>
+
+<script>
+(function initSlideHero() {
+  const cfg = KPazzStore.setup?.slideHero || { cardStyle: 1, direction: 'left', autoplay: true, speed: 4000, inertialSpeed: 0.92, maxItems: 6 };
+  const track = document.getElementById('heroTrackContainer');
+
+  // Lấy dữ liệu mới nhất từ tất cả JSON trong Tabs, tối đa 6 card
+  const latestItems = [...KPazzStore.allItems]
+    .sort((a, b) => new Date(b.date) - new Date(a.date))
+    .slice(0, cfg.maxItems || 6);
+
+  if (cfg.direction === 'up' || cfg.direction === 'down') {
+    track.style.flexDirection = 'column';
+    track.style.maxHeight = '320px';
+    track.style.overflowY = 'auto';
+  }
+
+  track.innerHTML = latestItems.map(item => `
+    <article class="kp-card liquid-glass" onclick="openItemDetail('${item.id}')"
+             style="min-width:min(320px, 84vw); max-width:340px; flex-shrink:0; display:flex; flex-direction:column;">
+      <div style="position:relative; height:155px; width:100%; overflow:hidden;">
+        <img src="${item.banner || item.icon}" style="width:100%; height:100%; object-fit:cover;">
+        <span class="time-badge" style="position:absolute; top:10px; right:10px; background:rgba(15,23,42,0.72); color:#fff; backdrop-filter:blur(8px);">
+          <i class="fa-regular fa-clock"></i> ${formatRelativeDateLabel(item.date)}
+        </span>
+      </div>
+      <div style="padding:12px; display:flex; align-items:center; gap:10px;">
+        <img src="${item.icon}" style="width:48px; height:48px; border-radius:12px; object-fit:cover; flex-shrink:0;">
+        <div style="flex:1; min-width:0;">
+          <h3 class="clamp-2" style="margin:0 0 3px; font-size:14.5px; font-weight:800;">${item.title}</h3>
+          <p class="clamp-2" style="margin:0; font-size:12px; color:var(--text-sub);">${item.description}</p>
+        </div>
+        ${item.isApp ? `
+          <button class="btn-kp btn-primary" style="padding:7px 11px; font-size:12px; flex-shrink:0;" onclick="openDownloadPopup('${item.id}', event)">
+            <i class="fa-solid fa-download"></i> Tải
+          </button>
+        ` : ''}
+      </div>
+    </article>
+  `).join('');
+
+  // Inertial Scrolling (Quán tính vuốt mượt)
+  let isDown = false, startX = 0, scrollLeft = 0, velX = 0, momentumID;
+  track.addEventListener('mousedown', (e) => { isDown = true; startX = e.pageX - track.offsetLeft; scrollLeft = track.scrollLeft; cancelAnimationFrame(momentumID); });
+  track.addEventListener('mouseleave', () => { isDown = false; });
+  track.addEventListener('mouseup', () => { isDown = false; beginMomentum(); });
+  track.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - track.offsetLeft;
+    const walk = (x - startX) * 1.4;
+    velX = track.scrollLeft - (scrollLeft - walk);
+    track.scrollLeft = scrollLeft - walk;
+  });
+  function beginMomentum() {
+    const friction = Number(cfg.inertialSpeed) || 0.92;
+    function step() {
+      if (Math.abs(velX) < 0.5) return;
+      track.scrollLeft += velX;
+      velX *= friction;
+      momentumID = requestAnimationFrame(step);
+    }
+    momentumID = requestAnimationFrame(step);
+  }
+
+  window.heroSlideStep = function(dir) {
+    const stepSize = 334 * dir;
+    if (track.scrollLeft + stepSize >= track.scrollWidth - track.clientWidth + 20) {
+      track.scrollTo({ left: 0, behavior: 'smooth' });
+    } else {
+      track.scrollBy({ left: stepSize, behavior: 'smooth' });
+    }
+  };
+
+  if (cfg.autoplay) {
+    setInterval(() => {
+      if (!isDown) window.heroSlideStep(cfg.direction === 'right' ? -1 : 1);
+    }, Number(cfg.speed) || 4000);
+  }
+})();
+</script>
