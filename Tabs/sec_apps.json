@@ -14,8 +14,14 @@
     "version": "2.1.4",
     "changelog": "Tối ưu tốc độ ký ứng dụng và hỗ trợ thêm nhân CoreTrust mới nhất.",
     "versionHistory": [
-      {"ver": "2.1.4", "note": "Hỗ trợ iOS 17.0 - 18.1 ổn định"},
-      {"ver": "2.1.0", "note": "Giao diện kính lỏng mới"}
+      {
+        "ver": "2.1.4",
+        "note": "Hỗ trợ iOS 17.0 - 18.1 ổn định"
+      },
+      {
+        "ver": "2.1.0",
+        "note": "Giao diện kính lỏng mới"
+      }
     ],
     "youtubeId": "dQw4w9WgXcQ",
     "screenshots": [
@@ -27,11 +33,26 @@
     "systemReq": "Yêu cầu iOS 15.0 đến iOS 18.1, chip A12 Bionic trở lên.",
     "rating": 4.9,
     "downloadLinks": [
-      {"name": "Link 1 - Tải trực tiếp IPA (Tốc độ cao)", "url": "https://kpazz.vn/dl/ts1"},
-      {"name": "Link 2 - Google Drive Dự Phòng", "url": "https://kpazz.vn/dl/ts2"},
-      {"name": "Link 3 - Cài đặt OTA không cần PC", "url": "https://kpazz.vn/dl/ts3"},
-      {"name": "Link 4 - Mega.nz Mirror", "url": "https://kpazz.vn/dl/ts4"},
-      {"name": "Link 5 - GitHub Release Gốc", "url": "https://kpazz.vn/dl/ts5"}
+      {
+        "name": "Link 1 - Tải trực tiếp IPA (Tốc độ cao)",
+        "url": "https://kpazz.vn/dl/ts1"
+      },
+      {
+        "name": "Link 2 - Google Drive Dự Phòng",
+        "url": "https://kpazz.vn/dl/ts2"
+      },
+      {
+        "name": "Link 3 - Cài đặt OTA không cần PC",
+        "url": "https://kpazz.vn/dl/ts3"
+      },
+      {
+        "name": "Link 4 - Mega.nz Mirror",
+        "url": "https://kpazz.vn/dl/ts4"
+      },
+      {
+        "name": "Link 5 - GitHub Release Gốc",
+        "url": "https://kpazz.vn/dl/ts5"
+      }
     ]
   },
   {
@@ -57,11 +78,26 @@
     "systemReq": "iOS 14.0 trở lên, hỗ trợ cả tài khoản miễn phí.",
     "rating": 4.8,
     "downloadLinks": [
-      {"name": "Link 1 - IPA Mod Full", "url": "#1"},
-      {"name": "Link 2 - Google Drive", "url": "#2"},
-      {"name": "Link 3 - MediaFire", "url": "#3"},
-      {"name": "Link 4 - OneDrive", "url": "#4"},
-      {"name": "Link 5 - Cài qua TrollStore", "url": "#5"}
+      {
+        "name": "Link 1 - IPA Mod Full",
+        "url": "#1"
+      },
+      {
+        "name": "Link 2 - Google Drive",
+        "url": "#2"
+      },
+      {
+        "name": "Link 3 - MediaFire",
+        "url": "#3"
+      },
+      {
+        "name": "Link 4 - OneDrive",
+        "url": "#4"
+      },
+      {
+        "name": "Link 5 - Cài qua TrollStore",
+        "url": "#5"
+      }
     ]
   },
   {
@@ -79,16 +115,33 @@
     "version": "19.42.1",
     "changelog": "Tích hợp SponsorBlock tự động bỏ qua đoạn giới thiệu tài trợ.",
     "youtubeId": "",
-    "screenshots": ["https://placehold.co/320x560/450a0a/f87171?text=YT+4K"],
+    "screenshots": [
+      "https://placehold.co/320x560/450a0a/f87171?text=YT+4K"
+    ],
     "content": "Hỗ trợ tải video trực tiếp về thư viện ảnh độ phân giải lên tới 4K HDR.",
     "systemReq": "iOS 15.0 trở lên.",
-    "rating": 5.0,
+    "rating": 5,
     "downloadLinks": [
-      {"name": "Link 1 - Server Chính", "url": "#1"},
-      {"name": "Link 2 - Drive VIP", "url": "#2"},
-      {"name": "Link 3 - Mega", "url": "#3"},
-      {"name": "Link 4 - Dropbox", "url": "#4"},
-      {"name": "Link 5 - Link Dự Phòng", "url": "#5"}
+      {
+        "name": "Link 1 - Server Chính",
+        "url": "#1"
+      },
+      {
+        "name": "Link 2 - Drive VIP",
+        "url": "#2"
+      },
+      {
+        "name": "Link 3 - Mega",
+        "url": "#3"
+      },
+      {
+        "name": "Link 4 - Dropbox",
+        "url": "#4"
+      },
+      {
+        "name": "Link 5 - Link Dự Phòng",
+        "url": "#5"
+      }
     ]
   },
   {
@@ -106,16 +159,33 @@
     "version": "4.0.1",
     "changelog": "Hỗ trợ giải nén file ZIP, RAR, 7Z và chỉnh sửa file JSON trực tiếp.",
     "youtubeId": "",
-    "screenshots": ["https://placehold.co/320x560/451a03/fbbf24?text=Filza+Root"],
+    "screenshots": [
+      "https://placehold.co/320x560/451a03/fbbf24?text=Filza+Root"
+    ],
     "content": "Quản lý toàn bộ thư mục gốc, cài đặt gói DEB và chia sẻ file qua WebDAV cực nhanh.",
     "systemReq": "iOS 13.0 - iOS 18.x (TrollStore hoặc Jailbreak).",
     "rating": 4.9,
     "downloadLinks": [
-      {"name": "Link 1 - Bản NoJailbreak (TrollStore)", "url": "#1"},
-      {"name": "Link 2 - Bản Rootless DEB", "url": "#2"},
-      {"name": "Link 3 - Google Drive", "url": "#3"},
-      {"name": "Link 4 - MediaFire", "url": "#4"},
-      {"name": "Link 5 - Server KPazz", "url": "#5"}
+      {
+        "name": "Link 1 - Bản NoJailbreak (TrollStore)",
+        "url": "#1"
+      },
+      {
+        "name": "Link 2 - Bản Rootless DEB",
+        "url": "#2"
+      },
+      {
+        "name": "Link 3 - Google Drive",
+        "url": "#3"
+      },
+      {
+        "name": "Link 4 - MediaFire",
+        "url": "#4"
+      },
+      {
+        "name": "Link 5 - Server KPazz",
+        "url": "#5"
+      }
     ]
   },
   {
@@ -133,16 +203,33 @@
     "version": "12.8.0",
     "changelog": "Mở khóa bộ lọc màu điện ảnh và tính năng xóa phông AI.",
     "youtubeId": "",
-    "screenshots": ["https://placehold.co/320x560/111827/e5e7eb?text=CapCut+Pro"],
+    "screenshots": [
+      "https://placehold.co/320x560/111827/e5e7eb?text=CapCut+Pro"
+    ],
     "content": "Dựng video chuyên nghiệp ngay trên điện thoại với kho hiệu ứng chuyển cảnh khổng lồ.",
     "systemReq": "iOS 15.0 trở lên, RAM 4GB trở lên.",
     "rating": 4.8,
     "downloadLinks": [
-      {"name": "Link 1 - Tải nhanh VIP", "url": "#1"},
-      {"name": "Link 2 - Google Drive", "url": "#2"},
-      {"name": "Link 3 - Mega", "url": "#3"},
-      {"name": "Link 4 - OneDrive", "url": "#4"},
-      {"name": "Link 5 - Link Dự Phòng", "url": "#5"}
+      {
+        "name": "Link 1 - Tải nhanh VIP",
+        "url": "#1"
+      },
+      {
+        "name": "Link 2 - Google Drive",
+        "url": "#2"
+      },
+      {
+        "name": "Link 3 - Mega",
+        "url": "#3"
+      },
+      {
+        "name": "Link 4 - OneDrive",
+        "url": "#4"
+      },
+      {
+        "name": "Link 5 - Link Dự Phòng",
+        "url": "#5"
+      }
     ]
   },
   {
@@ -160,16 +247,33 @@
     "version": "2.2.58",
     "changelog": "Tối ưu giao thức WireGuard và QUIC giảm độ trễ khi chơi game.",
     "youtubeId": "",
-    "screenshots": ["https://placehold.co/320x560/1e1b4b/818cf8?text=Proxy+Rule"],
+    "screenshots": [
+      "https://placehold.co/320x560/1e1b4b/818cf8?text=Proxy+Rule"
+    ],
     "content": "Hỗ trợ cấu hình chặn thu hồi chứng chỉ doanh nghiệp chỉ với 1 chạm.",
     "systemReq": "iOS 14.0 trở lên.",
     "rating": 4.9,
     "downloadLinks": [
-      {"name": "Link 1 - IPA Sạch", "url": "#1"},
-      {"name": "Link 2 - Drive", "url": "#2"},
-      {"name": "Link 3 - Mega", "url": "#3"},
-      {"name": "Link 4 - MediaFire", "url": "#4"},
-      {"name": "Link 5 - OTA", "url": "#5"}
+      {
+        "name": "Link 1 - IPA Sạch",
+        "url": "#1"
+      },
+      {
+        "name": "Link 2 - Drive",
+        "url": "#2"
+      },
+      {
+        "name": "Link 3 - Mega",
+        "url": "#3"
+      },
+      {
+        "name": "Link 4 - MediaFire",
+        "url": "#4"
+      },
+      {
+        "name": "Link 5 - OTA",
+        "url": "#5"
+      }
     ]
   },
   {
@@ -187,16 +291,33 @@
     "version": "9.5.2",
     "changelog": "Mở khóa công cụ chỉnh màu chọn lọc Selective và Healing Brush.",
     "youtubeId": "",
-    "screenshots": ["https://placehold.co/320x560/0c4a6e/7dd3fc?text=Color+Grade"],
+    "screenshots": [
+      "https://placehold.co/320x560/0c4a6e/7dd3fc?text=Color+Grade"
+    ],
     "content": "Biến bức ảnh chụp từ điện thoại thành tác phẩm nghệ thuật chuẩn studio.",
     "systemReq": "iOS 15.0 trở lên.",
     "rating": 4.7,
     "downloadLinks": [
-      {"name": "Link 1 - Server 1", "url": "#1"},
-      {"name": "Link 2 - Server 2", "url": "#2"},
-      {"name": "Link 3 - Server 3", "url": "#3"},
-      {"name": "Link 4 - Server 4", "url": "#4"},
-      {"name": "Link 5 - Server 5", "url": "#5"}
+      {
+        "name": "Link 1 - Server 1",
+        "url": "#1"
+      },
+      {
+        "name": "Link 2 - Server 2",
+        "url": "#2"
+      },
+      {
+        "name": "Link 3 - Server 3",
+        "url": "#3"
+      },
+      {
+        "name": "Link 4 - Server 4",
+        "url": "#4"
+      },
+      {
+        "name": "Link 5 - Server 5",
+        "url": "#5"
+      }
     ]
   },
   {
@@ -214,43 +335,33 @@
     "version": "5.0.2",
     "changelog": "Tự động chèn thư viện Dylib và đổi Bundle ID hàng loạt.",
     "youtubeId": "",
-    "screenshots": ["https://placehold.co/320x560/2e1065/c4b5fd?text=Sign+IPA"],
+    "screenshots": [
+      "https://placehold.co/320x560/2e1065/c4b5fd?text=Sign+IPA"
+    ],
     "content": "Giải pháp cài ứng dụng ngoài App Store không cần máy tính.",
     "systemReq": "iOS 13.0 trở lên.",
     "rating": 4.8,
     "downloadLinks": [
-      {"name": "Link 1 - IPA Gốc", "url": "#1"},
-      {"name": "Link 2 - Drive", "url": "#2"},
-      {"name": "Link 3 - Mega", "url": "#3"},
-      {"name": "Link 4 - MediaFire", "url": "#4"},
-      {"name": "Link 5 - Mirror", "url": "#5"}
-    ]
-  },
-  {
-    "id": "app_09",
-    "isApp": true,
-    "title": "GoodNotes 6 Unlimited",
-    "description": "Sổ tay kỹ thuật số viết tay mượt mà cho iPad và iPhone mở khóa toàn bộ...",
-    "icon": "https://placehold.co/120x120/eab308/ffffff?text=GN",
-    "banner": "https://placehold.co/640x320/ca8a04/ffffff?text=GoodNotes+6",
-    "date": "2026-08-05",
-    "author": "Time Base",
-    "category": "Học tập",
-    "fileType": "IPA",
-    "fileSize": "260 MB",
-    "version": "6.4.8",
-    "changelog": "Mở khóa không giới hạn số lượng sổ tay và mẫu giấy.",
-    "youtubeId": "",
-    "screenshots": ["https://placehold.co/320x560/422006/fde047?text=Notes+UI"],
-    "content": "Công cụ ghi chú hoàn hảo cho sinh viên và dân văn phòng.",
-    "systemReq": "iOS / iPadOS 15.0 trở lên.",
-    "rating": 4.9,
-    "downloadLinks": [
-      {"name": "Link 1 - VIP", "url": "#1"},
-      {"name": "Link 2 - Drive", "url": "#2"},
-      {"name": "Link 3 - Mega", "url": "#3"},
-      {"name": "Link 4 - MediaFire", "url": "#4"},
-      {"name": "Link 5 - OneDrive", "url": "#5"}
+      {
+        "name": "Link 1 - IPA Gốc",
+        "url": "#1"
+      },
+      {
+        "name": "Link 2 - Drive",
+        "url": "#2"
+      },
+      {
+        "name": "Link 3 - Mega",
+        "url": "#3"
+      },
+      {
+        "name": "Link 4 - MediaFire",
+        "url": "#4"
+      },
+      {
+        "name": "Link 5 - Mirror",
+        "url": "#5"
+      }
     ]
   },
   {
@@ -268,16 +379,33 @@
     "version": "2.2.2",
     "changelog": "Cải thiện tỷ lệ thành công 99% và giảm hao pin ở chế độ chờ.",
     "youtubeId": "",
-    "screenshots": ["https://placehold.co/320x560/500724/f472b6?text=Jailbreak"],
+    "screenshots": [
+      "https://placehold.co/320x560/500724/f472b6?text=Jailbreak"
+    ],
     "content": "Hỗ trợ trình quản lý gói Sileo và Zebra mặc định ngay sau khi kích hoạt.",
     "systemReq": "iOS 15.0 - iOS 16.6.1 (arm64 & arm64e).",
-    "rating": 5.0,
+    "rating": 5,
     "downloadLinks": [
-      {"name": "Link 1 - IPA Chính thức", "url": "#1"},
-      {"name": "Link 2 - Drive", "url": "#2"},
-      {"name": "Link 3 - GitHub", "url": "#3"},
-      {"name": "Link 4 - Mega", "url": "#4"},
-      {"name": "Link 5 - OTA", "url": "#5"}
+      {
+        "name": "Link 1 - IPA Chính thức",
+        "url": "#1"
+      },
+      {
+        "name": "Link 2 - Drive",
+        "url": "#2"
+      },
+      {
+        "name": "Link 3 - GitHub",
+        "url": "#3"
+      },
+      {
+        "name": "Link 4 - Mega",
+        "url": "#4"
+      },
+      {
+        "name": "Link 5 - OTA",
+        "url": "#5"
+      }
     ]
   }
 ]
