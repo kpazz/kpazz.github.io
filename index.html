@@ -212,7 +212,7 @@ input, textarea, select {
 .kp-navbar.collapsed-40 {
   top: 8px;
   left: 8px;
-  width: 245px;
+  width: 212px;
   border-radius: 22px;
   padding: 0 10px;
   justify-content: flex-start;
@@ -393,7 +393,7 @@ input, textarea, select {
   }
   .kp-navbar.collapsed-40 {
     left: 12px;
-    width: 260px;
+    width: 212px;
     padding: 0 12px;
     gap: 19px;
   }
@@ -432,7 +432,7 @@ input, textarea, select {
     flex-direction: column;
     gap: 14px;
   }
-  /* 3 section đầu (Slide Hero, Ads, Recommend) xếp 1 dòng từ trái qua phải, kích cỡ & chiều cao cân đối trên PC */
+  /* 3 section đầu (Slide Hero, Ads, Recommend) xếp 1 dòng từ trái qua phải, cao hơn để hiển thị đầy đủ nội dung */
   .pc-top-triple-row {
     width: 100%;
     display: grid;
@@ -446,28 +446,60 @@ input, textarea, select {
     max-width: 100%;
     overflow: hidden;
   }
+  /* Slide Hero bên trái: không ép height: 100% lên các card slide bên trong để các card slide hiện đầy đủ */
   .pc-top-triple-row #mount-slidehero {
     margin-left: 0;
     margin-right: 0;
     width: 100%;
     max-width: 100%;
     margin-bottom: 0;
-    height: 295px;
+    min-height: 365px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
   .pc-top-triple-row #mount-slidehero > *,
   .pc-top-triple-row #mount-slidehero > * > * {
     width: 100%;
     max-width: 100%;
-    height: 100%;
   }
+  /* 2 section bên phải cao thêm để hiển thị trọn vẹn nội dung */
   .pc-top-triple-row [id^="mount-"]:not(#mount-slidehero) {
-    height: 295px;
+    min-height: 365px;
+    display: flex;
+    flex-direction: column;
   }
   .pc-top-triple-row [id^="mount-"]:not(#mount-slidehero) > * {
     width: 100%;
     max-width: 100%;
-    height: 100%;
+    flex: 1 1 auto;
     overflow: hidden;
+  }
+  /* Section Ads trên PC: phóng to card & nội dung bên trong để hiển thị vừa khít nền card */
+  .pc-top-triple-row [id*="ads" i] .kp-card,
+  .pc-top-triple-row [data-sec-file*="ads" i] .kp-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 225px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .pc-top-triple-row [id*="ads" i] .kp-card > *,
+  .pc-top-triple-row [data-sec-file*="ads" i] .kp-card > * {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .pc-top-triple-row [id*="ads" i] .kp-card img,
+  .pc-top-triple-row [data-sec-file*="ads" i] .kp-card img {
+    max-width: 100%;
+  }
+  .pc-top-triple-row [id*="ads" i] .kp-card img[style*="height"],
+  .pc-top-triple-row [data-sec-file*="ads" i] .kp-card img[style*="height"] {
+    height: auto !important;
+    min-height: 115px;
+    max-height: 155px;
+    object-fit: cover;
   }
   .pc-main-column {
     min-width: 0;
@@ -2748,7 +2780,7 @@ function pickSetupField(obj, keys) {
   return undefined;
 }
 
-// Gắn quán tính lướt trôi chảy cho vùng cuộn ngang/dọc để không dừng ngay khi thả tay
+// Gắn quán tính lướt trôi chảy cho toàn bộ danh sách ngang/dọc chứa card & cùng tác giả
 function attachSmoothMomentumScroller(container, options = {}) {
   if (!container) return () => {};
   const isVerticalFn = typeof options.isVertical === 'function'
