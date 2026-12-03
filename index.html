@@ -15,7 +15,7 @@
   --bg-mesh-1: rgba(56, 189, 248, 0.35);
   --bg-mesh-2: rgba(168, 85, 247, 0.28);
   --glass-bg: rgba(255, 255, 255, 0.58);
-  --glass-bg-strong: rgba(255, 255, 255, 0.78);
+  --glass-bg-strong: rgba(244, 248, 255, 0.94);
   --glass-input: rgba(255, 255, 255, 0.92);
   --glass-border: rgba(255, 255, 255, 0.75);
   --glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.12);
@@ -182,7 +182,7 @@ input, textarea, select {
   position: fixed;
   top: 0;
   left: 0;
-  right: 0;
+  width: 100vw;
   height: 62px;
   z-index: 1000;
   display: flex;
@@ -190,13 +190,13 @@ input, textarea, select {
   justify-content: space-between;
   padding: 0 14px;
   border-radius: 0;
-  max-width: 100%;
+  overflow: hidden;
   transition:
-    top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    right 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    max-width 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    border-radius 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    left 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    width 1.45s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.65s cubic-bezier(0.22, 1, 0.36, 1),
     background var(--theme-speed) ease;
 }
 
@@ -204,18 +204,19 @@ input, textarea, select {
 .kp-navbar.scrolled-10 {
   top: 8px;
   left: 8px;
-  right: 8px;
+  width: calc(100vw - 16px);
   border-radius: 20px;
 }
 
-/* Khi lướt 40% nội dung trang: cạnh phải thu dần mượt mà sang trái */
+/* Khi lướt 40% nội dung trang: cạnh phải thu dần chậm rãi mượt mà sang trái */
 .kp-navbar.collapsed-40 {
   top: 8px;
   left: 8px;
-  right: auto;
-  max-width: 224px;
+  width: 245px;
   border-radius: 22px;
   padding: 0 10px;
+  justify-content: flex-start;
+  gap: 19px; /* 1/2 cỡ nền icon 38px */
 }
 
 .nav-left, .nav-right {
@@ -223,6 +224,11 @@ input, textarea, select {
   align-items: center;
   gap: 8px;
   min-width: 0;
+  transition: opacity 0.6s ease, gap 0.8s ease;
+}
+
+.kp-navbar.collapsed-40 .nav-left {
+  gap: 0;
 }
 
 .nav-brand {
@@ -233,7 +239,7 @@ input, textarea, select {
   padding: 4px 8px;
   border-radius: 14px;
   user-select: none;
-  transition: opacity 0.3s ease, transform 0.25s ease;
+  transition: opacity 0.45s ease, transform 0.25s ease;
 }
 .nav-brand:active { transform: scale(0.96); }
 .nav-brand img {
@@ -276,7 +282,7 @@ input, textarea, select {
   height: 38px;
   border-radius: 12px;
   border: 1px solid var(--glass-border);
-  background: rgba(255,255,255,0.22);
+  background: rgb(0 0 0 / 10%);
   color: var(--text-main);
   display: inline-flex;
   align-items: center;
@@ -284,7 +290,7 @@ input, textarea, select {
   cursor: pointer;
   position: relative;
   flex-shrink: 0;
-  transition: transform 0.2s ease, background 0.25s ease;
+  transition: transform 0.2s ease, background 0.25s ease, opacity 0.5s ease;
 }
 .icon-btn:hover { background: rgba(255,255,255,0.4); }
 .icon-btn:active { transform: scale(0.92); }
@@ -341,6 +347,16 @@ input, textarea, select {
   margin: 0 auto;
 }
 
+/* Slide Hero bám tràn ra viền 2 bên, khoảng cách đáy 20px & dùng nền trang */
+#mount-slidehero {
+  margin-bottom: 20px;
+  margin-left: -12px;
+  margin-right: -12px;
+  width: calc(100% + 24px);
+  max-width: none;
+  background: transparent;
+}
+
 /* --- GIAO DIỆN MOBILE (< 960px) --- */
 @media (max-width: 959px) {
   .main-wrapper {
@@ -353,7 +369,13 @@ input, textarea, select {
   .section-grid-desktop {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 20px;
+  }
+  .pc-main-column,
+  .pc-right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
   }
 }
 
@@ -361,17 +383,19 @@ input, textarea, select {
 @media (min-width: 960px) {
   .kp-navbar {
     height: 68px;
-    padding: 0 28px;
+    padding: 0 14px;
   }
   .kp-navbar.scrolled-10 {
-    top: 12px;
-    left: 24px;
-    right: 24px;
+    top: 10px;
+    left: 12px;
+    width: calc(100vw - 24px);
     border-radius: 24px;
   }
   .kp-navbar.collapsed-40 {
-    left: 24px;
-    max-width: 240px;
+    left: 12px;
+    width: 260px;
+    padding: 0 12px;
+    gap: 19px;
   }
   .pc-nav-links {
     display: flex;
@@ -399,33 +423,116 @@ input, textarea, select {
     box-shadow: 0 4px 12px rgba(0,0,0,0.06);
   }
   .main-wrapper {
-    max-width: 1380px;
-    padding-top: 90px;
-    padding-left: 28px;
-    padding-right: 28px;
+    width: 100%;
+    max-width: none;
+    padding-top: 86px;
+    padding-left: 12px;
+    padding-right: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  /* 3 section đầu (Slide Hero, Ads, Recommend) xếp 1 dòng từ trái qua phải, kích cỡ & chiều cao cân đối trên PC */
+  .pc-top-triple-row {
+    width: 100%;
     display: grid;
-    grid-template-columns: 1fr 340px;
-    gap: 24px;
-    align-items: start;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: stretch;
+  }
+  .pc-top-triple-row > * {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .pc-top-triple-row #mount-slidehero {
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 0;
+    height: 295px;
+  }
+  .pc-top-triple-row #mount-slidehero > *,
+  .pc-top-triple-row #mount-slidehero > * > * {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+  }
+  .pc-top-triple-row [id^="mount-"]:not(#mount-slidehero) {
+    height: 295px;
+  }
+  .pc-top-triple-row [id^="mount-"]:not(#mount-slidehero) > * {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    overflow: hidden;
   }
   .pc-main-column {
     min-width: 0;
+    width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 14px;
   }
   .pc-right-column {
-    position: sticky;
-    top: 90px;
+    display: none;
+  }
+  /* Các section còn lại xếp 2 cột chia đôi màn hình phía dưới theo đúng thứ tự cấu hình & khớp 2 lề */
+  .pc-bottom-two-col {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+  .pc-bottom-two-col > * {
+    min-width: 0;
+    width: 100%;
+  }
+  .section-grid-desktop {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 14px;
+    width: 100%;
+  }
+  /* Kéo giãn các section & card bên trong trên PC để lấp đầy trọn vẹn cột tương ứng */
+  #mount-dynamic-sections [id^="mount-"],
+  .pc-bottom-two-col [id^="mount-"] {
+    width: 100%;
+    max-width: 100%;
+  }
+  #mount-dynamic-sections [id^="mount-"] > *,
+  .pc-bottom-two-col [id^="mount-"] > * {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  #mount-dynamic-sections [id^="mount-"] [style*="max-width"],
+  .pc-bottom-two-col [id^="mount-"] [style*="max-width"] {
+    max-width: 100% !important;
   }
 }
 
 /* ==========================================================================
    5. Ô SEARCH SÁNG NỔI BẬT, NÚT X XÓA NHANH & LỊCH SỬ TÌM KIẾM
    ========================================================================== */
+.popup-blur-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.36);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 1040;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+}
+.popup-blur-backdrop.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 .search-dropdown {
   position: fixed;
   top: 74px;
@@ -516,6 +623,27 @@ input, textarea, select {
   align-items: center;
   gap: 6px;
 }
+.history-found-cards {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 190px;
+  overflow-y: auto;
+}
+.history-found-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 13px;
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.history-found-card:hover { transform: translateX(2px); }
+
 .search-results-list {
   max-height: 300px;
   overflow-y: auto;
@@ -545,11 +673,11 @@ input, textarea, select {
 
 .kp-drawer {
   position: fixed;
-  top: 5px;
-  bottom: 5px;
-  left: 5px;
+  top: 30px;
+  bottom: 30px;
+  left: 15px;
   width: min(330px, calc(100vw - 24px));
-  border-radius: 22px;
+  border-radius: 25px;
   z-index: 1150;
   display: flex;
   flex-direction: column;
@@ -609,8 +737,25 @@ input, textarea, select {
   flex: 1;
   overflow-y: auto;
   padding: 14px;
-  display: flex;
-  flex-direction: column;
+}
+
+/* Nền riêng biệt nổi bật cho list kết quả tìm kiếm trong menu */
+#menuQuickResults {
+  background: var(--glass-bg-strong);
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 8px 24px rgba(0, 122, 255, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  border-radius: 16px;
+  padding: 10px;
+}
+#menuQuickResults .menu-app-row {
+  background: var(--glass-input);
+  border: 1px solid var(--glass-border);
+  border-radius: 11px;
+  margin-bottom: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+#menuQuickResults .menu-app-row:last-child {
+  margin-bottom: 0;
 }
 
 .drawer-auth-row {
@@ -635,7 +780,7 @@ input, textarea, select {
 }
 .btn-kp:active { transform: scale(0.96); }
 .btn-primary { background: linear-gradient(135deg, #007aff, #0056d6); color: #fff; box-shadow: 0 4px 14px rgba(0, 122, 255, 0.32); }
-.btn-glass { background: rgba(255,255,255,0.28); color: var(--text-main); border: 1px solid var(--glass-border); }
+.btn-glass { background: linear-gradient(135deg, #db5b5b, #d60000); color: #fff !important; box-shadow: 0 4px 14px rgba(0, 122, 255, 0.32); }
 
 /* Nút Trang chủ căn giữa chữ, khoảng cách bottom bằng chiều cao nút */
 .drawer-home-btn {
@@ -646,9 +791,9 @@ input, textarea, select {
   justify-content: center;
   text-align: center;
   gap: 8px;
-  border-radius: 14px;
-  background: var(--card-highlight-1);
-  color: var(--accent);
+  border-radius: 25px;
+  background: rgb(0 122 255 / 14%);
+  color: #007aff;
   font-weight: 700;
   font-size: 14.5px;
   border: 1px solid var(--glass-border);
@@ -668,6 +813,7 @@ input, textarea, select {
   padding: 11px 13px;
   display: flex;
   align-items: center;
+  background: var(--card-highlight-1);
   justify-content: space-between;
   cursor: pointer;
   font-weight: 700;
@@ -680,23 +826,31 @@ input, textarea, select {
 }
 .menu-sec-body {
   max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-  background: rgba(0,0,0,0.03);
+  overflow-y: hidden;
+  transition: max-height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  background: rgb(255 255 255 / 30%);
 }
 .menu-sec-item.expanded .menu-sec-body {
-  max-height: 520px;
+  max-height: 344px; /* Hiển thị 8 nội dung đầu, phần còn lại cuộn lên để xem */
+  overflow-y: auto;
+}
+.menu-sec-item.demo-opening .menu-sec-body {
+  transition: max-height 1.15s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .menu-sec-item.expanded .chevron-icon {
   transform: rotate(180deg);
 }
-.chevron-icon { transition: transform 0.3s ease; font-size: 12px; }
+.menu-sec-item.demo-opening .chevron-icon {
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.chevron-icon { transition: transform 0.4s ease; font-size: 12px; }
 
 .menu-app-row {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 8px 13px;
+  min-height: 43px;
   cursor: pointer;
   font-size: 13px;
   border-top: 1px solid rgba(255,255,255,0.08);
@@ -727,7 +881,7 @@ input, textarea, select {
   gap: 7px;
   padding: 8px 10px;
   border-radius: 11px;
-  background: rgba(255,255,255,0.18);
+  background: rgb(255 255 255 / 64%);
   color: var(--text-main);
   text-decoration: none;
   font-size: 12.5px;
@@ -735,7 +889,7 @@ input, textarea, select {
 }
 
 /* ==========================================================================
-   7. BẢNG THÔNG BÁO (XÓA TỪNG MỤC MỚI THU LIST, PHÂN RÕ CẬP NHẬT & TOOLTIP)
+   7. BẢNG THÔNG BÁO (XÓA CHẬM RÃI RÕ RÀNG, PHÂN RÕ CẬP NHẬT & TOOLTIP)
    ========================================================================== */
 .notif-panel {
   position: fixed;
@@ -764,7 +918,7 @@ input, textarea, select {
   flex-direction: column;
   gap: 8px;
   margin: 10px 0;
-  transition: height 0.35s ease;
+  transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .notif-item {
   padding: 10px 12px;
@@ -775,11 +929,26 @@ input, textarea, select {
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
-  transition: transform 0.32s ease, opacity 0.32s ease;
+  max-height: 160px;
+  overflow: hidden;
+  transition:
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.78s ease,
+    max-height 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.78s ease,
+    margin 0.78s ease,
+    filter 0.78s ease,
+    background 0.5s ease;
 }
 .notif-item.removing {
   opacity: 0;
-  transform: translateX(40px);
+  transform: translateX(72px) scale(0.92);
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-bottom: -8px;
+  filter: blur(4px);
+  background: rgba(239, 68, 68, 0.16);
 }
 .notif-tag {
   font-size: 10.5px;
@@ -793,7 +962,7 @@ input, textarea, select {
 .tag-tooltip { background: rgba(245, 158, 11, 0.2); color: #f59e0b; }
 
 /* ==========================================================================
-   8. QUY TẮC CARD CHUẨN (GIỚI HẠN 2 DÒNG TIÊU ĐỀ & MÔ TẢ, KHÔNG KÉO DÃN NGANG)
+   8. QUY TẮC CARD CHUẨN & STYLE CARD THEO SETUP.JSON
    ========================================================================== */
 .kp-card {
   border-radius: 20px;
@@ -805,6 +974,13 @@ input, textarea, select {
 }
 .kp-card:hover { transform: translateY(-3px); }
 .kp-card:active { transform: scale(0.98); }
+
+/* Áp dụng style card theo số style đánh dấu trong setup.json */
+[data-card-style="1"] .kp-card, .kp-card-style-1 .kp-card { border-radius: 20px; }
+[data-card-style="2"] .kp-card, .kp-card-style-2 .kp-card { border-radius: 14px; border-left: 3px solid var(--accent); }
+[data-card-style="3"] .kp-card, .kp-card-style-3 .kp-card { border-radius: 24px; box-shadow: 0 12px 28px rgba(0, 122, 255, 0.14); }
+[data-card-style="4"] .kp-card, .kp-card-style-4 .kp-card { border-radius: 16px; background: var(--glass-bg-strong); }
+[data-card-style="5"] .kp-card, .kp-card-style-5 .kp-card { border-radius: 22px; border-bottom: 3px solid #10b981; }
 
 .clamp-2 {
   display: -webkit-box;
@@ -871,28 +1047,69 @@ input, textarea, select {
   transform: translateY(0) scale(1);
 }
 
-/* Header nổi trong popup chi tiết */
+/* Header nổi trong popup chi tiết (cao thêm 50%: 58px -> 87px) */
 .detail-top-bar {
   position: sticky;
   top: 0;
   z-index: 20;
-  height: 58px;
-  padding: 0 14px;
+  height: 87px;
+  padding: 10px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   transition: background 0.3s ease, backdrop-filter 0.3s ease;
 }
 .detail-top-bar.scrolled-header {
   background: var(--glass-bg-strong);
   backdrop-filter: blur(24px);
-  border-bottom: 1px solid var(--glass-border);
 }
+
+.detail-ghost-btn {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease, color 0.25s ease;
+}
+html.dark .detail-ghost-btn {
+  color: var(--text-main);
+}
+.detail-top-bar.scrolled-header .detail-ghost-btn {
+  color: #000000;
+}
+html.dark .detail-top-bar.scrolled-header .detail-ghost-btn {
+  color: var(--text-main);
+}
+#detailShareBtn i {
+  color: #ffffff;
+  transition: color 0.25s ease;
+}
+html.dark #detailShareBtn i {
+  color: var(--text-main);
+}
+.detail-top-bar.scrolled-header #detailShareBtn i {
+  color: #000000;
+}
+html.dark .detail-top-bar.scrolled-header #detailShareBtn i {
+  color: var(--text-main);
+}
+.detail-ghost-btn:active { transform: scale(0.95); }
+
 .header-mini-info {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 11px;
   flex: 1;
   min-width: 0;
   opacity: 0;
@@ -900,6 +1117,25 @@ input, textarea, select {
   pointer-events: none;
   transition: opacity 0.28s ease, transform 0.28s ease;
 }
+.header-mini-info img {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.header-mini-title {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.header-mini-desc {
+  font-size: 12.5px;
+  color: var(--text-sub);
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
 .detail-top-bar.scrolled-header .header-mini-info {
   opacity: 1;
   transform: translateY(0);
@@ -917,42 +1153,141 @@ input, textarea, select {
 
 .detail-scroll-area {
   overflow-y: auto;
-  margin-top: -58px; /* Cho banner tràn sát top và 2 lề trái/phải popup */
+  margin-top: -87px; /* Cho banner tràn sát top và 2 lề trái/phải popup theo chiều cao header mới */
   padding-bottom: 28px;
+  background: var(--glass-bg-strong);
 }
 
-/* Banner sát top & 2 lề, đáy blur 1/3 liền mạch với nền không vạch chia */
+/* Banner sát top & 2 lề, blur đáy đúng 1/3 banner từ dưới lên, đồng màu nền popup ở chế độ sáng */
 .detail-banner-wrap {
   position: relative;
   width: 100%;
   height: 240px;
   overflow: hidden;
+  border: none;
 }
 .detail-banner-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  border: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 66.67%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 66.67%, transparent 100%);
 }
 .detail-banner-blur-seam {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 34%; /* 1/3 bottom banner */
+  height: 33.333%;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, var(--glass-bg-strong) 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 65%);
-  mask-image: linear-gradient(to bottom, transparent 0%, black 65%);
+  background: linear-gradient(to bottom, transparent 0%, rgba(244, 248, 255, 0.55) 55%, rgba(244, 248, 255, 0.94) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, #000 100%);
   pointer-events: none;
+}
+html.dark .detail-banner-blur-seam {
+  background: linear-gradient(to bottom, transparent 0%, rgba(26, 34, 54, 0.45) 55%, rgba(26, 34, 54, 0.84) 100%);
 }
 
 .detail-body-pad {
   padding: 0 18px;
-  margin-top: -28px;
+  margin-top: -18px;
   position: relative;
   z-index: 5;
+}
+
+/* Bố cục Popup Chi tiết trên PC: banner cao hơn nữa để xem tối đa nội dung banner, nền kéo rộng ngang & gọn trong 1 trang */
+@media (min-width: 960px) {
+  #detailModalBackdrop {
+    padding: 12px;
+  }
+  #detailModalBox {
+    width: min(1360px, calc(100vw - 24px));
+    max-width: none;
+    height: auto;
+    max-height: calc(100vh - 24px);
+    border-radius: 28px;
+  }
+  #detailModalBox .detail-top-bar {
+    height: 54px;
+    padding: 6px 20px;
+  }
+  #detailModalBox .detail-scroll-area {
+    margin-top: -54px;
+    overflow-y: visible;
+    padding-bottom: 12px;
+  }
+  #detailModalBox .detail-banner-wrap {
+    height: 270px;
+  }
+  #detailModalBox .detail-body-pad {
+    padding: 0 22px;
+    margin-top: -14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    gap: 6px 22px;
+    align-items: start;
+  }
+  #detailModalBox .detail-hero-block {
+    grid-column: 1 / -1;
+  }
+  #detailModalBox .meta-specs-row {
+    margin: 4px 0 6px;
+    gap: 8px;
+  }
+  #detailModalBox .meta-spec-cell {
+    padding: 5px 8px;
+  }
+  #detailModalBox .changelog-box,
+  #detailModalBox .sysreq-box,
+  #detailModalBox .rating-box {
+    padding: 8px 12px;
+    margin: 0 0 6px;
+  }
+  #detailModalBox .custom-yt-wrapper {
+    margin: 4px 0 6px;
+    aspect-ratio: 16 / 9;
+    max-height: 135px;
+    width: 100%;
+  }
+  #detailModalBox .popup-shot-card img {
+    height: 92px;
+  }
+  #detailModalBox .screenshots-strip {
+    padding: 3px 2px 5px;
+  }
+  #detailModalBox #detailFullArticle {
+    font-size: 12px !important;
+    line-height: 1.38 !important;
+    max-height: 62px;
+    overflow: hidden;
+  }
+  #detailModalBox .popup-rec-card {
+    padding: 6px 10px;
+  }
+  #detailModalBox .popup-rec-icon {
+    width: 30px;
+    height: 30px;
+  }
+  #detailModalBox .popup-rec-track {
+    padding: 2px 2px 3px;
+  }
+  #detailModalBox #detailSameAuthorSection {
+    margin-top: 4px !important;
+  }
+  #detailModalBox #detailRelatedSection {
+    margin-top: 4px !important;
+  }
+  #detailModalBox h4 {
+    margin: 4px 0 3px !important;
+    font-size: 12.5px !important;
+  }
 }
 
 /* Hàng thông số tác giả, thể loại, loại file, dung lượng nằm trên 1 dòng */
@@ -997,11 +1332,21 @@ input, textarea, select {
 }
 .changelog-history-list {
   max-height: 0;
+  opacity: 0;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 1px dashed transparent;
   overflow: hidden;
-  transition: max-height 0.35s ease;
+  transition:
+    max-height 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1.05s ease,
+    margin-top 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    padding-top 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.9s ease;
 }
 .changelog-box.open .changelog-history-list {
-  max-height: 360px;
+  max-height: 420px;
+  opacity: 1;
   margin-top: 10px;
   padding-top: 10px;
   border-top: 1px dashed var(--glass-border);
@@ -1044,19 +1389,130 @@ input, textarea, select {
   font-size: 12.5px;
 }
 
-/* Screenshots ngang */
+/* Screenshots trong popup theo cấu hình popupScreenshot trong Tabs/setup.json */
 .screenshots-strip {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   overflow-x: auto;
-  padding: 6px 0 12px;
+  padding: 8px 4px 14px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: auto;
+  -webkit-overflow-scrolling: touch;
+  perspective: 1100px;
+  user-select: none;
 }
-.screenshots-strip img {
-  height: 210px;
-  border-radius: 14px;
-  border: 1px solid var(--glass-border);
-  object-fit: cover;
+.screenshots-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* Kiểu danh sách (listStyle / slideStyle) động theo số lượng có trong setup.json */
+.screenshots-strip[class*="shot-list-style-"] {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.screenshots-strip[class*="shot-list-style-"] .popup-shot-col {
+  width: calc(100% - 22px);
+  min-width: calc(100% - 22px);
+  max-width: calc(100% - 22px);
+}
+.screenshots-strip.shot-list-style-2 {
+  gap: 14px;
+}
+.screenshots-strip.shot-list-style-2 .popup-shot-col {
+  width: calc(100% - 34px);
+  min-width: calc(100% - 34px);
+  max-width: calc(100% - 34px);
+}
+.screenshots-strip.shot-list-style-4 .popup-shot-col {
+  width: calc(56% - 8px);
+  min-width: calc(56% - 8px);
+  max-width: calc(56% - 8px);
+}
+.screenshots-strip.shot-list-style-5 {
+  gap: 14px;
+}
+.screenshots-strip.shot-list-style-5 .popup-shot-col {
+  width: calc(100% - 26px);
+  min-width: calc(100% - 26px);
+  max-width: calc(100% - 26px);
+}
+
+.popup-shot-col {
   flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+
+.popup-shot-card {
+  width: 100%;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-radius 0.25s ease, border-color 0.25s ease, background 0.25s ease, padding 0.25s ease;
+}
+.popup-shot-card img {
+  width: 100%;
+  height: 205px;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+  transition: transform 0.3s ease, border-radius 0.25s ease, height 0.25s ease;
+}
+
+/* Card Style động cho Screenshot trong Popup theo số style có trong setup.json */
+.popup-shot-card[class*="shot-card-style-"] {
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.16);
+  padding: 0;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+.popup-shot-card.shot-card-style-2 {
+  border-radius: 6px;
+  border: 2px solid #007aff;
+  background: rgba(0, 122, 255, 0.14);
+  padding: 0;
+  box-shadow: none;
+}
+.popup-shot-card.shot-card-style-3 {
+  border-radius: 26px;
+  border: 2px solid #38bdf8;
+  background: rgba(56, 189, 248, 0.16);
+  padding: 4px;
+  box-shadow: 0 14px 30px rgba(0, 122, 255, 0.26);
+}
+.popup-shot-card.shot-card-style-3 img {
+  border-radius: 21px;
+}
+.popup-shot-card.shot-card-style-4 {
+  border-radius: 22px 4px 22px 4px;
+  border: 2px solid #a855f7;
+  background: rgba(168, 85, 247, 0.16);
+  padding: 0;
+  box-shadow: 0 8px 22px rgba(168, 85, 247, 0.22);
+}
+.popup-shot-card.shot-card-style-5 {
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  border-bottom: 5px solid #10b981;
+  background: rgba(16, 185, 129, 0.14);
+  padding: 0;
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.2);
+}
+.popup-shot-card.shot-card-style-6 {
+  border-radius: 20px;
+  border: 2px dashed #f59e0b;
+  background: rgba(245, 158, 11, 0.14);
+  padding: 7px;
+  box-shadow: 0 10px 26px rgba(245, 158, 11, 0.22);
+}
+.popup-shot-card.shot-card-style-6 img {
+  border-radius: 13px;
+  height: 192px;
 }
 
 /* Link tô đậm kèm màu nổi bật trong bài viết */
@@ -1099,6 +1555,55 @@ html.dark .article-content a {
   height: 100%;
   background: linear-gradient(90deg, #f59e0b, #fbbf24);
   border-radius: 99px;
+}
+
+/* Đề xuất liên quan trong popup: hiển thị đầy đủ card hiện tại & hiện 1 góc/cạnh của card kế tiếp */
+.popup-rec-track {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 2px 10px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: auto;
+  -webkit-overflow-scrolling: touch;
+  perspective: 1100px;
+  user-select: none;
+}
+.popup-rec-track::-webkit-scrollbar {
+  display: none;
+}
+.popup-rec-col {
+  width: calc(100% - 22px);
+  min-width: calc(100% - 22px);
+  max-width: calc(100% - 22px);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
+.popup-rec-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  width: 100%;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.22);
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.popup-rec-card:hover {
+  transform: translateY(-2px);
+}
+.popup-rec-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
 /* Tooltip đứng yên 20s cho chữ có dấu ... */
@@ -1209,6 +1714,10 @@ html.dark .article-content a {
   </div>
 </header>
 
+<!-- Nền blur phía sau popup Search và Thông báo -->
+<div class="popup-blur-backdrop" id="searchBlurBackdrop"></div>
+<div class="popup-blur-backdrop" id="notifBlurBackdrop"></div>
+
 <!-- ======================================================================
      KHUNG SEARCH NỔI BẬT + DẤU X + LỊCH SỬ TÌM KIẾM
      ====================================================================== -->
@@ -1228,6 +1737,7 @@ html.dark .article-content a {
       </button>
     </div>
     <div class="history-chips" id="searchHistoryChips"></div>
+    <div class="history-found-cards" id="searchHistoryCards"></div>
   </div>
 </div>
 
@@ -1317,30 +1827,21 @@ html.dark .article-content a {
      KHU VỰC NỘI DUNG CHÍNH (TỰ ĐỘNG NẠP CÁC MODULE TỪ THƯ MỤC TABS)
      ====================================================================== -->
 <main class="main-wrapper" id="mainLayout">
-  <div class="pc-main-column" id="primaryContentStream">
-    <!-- Đoạn 2: Slide Hero -->
+  <!-- Dòng 3 section đầu trên PC: Slide Hero, Ads, Recommend trên 1 dòng, cao bằng nhau -->
+  <div class="pc-top-triple-row" id="pcTopTripleRow">
     <div id="mount-slidehero"></div>
-
-    <!-- Đoạn 3, 4, 5+: Các Section tự động load theo slotsection trong setup.json -->
-    <div id="mount-dynamic-sections" class="section-grid-desktop"></div>
-
-    <!-- Đoạn 6: Card Quảng Cáo (Mobile hiển thị ở đây, PC hiển thị cột phải) -->
-    <div id="mount-card-ads-mobile"></div>
-
-    <!-- Đoạn 7: Card Đề Xuất / Khuyến Nghị -->
-    <div id="mount-card-rec"></div>
-
-    <!-- Footer bản quyền cuối trang -->
-    <footer class="liquid-glass" style="border-radius:20px; padding:18px; text-align:center; font-size:13px; color:var(--text-sub); margin-top:10px;">
-      <strong>KPazz Store</strong> — Nền tảng chia sẻ ứng dụng & công nghệ Liquid Glass.<br>
-      <span style="font-size:12px; color:var(--text-muted);">© <span class="auto-current-year"></span> KPazz. All rights reserved.</span>
-    </footer>
   </div>
 
-  <!-- Cột phải chuyên biệt chỉ hiển thị trên PC -->
-  <aside class="pc-right-column" id="pcRightColumn">
-    <div id="mount-card-ads-pc"></div>
-  </aside>
+  <div class="pc-main-column" id="primaryContentStream">
+    <!-- Các Section tự động load đúng thứ tự slotsection trong setup.json -->
+    <div id="mount-dynamic-sections" class="section-grid-desktop"></div>
+  </div>
+
+  <!-- Cột phải dự phòng cấu trúc -->
+  <aside class="pc-right-column" id="pcRightColumn"></aside>
+
+  <!-- Khối 2 cột chia đôi màn hình cho các section còn lại trên PC theo đúng thứ tự cấu hình -->
+  <div class="pc-bottom-two-col" id="pcBottomTwoCol"></div>
 </main>
 
 <!-- Nút cuộn mượt lên đầu trang -->
@@ -1348,7 +1849,7 @@ html.dark .article-content a {
   <i class="fa-solid fa-arrow-up" style="color:var(--accent);"></i>
 </button>
 
-<!-- Tooltip tự động hiện sau 20s đứng yên cho văn bản có dấu ... -->
+<!-- Tooltip tự động hiện sau 20s đứng yên cho đoạn chữ có dấu ... -->
 <div id="ellipsisTooltip" class="ellipsis-bubble-tooltip">
   <i class="fa-solid fa-hand-pointer" style="color:var(--accent); margin-right:5px;"></i> Bấm vào ... để xem đầy đủ
 </div>
@@ -1360,18 +1861,19 @@ html.dark .article-content a {
   <div class="kp-modal-box liquid-glass-strong" id="detailModalBox">
     <!-- Top bar trong popup -->
     <div class="detail-top-bar" id="detailTopBar">
-      <button class="icon-btn" onclick="closeModal('detailModalBackdrop')" title="Quay lại">
-        <i class="fa-solid fa-arrow-left"></i>
+      <button class="detail-ghost-btn" onclick="closeModal('detailModalBackdrop')" title="Trở về">
+        <i class="fa-solid fa-chevron-left"></i>
+        <span>Trở về</span>
       </button>
       <div class="header-mini-info" id="detailHeaderMini">
-        <img id="miniHeaderIcon" src="" style="width:32px;height:32px;border-radius:8px;object-fit:cover;">
+        <img id="miniHeaderIcon" src="">
         <div style="min-width:0; flex:1;">
-          <div id="miniHeaderTitle" class="clamp-1" style="font-size:13.5px; font-weight:800;"></div>
-          <div id="miniHeaderDesc" class="clamp-1" style="font-size:11px; color:var(--text-sub);"></div>
+          <div id="miniHeaderTitle" class="clamp-1 header-mini-title"></div>
+          <div id="miniHeaderDesc" class="clamp-1 header-mini-desc"></div>
         </div>
       </div>
-      <button class="icon-btn" id="detailShareBtn" title="Chia sẻ">
-        <i class="fa-solid fa-share-nodes" style="color:#007aff;"></i>
+      <button class="detail-ghost-btn" id="detailShareBtn" title="Chia sẻ">
+        <i class="fa-solid fa-share-nodes" style="font-size:17px;"></i>
       </button>
       <button class="btn-kp btn-primary" id="detailHeaderDownloadBtn" style="padding:7px 12px; font-size:12.5px;">
         <i class="fa-solid fa-cloud-arrow-down"></i> Tải xuống
@@ -1379,114 +1881,120 @@ html.dark .article-content a {
     </div>
 
     <div class="detail-scroll-area" id="detailScrollArea">
-      <!-- Banner sát top & 2 lề, đáy blur 1/3 liền mạch -->
+      <!-- Banner sát top & 2 lề, hòa mịn vào nền không vạch chia -->
       <div class="detail-banner-wrap">
         <img id="detailBannerImg" src="" alt="Banner">
         <div class="detail-banner-blur-seam"></div>
       </div>
 
       <div class="detail-body-pad">
-        <!-- Icon, Tiêu đề, Mô tả & Nút tải xuống bên phải mô tả -->
-        <div style="display:flex; gap:14px; align-items:flex-start;">
-          <img id="detailAppIcon" src="" style="width:74px;height:74px;border-radius:18px;object-fit:cover;border:2px solid var(--glass-border);box-shadow:0 8px 20px rgba(0,0,0,0.18);flex-shrink:0;">
-          <div style="flex:1; min-width:0;">
-            <!-- Tiêu đề 1 dòng nằm trên nút tải xuống -->
-            <h2 id="detailTitle" class="clamp-1" style="margin:0 0 6px 0; font-size:19px; font-weight:800;"></h2>
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-              <div style="flex:1; min-width:0;">
-                <!-- Mô tả nằm bên trái nút tải, tối đa 2 dòng -->
-                <p id="detailShortDesc" class="clamp-2" style="margin:0 0 5px 0; font-size:13px; color:var(--text-sub);"></p>
-                <!-- Ngày đăng ngay dưới mô tả -->
-                <span id="detailDateBadge" class="time-badge"></span>
+        <!-- Cột trái trên PC: Hero, Thông số, Cập nhật, Video, Screenshots -->
+        <div class="pc-detail-col-left">
+          <!-- Icon, Tiêu đề, Mô tả & Nút tải xuống bên phải mô tả -->
+          <div class="detail-hero-block" style="display:flex; gap:14px; align-items:flex-start;">
+            <img id="detailAppIcon" src="" style="width:68px;height:68px;border-radius:16px;object-fit:cover;border:2px solid var(--glass-border);box-shadow:0 8px 20px rgba(0,0,0,0.18);flex-shrink:0;">
+            <div style="flex:1; min-width:0;">
+              <!-- Tiêu đề 1 dòng nằm trên nút tải xuống -->
+              <h2 id="detailTitle" class="clamp-1" style="margin:0 0 5px 0; font-size:18px; font-weight:800;"></h2>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <div style="flex:1; min-width:0;">
+                  <!-- Mô tả nằm bên trái nút tải, tối đa 2 dòng -->
+                  <p id="detailShortDesc" class="clamp-2" style="margin:0 0 4px 0; font-size:12.5px; color:var(--text-sub);"></p>
+                  <!-- Ngày đăng ngay dưới mô tả -->
+                  <span id="detailDateBadge" class="time-badge"></span>
+                </div>
+                <button class="btn-kp btn-primary" id="detailMainDownloadBtn" style="flex-shrink:0; padding:8px 13px; font-size:12.5px;">
+                  <i class="fa-solid fa-download"></i> Tải xuống
+                </button>
               </div>
-              <button class="btn-kp btn-primary" id="detailMainDownloadBtn" style="flex-shrink:0;">
-                <i class="fa-solid fa-download"></i> Tải xuống
-              </button>
             </div>
           </div>
-        </div>
 
-        <!-- Hàng 4 ô thông số trên 1 dòng: Tác giả, Thể loại, Loại file, Dung lượng -->
-        <div class="meta-specs-row">
-          <div class="meta-spec-cell">
-            <div class="meta-spec-label"><i class="fa-solid fa-user-pen"></i> Tác giả</div>
-            <div class="meta-spec-val" id="specAuthor"></div>
-          </div>
-          <div class="meta-spec-cell">
-            <div class="meta-spec-label"><i class="fa-solid fa-layer-group"></i> Thể loại</div>
-            <div class="meta-spec-val" id="specCategory"></div>
-          </div>
-          <div class="meta-spec-cell">
-            <div class="meta-spec-label"><i class="fa-solid fa-file-zipper"></i> Loại file</div>
-            <div class="meta-spec-val" id="specFileType"></div>
-          </div>
-          <div class="meta-spec-cell">
-            <div class="meta-spec-label"><i class="fa-solid fa-hard-drive"></i> Dung lượng</div>
-            <div class="meta-spec-val" id="specFileSize"></div>
-          </div>
-        </div>
-
-        <!-- Thông tin bản cập nhật (Chỉ hiện khi là App) -->
-        <div class="changelog-box" id="detailChangelogBox" onclick="this.classList.toggle('open')">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="font-size:13.5px;"><i class="fa-solid fa-clock-rotate-left" style="color:var(--accent);"></i> Có gì mới (Phiên bản <span id="detailLatestVer"></span>)</strong>
-            <span style="font-size:12px; color:var(--accent); font-weight:700;">Lịch sử <i class="fa-solid fa-chevron-down"></i></span>
-          </div>
-          <div id="detailLatestNote" style="font-size:12.5px; color:var(--text-sub); margin-top:4px;"></div>
-          <div class="changelog-history-list" id="detailVersionHistory"></div>
-        </div>
-
-        <!-- Custom Video YouTube Player -->
-        <div id="detailVideoSection" style="display:none;">
-          <h4 style="margin:12px 0 6px; font-size:14.5px;"><i class="fa-brands fa-youtube" style="color:#ff0000;"></i> Video giới thiệu & Hướng dẫn</h4>
-          <div class="custom-yt-wrapper">
-            <iframe id="detailYtIframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-            <div class="custom-yt-controls">
-              <span><i class="fa-solid fa-circle-play" style="color:#38bdf8;"></i> KPazz Custom Cinema Player</span>
-              <button class="btn-kp btn-glass" style="padding:4px 9px; font-size:11px; color:#fff;" onclick="toggleFullscreenYt()">
-                <i class="fa-solid fa-expand"></i> Phóng to
-              </button>
+          <!-- Hàng 4 ô thông số trên 1 dòng: Tác giả, Thể loại, Loại file, Dung lượng -->
+          <div class="meta-specs-row">
+            <div class="meta-spec-cell">
+              <div class="meta-spec-label"><i class="fa-solid fa-user-pen"></i> Tác giả</div>
+              <div class="meta-spec-val" id="specAuthor"></div>
+            </div>
+            <div class="meta-spec-cell">
+              <div class="meta-spec-label"><i class="fa-solid fa-layer-group"></i> Thể loại</div>
+              <div class="meta-spec-val" id="specCategory"></div>
+            </div>
+            <div class="meta-spec-cell">
+              <div class="meta-spec-label"><i class="fa-solid fa-file-zipper"></i> Loại file</div>
+              <div class="meta-spec-val" id="specFileType"></div>
+            </div>
+            <div class="meta-spec-cell">
+              <div class="meta-spec-label"><i class="fa-solid fa-hard-drive"></i> Dung lượng</div>
+              <div class="meta-spec-val" id="specFileSize"></div>
             </div>
           </div>
-        </div>
 
-        <!-- Danh sách Screenshots -->
-        <div id="detailScreenshotsSection">
-          <h4 style="margin:12px 0 6px; font-size:14.5px;"><i class="fa-solid fa-images" style="color:#10b981;"></i> Ảnh chụp màn hình</h4>
-          <div class="screenshots-strip" id="detailScreenshotsStrip"></div>
-        </div>
-
-        <!-- Nội dung bài viết / Mô tả chi tiết -->
-        <div style="margin:14px 0;">
-          <h4 style="margin:0 0 8px; font-size:14.5px;"><i class="fa-solid fa-align-left" style="color:#007aff;"></i> Chi tiết nội dung</h4>
-          <div id="detailFullArticle" class="article-content" style="font-size:14px; line-height:1.65; color:var(--text-main);"></div>
-        </div>
-
-        <!-- Yêu cầu hệ thống (Chỉ hiện khi là App) -->
-        <div class="sysreq-box" id="detailSysReqBox">
-          <strong style="font-size:13.5px; display:block; margin-bottom:5px;"><i class="fa-solid fa-microchip" style="color:#10b981;"></i> Yêu cầu hệ thống & Tương thích</strong>
-          <div id="detailSysReqText" style="font-size:13px; color:var(--text-sub);"></div>
-        </div>
-
-        <!-- Đánh giá sao + Progress Bar -->
-        <div class="rating-box">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <strong style="font-size:14px;"><i class="fa-solid fa-star" style="color:#f59e0b;"></i> Đánh giá từ người dùng</strong>
-            <span id="detailRatingScore" style="font-weight:800; color:#f59e0b; font-size:15px;">4.9 / 5.0</span>
+          <!-- Thông tin bản cập nhật (Chỉ hiện khi là App) -->
+          <div class="changelog-box" id="detailChangelogBox" onclick="this.classList.toggle('open')">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:13px;"><i class="fa-solid fa-clock-rotate-left" style="color:var(--accent);"></i> Có gì mới (Phiên bản <span id="detailLatestVer"></span>)</strong>
+              <span style="font-size:11.5px; color:var(--accent); font-weight:700;">Lịch sử <i class="fa-solid fa-chevron-down"></i></span>
+            </div>
+            <div id="detailLatestNote" style="font-size:12px; color:var(--text-sub); margin-top:3px;"></div>
+            <div class="changelog-history-list" id="detailVersionHistory"></div>
           </div>
-          <div id="detailRatingBars"></div>
+
+          <!-- Custom Video YouTube Player -->
+          <div id="detailVideoSection" style="display:none;">
+            <h4 style="margin:10px 0 6px; font-size:14px;"><i class="fa-brands fa-youtube" style="color:#ff0000;"></i> Video giới thiệu & Hướng dẫn</h4>
+            <div class="custom-yt-wrapper">
+              <iframe id="detailYtIframe" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+              <div class="custom-yt-controls">
+                <span><i class="fa-solid fa-circle-play" style="color:#38bdf8;"></i> KPazz Custom Cinema Player</span>
+                <button class="btn-kp btn-glass" style="padding:4px 9px; font-size:11px; color:#fff;" onclick="toggleFullscreenYt()">
+                  <i class="fa-solid fa-expand"></i> Phóng to
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Danh sách Screenshots theo cấu hình popupScreenshot -->
+          <div id="detailScreenshotsSection">
+            <h4 style="margin:10px 0 6px; font-size:14px;"><i class="fa-solid fa-images" style="color:#10b981;"></i> Ảnh chụp màn hình</h4>
+            <div class="screenshots-strip" id="detailScreenshotsStrip"></div>
+          </div>
         </div>
 
-        <!-- Cùng tác giả -->
-        <div id="detailSameAuthorSection" style="margin-top:16px;">
-          <h4 style="margin:0 0 10px; font-size:14.5px;"><i class="fa-solid fa-user-check" style="color:#a855f7;"></i> Cùng tác giả phát triển</h4>
-          <div id="detailSameAuthorList" style="display:flex; gap:10px; overflow-x:auto; padding-bottom:6px;"></div>
-        </div>
+        <!-- Cột phải trên PC: Chi tiết nội dung, Yêu cầu hệ thống, Đánh giá, Cùng tác giả, Đề xuất liên quan -->
+        <div class="pc-detail-col-right">
+          <!-- Nội dung bài viết / Mô tả chi tiết -->
+          <div style="margin:6px 0 10px;">
+            <h4 style="margin:0 0 6px; font-size:14px;"><i class="fa-solid fa-align-left" style="color:#007aff;"></i> Chi tiết nội dung</h4>
+            <div id="detailFullArticle" class="article-content" style="font-size:13.5px; line-height:1.55; color:var(--text-main);"></div>
+          </div>
 
-        <!-- Đề xuất nội dung liên quan (Tối đa 10 nội dung, chạy theo cấu hình setup.json) -->
-        <div style="margin-top:18px;">
-          <h4 style="margin:0 0 10px; font-size:14.5px;"><i class="fa-solid fa-wand-magic-sparkles" style="color:#ec4899;"></i> Đề xuất liên quan cho bạn</h4>
-          <div id="detailRelatedList" style="display:flex; gap:12px; overflow-x:auto; padding-bottom:8px;"></div>
+          <!-- Yêu cầu hệ thống (Chỉ hiện khi là App) -->
+          <div class="sysreq-box" id="detailSysReqBox">
+            <strong style="font-size:13px; display:block; margin-bottom:4px;"><i class="fa-solid fa-microchip" style="color:#10b981;"></i> Yêu cầu hệ thống & Tương thích</strong>
+            <div id="detailSysReqText" style="font-size:12.5px; color:var(--text-sub);"></div>
+          </div>
+
+          <!-- Đánh giá sao + Progress Bar -->
+          <div class="rating-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong style="font-size:13.5px;"><i class="fa-solid fa-star" style="color:#f59e0b;"></i> Đánh giá từ người dùng</strong>
+              <span id="detailRatingScore" style="font-weight:800; color:#f59e0b; font-size:14.5px;">4.9 / 5.0</span>
+            </div>
+            <div id="detailRatingBars"></div>
+          </div>
+
+          <!-- Cùng tác giả -->
+          <div id="detailSameAuthorSection" style="margin-top:12px;">
+            <h4 style="margin:0 0 8px; font-size:14px;"><i class="fa-solid fa-user-check" style="color:#a855f7;"></i> Cùng tác giả phát triển</h4>
+            <div id="detailSameAuthorList" style="display:flex; gap:10px; overflow-x:auto; padding-bottom:4px;"></div>
+          </div>
+
+          <!-- Đề xuất liên quan (Chạy theo popupRec trong setup.json) -->
+          <div id="detailRelatedSection" style="margin-top:14px;">
+            <h4 style="margin:0 0 8px; font-size:14px;"><i class="fa-solid fa-wand-magic-sparkles" style="color:#ec4899;"></i> Đề xuất liên quan cho bạn</h4>
+            <div id="detailRelatedList" class="popup-rec-track"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -1568,7 +2076,11 @@ const KPazzStore = {
   downloadHistory: JSON.parse(localStorage.getItem('kp_dl_history') || '[]'),
   searchHistory: JSON.parse(localStorage.getItem('kp_search_history') || '[]'),
   notifications: JSON.parse(localStorage.getItem('kp_notifs') || '[]'),
-  justSearched: false
+  justSearched: false,
+  menuDemoTimer: null,
+  menuDemoClassTimer: null,
+  popupRecAutoTimer: null,
+  popupShotAutoTimer: null
 };
 
 // 1. Tự động nhận năm hiện tại
@@ -1649,10 +2161,20 @@ function openModal(id) {
 function closeModal(id) {
   const el = document.getElementById(id);
   if (el) el.classList.remove('open');
+  if (id === 'detailModalBackdrop') {
+    if (KPazzStore.popupRecAutoTimer) {
+      clearInterval(KPazzStore.popupRecAutoTimer);
+      KPazzStore.popupRecAutoTimer = null;
+    }
+    if (KPazzStore.popupShotAutoTimer) {
+      clearInterval(KPazzStore.popupShotAutoTimer);
+      KPazzStore.popupShotAutoTimer = null;
+    }
+  }
 }
 document.querySelectorAll('.kp-modal-backdrop').forEach(backdrop => {
   backdrop.addEventListener('click', (e) => {
-    if (e.target === backdrop) backdrop.classList.remove('open');
+    if (e.target === backdrop) closeModal(backdrop.id);
   });
 });
 
@@ -1676,14 +2198,42 @@ window.addEventListener('scroll', () => {
   resetIdleEllipsisTimer();
 }, { passive: true });
 
-// 8. Drawer Menu & Sticky Header chuyển nút Đăng nhập/Đăng ký
+// 8. Drawer Menu & Sticky Header chuyển nút Đăng nhập/Đăng ký + Demo sổ chậm rãi section đầu 2s rồi thu gọn
 const kpDrawer = document.getElementById('kpDrawer');
 const menuBackdrop = document.getElementById('menuBackdrop');
 function openDrawer() {
+  closeSearchBox();
+  closeNotifPanel();
   kpDrawer.classList.add('open');
   menuBackdrop.classList.add('show');
+
+  clearTimeout(KPazzStore.menuDemoTimer);
+  clearTimeout(KPazzStore.menuDemoClassTimer);
+  const allMenuSecs = Array.from(document.querySelectorAll('.menu-sec-item'));
+  allMenuSecs.forEach(el => {
+    el.classList.remove('expanded');
+    el.classList.remove('demo-opening');
+  });
+  const firstSec = allMenuSecs[0];
+  if (firstSec) {
+    firstSec.classList.add('demo-opening');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        firstSec.classList.add('expanded');
+      });
+    });
+    KPazzStore.menuDemoTimer = setTimeout(() => {
+      firstSec.classList.remove('expanded');
+      KPazzStore.menuDemoClassTimer = setTimeout(() => {
+        firstSec.classList.remove('demo-opening');
+      }, 600);
+    }, 2000);
+  }
 }
 function closeDrawer() {
+  clearTimeout(KPazzStore.menuDemoTimer);
+  clearTimeout(KPazzStore.menuDemoClassTimer);
+  document.querySelectorAll('.menu-sec-item').forEach(el => el.classList.remove('demo-opening'));
   kpDrawer.classList.remove('open');
   menuBackdrop.classList.remove('show');
 }
@@ -1759,7 +2309,7 @@ function renderNotifications() {
         <div style="font-size:13px; line-height:1.4;">${n.text}</div>
         <div style="font-size:11px; color:var(--text-muted); margin-top:3px;">${n.time}</div>
       </div>
-      <button class="icon-btn" style="width:28px;height:28px;border-radius:8px;" onclick="removeSingleNotif(${n.id})">
+      <button class="icon-btn" style="width:28px;height:28px;border-radius:8px;" onclick="removeSingleNotif('${n.id}')">
         <i class="fa-solid fa-xmark" style="font-size:12px;"></i>
       </button>
     </div>
@@ -1768,24 +2318,41 @@ function renderNotifications() {
 
 function removeSingleNotif(id) {
   const el = document.getElementById(`notif-${id}`);
-  if (el) el.classList.add('removing');
+  if (el) {
+    if (el.dataset.removing === '1') return;
+    el.dataset.removing = '1';
+    el.classList.add('removing');
+  }
   setTimeout(() => {
-    KPazzStore.notifications = KPazzStore.notifications.filter(item => item.id !== id);
+    KPazzStore.notifications = KPazzStore.notifications.filter(item => String(item.id) !== String(id));
     localStorage.setItem('kp_notifs', JSON.stringify(KPazzStore.notifications));
     renderNotifications();
-  }, 320); // Xóa xong mới thu list lại
+  }, 820); // Xóa thong thả rõ hiệu ứng rồi mới thu list lại
 }
+
+const notifPanel = document.getElementById('notifPanel');
+const notifBlurBackdrop = document.getElementById('notifBlurBackdrop');
+function openNotifPanel() {
+  closeSearchBox();
+  notifPanel.classList.add('open');
+  notifBlurBackdrop.classList.add('show');
+}
+function closeNotifPanel() {
+  notifPanel.classList.remove('open');
+  notifBlurBackdrop.classList.remove('show');
+}
+notifBlurBackdrop.addEventListener('click', closeNotifPanel);
 
 document.getElementById('btnClearAllNotifs').addEventListener('click', () => {
   KPazzStore.notifications = [];
   localStorage.setItem('kp_notifs', '[]');
   renderNotifications();
-  document.getElementById('notifPanel').classList.remove('open');
+  closeNotifPanel();
 });
 
 document.getElementById('btnNotifToggle').addEventListener('click', () => {
-  document.getElementById('searchDropdown').classList.remove('open');
-  document.getElementById('notifPanel').classList.toggle('open');
+  if (notifPanel.classList.contains('open')) closeNotifPanel();
+  else openNotifPanel();
 });
 
 // Chu kỳ Tooltip ngẫu nhiên 8 - 20 giây
@@ -1800,31 +2367,40 @@ function scheduleRandomTooltip() {
 
 // 10. Search nổi bật, nút X, bấm lại khung/icon search sau lần tìm vừa xong sẽ xóa sạch dữ liệu cũ
 const searchDropdown = document.getElementById('searchDropdown');
+const searchBlurBackdrop = document.getElementById('searchBlurBackdrop');
 const globalSearchInput = document.getElementById('globalSearchInput');
 const clearGlobalSearch = document.getElementById('clearGlobalSearch');
 
-function toggleSearchBox() {
-  const willOpen = !searchDropdown.classList.contains('open');
-  document.getElementById('notifPanel').classList.remove('open');
-  if (willOpen) {
-    if (KPazzStore.justSearched) {
-      globalSearchInput.value = '';
-      clearGlobalSearch.classList.remove('visible');
-      KPazzStore.justSearched = false;
-      renderGlobalSearchResults('');
-    }
-    searchDropdown.classList.add('open');
-    isSearchOrAccountOpen = true;
-    const latestTip = KPazzStore.notifications.find(n => n.type === 'tooltip');
-    updateNavbarInlineTooltip(latestTip ? latestTip.text : tooltipSamples[0]);
-    globalSearchInput.focus();
-  } else {
-    searchDropdown.classList.remove('open');
-    isSearchOrAccountOpen = false;
-    updateNavbarInlineTooltip('');
+function openSearchBox() {
+  closeNotifPanel();
+  if (KPazzStore.justSearched) {
+    globalSearchInput.value = '';
+    clearGlobalSearch.classList.remove('visible');
+    KPazzStore.justSearched = false;
+    renderGlobalSearchResults('');
   }
+  searchDropdown.classList.add('open');
+  searchBlurBackdrop.classList.add('show');
+  isSearchOrAccountOpen = true;
+  const latestTip = KPazzStore.notifications.find(n => n.type === 'tooltip');
+  updateNavbarInlineTooltip(latestTip ? latestTip.text : tooltipSamples[0]);
+  renderSearchHistory();
+  globalSearchInput.focus();
 }
 
+function closeSearchBox() {
+  searchDropdown.classList.remove('open');
+  searchBlurBackdrop.classList.remove('show');
+  isSearchOrAccountOpen = false;
+  updateNavbarInlineTooltip('');
+}
+
+function toggleSearchBox() {
+  if (searchDropdown.classList.contains('open')) closeSearchBox();
+  else openSearchBox();
+}
+
+searchBlurBackdrop.addEventListener('click', closeSearchBox);
 document.getElementById('btnSearchToggle').addEventListener('click', toggleSearchBox);
 globalSearchInput.addEventListener('focus', () => {
   if (KPazzStore.justSearched) {
@@ -1863,20 +2439,84 @@ globalSearchInput.addEventListener('keydown', (e) => {
   }
 });
 
-function saveSearchHistory(keyword) {
-  KPazzStore.searchHistory = [keyword, ...KPazzStore.searchHistory.filter(k => k !== keyword)].slice(0, 8);
+function saveSearchHistory(keyword, pickedItem = null) {
+  const cleanKw = keyword.trim();
+  const matchedCards = pickedItem
+    ? [pickedItem]
+    : KPazzStore.allItems.filter(item =>
+        item.title.toLowerCase().includes(cleanKw.toLowerCase()) ||
+        item.description.toLowerCase().includes(cleanKw.toLowerCase())
+      ).slice(0, 3);
+
+  const entry = {
+    keyword: cleanKw,
+    items: matchedCards.map(it => ({
+      id: it.id,
+      title: it.title,
+      description: it.description,
+      icon: it.icon,
+      date: it.date
+    }))
+  };
+
+  KPazzStore.searchHistory = [
+    entry,
+    ...KPazzStore.searchHistory.filter(h => (typeof h === 'string' ? h : h.keyword).toLowerCase() !== cleanKw.toLowerCase())
+  ].slice(0, 8);
+
   localStorage.setItem('kp_search_history', JSON.stringify(KPazzStore.searchHistory));
   renderSearchHistory();
 }
 
 function renderSearchHistory() {
   const chips = document.getElementById('searchHistoryChips');
-  chips.innerHTML = KPazzStore.searchHistory.map(k => `
-    <span class="history-chip" onclick="applySearchChip('${k.replace(/'/g, "\\'")}')">
-      <i class="fa-solid fa-magnifying-glass" style="font-size:10px;color:var(--accent);"></i> ${k}
+  const cardsBox = document.getElementById('searchHistoryCards');
+
+  const normalized = KPazzStore.searchHistory.map(h => {
+    if (typeof h === 'string') {
+      const found = KPazzStore.allItems.filter(it =>
+        it.title.toLowerCase().includes(h.toLowerCase()) ||
+        it.description.toLowerCase().includes(h.toLowerCase())
+      ).slice(0, 2);
+      return { keyword: h, items: found };
+    }
+    return h;
+  });
+
+  chips.innerHTML = normalized.map(h => `
+    <span class="history-chip" onclick="applySearchChip('${String(h.keyword).replace(/'/g, "\\'")}')">
+      <i class="fa-solid fa-magnifying-glass" style="font-size:10px;color:var(--accent);"></i> ${h.keyword}
     </span>
   `).join('') || `<span style="font-size:12px;color:var(--text-muted);">Chưa có từ khóa nào</span>`;
+
+  const savedCards = [];
+  const seenIds = new Set();
+  normalized.forEach(entry => {
+    (entry.items || []).forEach(it => {
+      if (it && it.id && !seenIds.has(it.id)) {
+        seenIds.add(it.id);
+        savedCards.push({ ...it, fromKw: entry.keyword });
+      }
+    });
+  });
+
+  if (!savedCards.length) {
+    cardsBox.innerHTML = '';
+    return;
+  }
+
+  cardsBox.innerHTML = savedCards.slice(0, 5).map(card => `
+    <div class="history-found-card" onclick="closeSearchBox(); openItemDetail('${card.id}')">
+      <img src="${card.icon}" onerror="this.src='https://placehold.co/64x64/007aff/fff?text=KP'" style="width:40px;height:40px;border-radius:10px;object-fit:cover;flex-shrink:0;">
+      <div style="flex:1;min-width:0;">
+        <div class="clamp-1" style="font-weight:700;font-size:13px;">${card.title}</div>
+        <div class="clamp-1" style="font-size:11.5px;color:var(--text-sub);">${card.description || ''}</div>
+      </div>
+      <span class="time-badge">${formatRelativeDateLabel(card.date)}</span>
+    </div>
+  `).join('');
 }
+
 function applySearchChip(k) {
   globalSearchInput.value = k;
   clearGlobalSearch.classList.add('visible');
@@ -1901,7 +2541,7 @@ function renderGlobalSearchResults(query) {
     return;
   }
   box.innerHTML = matched.map(item => `
-    <div onclick="saveSearchHistory('${q.replace(/'/g, "\\'")}'); KPazzStore.justSearched=true; openItemDetail('${item.id}')"
+    <div onclick="saveSearchHistory('${q.replace(/'/g, "\\'")}', KPazzStore.allItems.find(x => x.id === '${item.id}')); KPazzStore.justSearched=true; closeSearchBox(); openItemDetail('${item.id}')"
          style="display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:rgba(255,255,255,0.22);cursor:pointer;">
       <img src="${item.icon}" style="width:38px;height:38px;border-radius:10px;object-fit:cover;">
       <div style="flex:1;min-width:0;">
@@ -1924,7 +2564,7 @@ menuSearchInput.addEventListener('input', (e) => {
   const found = KPazzStore.allItems.filter(i => i.title.toLowerCase().includes(q));
   resBox.style.display = 'block';
   resBox.innerHTML = found.map(item => `
-    <div class="menu-app-row" style="border-radius:10px;background:rgba(255,255,255,0.2);margin-bottom:4px;" onclick="closeDrawer(); openItemDetail('${item.id}')">
+    <div class="menu-app-row" onclick="closeDrawer(); openItemDetail('${item.id}')">
       <img src="${item.icon}">
       <span class="clamp-1" style="font-weight:600;">${item.title}</span>
     </div>
@@ -1962,6 +2602,8 @@ function resetIdleEllipsisTimer() {
 
 // 12. Quản lý Tài khoản, Đăng nhập Demo, Lịch sử xem/tải & Dọn Cache
 document.getElementById('btnAccount').addEventListener('click', () => {
+  closeSearchBox();
+  closeNotifPanel();
   isSearchOrAccountOpen = true;
   const latestTip = KPazzStore.notifications.find(n => n.type === 'tooltip');
   updateNavbarInlineTooltip(latestTip ? latestTip.text : tooltipSamples[0]);
@@ -2084,6 +2726,523 @@ function renderAccountModal(mode = 'login') {
   }
 }
 
+// Chuẩn hóa giá trị style từ Tabs/setup.json theo đúng số lượng có trong setup.json (không giới hạn 1-6)
+function parseStyleNumberFromSetup(rawVal, fallback = 1) {
+  if (rawVal === undefined || rawVal === null) return fallback;
+  if (typeof rawVal === 'number') {
+    return Number.isFinite(rawVal) ? Math.max(1, Math.round(rawVal)) : fallback;
+  }
+  const match = String(rawVal).match(/\d+/);
+  if (!match) return fallback;
+  const num = Number(match[0]);
+  return Number.isFinite(num) ? Math.max(1, num) : fallback;
+}
+
+function pickSetupField(obj, keys) {
+  if (!obj || typeof obj !== 'object') return undefined;
+  for (const k of keys) {
+    if (obj[k] !== undefined && obj[k] !== null && obj[k] !== '') {
+      return obj[k];
+    }
+  }
+  return undefined;
+}
+
+// Gắn quán tính lướt trôi chảy cho vùng cuộn ngang/dọc để không dừng ngay khi thả tay
+function attachSmoothMomentumScroller(container, options = {}) {
+  if (!container) return () => {};
+  const isVerticalFn = typeof options.isVertical === 'function'
+    ? options.isVertical
+    : () => Boolean(options.isVertical);
+  const damping = Number.isFinite(options.damping) ? options.damping : 0.945;
+  const onStep = typeof options.onStep === 'function' ? options.onStep : () => {};
+
+  let isDown = false;
+  let lastCoord = 0;
+  let lastTime = 0;
+  let velocity = 0;
+  let rafId = null;
+
+  const stopRaf = () => {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  };
+
+  const stepMomentum = () => {
+    const vertical = isVerticalFn();
+    const maxScroll = vertical
+      ? Math.max(0, container.scrollHeight - container.clientHeight)
+      : Math.max(0, container.scrollWidth - container.clientWidth);
+
+    if (Math.abs(velocity) < 0.08 || maxScroll <= 0) {
+      velocity = 0;
+      rafId = null;
+      onStep(0);
+      return;
+    }
+
+    if (vertical) {
+      const next = container.scrollTop + velocity;
+      if (next <= 0 || next >= maxScroll) {
+        container.scrollTop = Math.max(0, Math.min(maxScroll, next));
+        velocity = 0;
+        rafId = null;
+        onStep(0);
+        return;
+      }
+      container.scrollTop = next;
+    } else {
+      const next = container.scrollLeft + velocity;
+      if (next <= 0 || next >= maxScroll) {
+        container.scrollLeft = Math.max(0, Math.min(maxScroll, next));
+        velocity = 0;
+        rafId = null;
+        onStep(0);
+        return;
+      }
+      container.scrollLeft = next;
+    }
+
+    onStep(velocity);
+    velocity *= damping;
+    rafId = requestAnimationFrame(stepMomentum);
+  };
+
+  const onPointerDown = (e) => {
+    if (e.button !== undefined && e.button !== 0) return;
+    stopRaf();
+    isDown = true;
+    const vertical = isVerticalFn();
+    lastCoord = vertical ? e.clientY : e.clientX;
+    lastTime = performance.now();
+    velocity = 0;
+  };
+
+  const onPointerMove = (e) => {
+    if (!isDown) return;
+    const vertical = isVerticalFn();
+    const coord = vertical ? e.clientY : e.clientX;
+    const now = performance.now();
+    const dt = Math.max(8, now - lastTime);
+    const delta = lastCoord - coord;
+
+    if (vertical) container.scrollTop += delta;
+    else container.scrollLeft += delta;
+
+    const frameDelta = delta * (16.67 / dt);
+    velocity = velocity * 0.35 + frameDelta * 0.65;
+
+    lastCoord = coord;
+    lastTime = now;
+    onStep(velocity);
+  };
+
+  const onPointerUpOrCancel = () => {
+    if (!isDown) return;
+    isDown = false;
+    const vertical = isVerticalFn();
+    const coord = lastCoord;
+    const now = performance.now();
+    const dt = Math.max(8, now - lastTime);
+    if (Math.abs(velocity) < 0.4 && now - lastTime < 80) {
+      velocity = (vertical ? 0 : 0);
+    }
+    if (Math.abs(velocity) > 0.25 && dt < 180) {
+      stopRaf();
+      rafId = requestAnimationFrame(stepMomentum);
+    } else {
+      velocity = 0;
+      onStep(0);
+    }
+  };
+
+  const onScroll = () => {
+    onStep(velocity);
+  };
+
+  container.addEventListener('pointerdown', onPointerDown, { passive: true });
+  container.addEventListener('pointermove', onPointerMove, { passive: true });
+  container.addEventListener('pointerup', onPointerUpOrCancel, { passive: true });
+  container.addEventListener('pointercancel', onPointerUpOrCancel, { passive: true });
+  container.addEventListener('pointerleave', onPointerUpOrCancel, { passive: true });
+  container.addEventListener('scroll', onScroll, { passive: true });
+
+  return () => {
+    stopRaf();
+    container.removeEventListener('pointerdown', onPointerDown);
+    container.removeEventListener('pointermove', onPointerMove);
+    container.removeEventListener('pointerup', onPointerUpOrCancel);
+    container.removeEventListener('pointercancel', onPointerUpOrCancel);
+    container.removeEventListener('pointerleave', onPointerUpOrCancel);
+    container.removeEventListener('scroll', onScroll);
+  };
+}
+
+// Render Screenshots trong popup: mỗi ảnh screenshot tính là 1 card riêng biệt & lướt tới khi hết danh sách
+function renderPopupScreenshotsBySetup(shots = []) {
+  const strip = document.getElementById('detailScreenshotsStrip');
+  const sec = document.getElementById('detailScreenshotsSection');
+  if (!strip || !sec) return;
+
+  if (KPazzStore.popupShotAutoTimer) {
+    clearInterval(KPazzStore.popupShotAutoTimer);
+    KPazzStore.popupShotAutoTimer = null;
+  }
+  if (typeof strip._cleanupMomentum === 'function') {
+    strip._cleanupMomentum();
+    strip._cleanupMomentum = null;
+  }
+
+  const setupRoot = KPazzStore.setup || {};
+  const sCfg =
+    (setupRoot.popupScreenshot && typeof setupRoot.popupScreenshot === 'object' ? setupRoot.popupScreenshot : null) ||
+    (setupRoot.popup_screenshot && typeof setupRoot.popup_screenshot === 'object' ? setupRoot.popup_screenshot : null) ||
+    {};
+
+  const rawCardStyle = pickSetupField(sCfg, ['cardStyle', 'card_style', 'card', 'style']) ??
+    pickSetupField(setupRoot.cardStyles, ['popupScreenshot', 'popup_screenshot']);
+  const cardStyle = parseStyleNumberFromSetup(rawCardStyle, 1);
+
+  const rawListStyle = pickSetupField(sCfg, ['listStyle', 'list_style', 'slideStyle', 'slide_style', 'list']) ??
+    pickSetupField(setupRoot.listStyles, ['popupScreenshot', 'popup_screenshot']);
+  const listStyle = parseStyleNumberFromSetup(rawListStyle, 1);
+
+  const direction = String(pickSetupField(sCfg, ['direction', 'dir']) || 'horizontal').toLowerCase();
+  const autoplay = (pickSetupField(sCfg, ['autoplay', 'autoPlay']) ?? true) !== false;
+  const loop = (pickSetupField(sCfg, ['loop', 'infinite']) ?? true) !== false;
+  const speed = Math.max(900, Number(pickSetupField(sCfg, ['speed', 'interval', 'delay'])) || 3200);
+  const rawInertia = Number(pickSetupField(sCfg, ['inertialSpeed', 'inertial_speed', 'inertia']));
+  const inertialSpeed = Number.isFinite(rawInertia) ? Math.min(0.985, Math.max(0.88, rawInertia)) : 0.945;
+  const rowsPerCol = Math.max(1, Number(pickSetupField(sCfg, ['rows', 'rowCount', 'rows_per_col'])) || 1);
+  const maxItems = Math.max(1, Number(pickSetupField(sCfg, ['maxItems', 'max_items', 'limit'])) || 30);
+
+  const limited = (shots || []).slice(0, maxItems);
+  sec.style.display = limited.length ? 'block' : 'none';
+  if (!limited.length) {
+    strip.innerHTML = '';
+    return;
+  }
+
+  const ordered = (direction === 'right' || direction === 'down' || direction === 'reverse')
+    ? [...limited].reverse()
+    : limited;
+
+  const cols = [];
+  for (let i = 0; i < ordered.length; i += rowsPerCol) {
+    cols.push(ordered.slice(i, i + rowsPerCol));
+  }
+
+  const isVertical = direction === 'vertical' || direction === 'up' || direction === 'down';
+  strip.className = `screenshots-strip shot-list-style-${listStyle}`;
+  strip.dataset.cardStyle = String(cardStyle);
+  strip.dataset.listStyle = String(listStyle);
+  strip.style.flexDirection = isVertical ? 'column' : 'row';
+  strip.style.maxHeight = isVertical ? '420px' : 'none';
+  strip.style.overflowX = isVertical ? 'visible' : 'auto';
+  strip.style.overflowY = isVertical ? 'auto' : 'hidden';
+
+  strip.innerHTML = cols.map((col, cIdx) => `
+    <div class="popup-shot-col shot-list-col-${listStyle}" data-shot-col="${cIdx}">
+      ${col.map((src, rIdx) => `
+        <div class="popup-shot-card shot-card-style-${cardStyle} shot-list-card-${listStyle}" data-shot-card-index="${cIdx * rowsPerCol + rIdx}">
+          <img src="${src}" loading="lazy" alt="Screenshot ${cIdx * rowsPerCol + rIdx + 1}">
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+
+  const applyMotion = (vel = 0) => {
+    const colEls = Array.from(strip.querySelectorAll('.popup-shot-col'));
+    if (!colEls.length) return;
+    const tRect = strip.getBoundingClientRect();
+    const tCenter = isVertical ? (tRect.top + tRect.height / 2) : (tRect.left + tRect.width / 2);
+    const span = Math.max(100, (isVertical ? tRect.height : tRect.width) / 2);
+
+    colEls.forEach((el, idx) => {
+      const r = el.getBoundingClientRect();
+      const c = isVertical ? (r.top + r.height / 2) : (r.left + r.width / 2);
+      const norm = Math.max(-1, Math.min(1, (c - tCenter) / span));
+      const absN = Math.abs(norm);
+
+      let colTx = 0, colTy = 0, colScale = 1, colRotY = 0, colSkewX = 0, colOpacity = 1;
+      let cardTx = 0, cardTy = 0, cardScale = 1, cardRot = 0;
+
+      switch (listStyle) {
+        case 1:
+          colScale = 1 - absN * 0.015;
+          break;
+        case 2:
+          colScale = 1 - absN * 0.08;
+          colOpacity = Math.max(0.55, 1 - absN * 0.45);
+          break;
+        case 3:
+          colRotY = -norm * 14;
+          colScale = 1 - absN * 0.04;
+          break;
+        case 4:
+          colTy = norm * 10;
+          cardTx = norm * 6;
+          colOpacity = Math.max(0.68, 1 - absN * 0.32);
+          break;
+        case 5:
+          colSkewX = Math.max(-8, Math.min(8, vel * 0.32));
+          cardTx = Math.max(-10, Math.min(10, vel * 0.25));
+          break;
+        case 6:
+          colTy = (idx % 2 === 0 ? -5 : 5) + norm * 4;
+          cardRot = norm * (idx % 2 === 0 ? 2 : -2);
+          cardScale = 1 - absN * 0.03;
+          break;
+      }
+
+      const colParts = [];
+      if (colTx || colTy) colParts.push(`translate3d(${colTx.toFixed(1)}px, ${colTy.toFixed(1)}px, 0)`);
+      if (colScale !== 1) colParts.push(`scale(${colScale.toFixed(3)})`);
+      if (colRotY) colParts.push(`rotateY(${colRotY.toFixed(1)}deg)`);
+      if (colSkewX) colParts.push(`skewX(${colSkewX.toFixed(1)}deg)`);
+      el.style.transform = colParts.join(' ');
+      el.style.opacity = colOpacity.toFixed(2);
+
+      el.querySelectorAll('.popup-shot-card').forEach((cardEl, rIdx) => {
+        const altSign = rIdx % 2 === 0 ? 1 : -1;
+        const cParts = [];
+        const cShiftX = cardTx * altSign;
+        if (cShiftX || cardTy) cParts.push(`translate3d(${cShiftX.toFixed(1)}px, ${cardTy.toFixed(1)}px, 0)`);
+        if (cardScale !== 1) cParts.push(`scale(${cardScale.toFixed(3)})`);
+        if (cardRot) cParts.push(`rotate(${cardRot.toFixed(1)}deg)`);
+        cardEl.style.transform = cParts.join(' ');
+      });
+    });
+  };
+
+  applyMotion(0);
+  strip._cleanupMomentum = attachSmoothMomentumScroller(strip, {
+    isVertical: () => isVertical,
+    damping: inertialSpeed,
+    onStep: applyMotion
+  });
+
+  if (autoplay && cols.length > 1) {
+    let paused = false;
+    strip.addEventListener('pointerenter', () => { paused = true; }, { passive: true });
+    strip.addEventListener('pointerleave', () => { paused = false; }, { passive: true });
+
+    const stepDir = (direction === 'right' || direction === 'down' || direction === 'reverse') ? -1 : 1;
+    KPazzStore.popupShotAutoTimer = setInterval(() => {
+      if (paused || !document.getElementById('detailModalBackdrop').classList.contains('open')) return;
+      if (isVertical) {
+        const maxY = Math.max(0, strip.scrollHeight - strip.clientHeight);
+        if (maxY <= 2) return;
+        const firstCol = strip.querySelector('.popup-shot-col');
+        const stepY = ((firstCol ? firstCol.getBoundingClientRect().height + 12 : strip.clientHeight) || 220) * stepDir;
+        if (stepDir > 0) {
+          if (strip.scrollTop >= maxY - 2) {
+            if (loop) strip.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            strip.scrollTo({ top: Math.min(maxY, strip.scrollTop + stepY), behavior: 'smooth' });
+          }
+        } else {
+          if (strip.scrollTop <= 2) {
+            if (loop) strip.scrollTo({ top: maxY, behavior: 'smooth' });
+          } else {
+            strip.scrollTo({ top: Math.max(0, strip.scrollTop + stepY), behavior: 'smooth' });
+          }
+        }
+      } else {
+        const maxX = Math.max(0, strip.scrollWidth - strip.clientWidth);
+        if (maxX <= 2) return;
+        const firstCol = strip.querySelector('.popup-shot-col');
+        const stepX = ((firstCol ? firstCol.getBoundingClientRect().width + 12 : strip.clientWidth) || 300) * stepDir;
+        if (stepDir > 0) {
+          if (strip.scrollLeft >= maxX - 2) {
+            if (loop) strip.scrollTo({ left: 0, behavior: 'smooth' });
+          } else {
+            strip.scrollTo({ left: Math.min(maxX, strip.scrollLeft + stepX), behavior: 'smooth' });
+          }
+        } else {
+          if (strip.scrollLeft <= 2) {
+            if (loop) strip.scrollTo({ left: maxX, behavior: 'smooth' });
+          } else {
+            strip.scrollTo({ left: Math.max(0, strip.scrollLeft + stepX), behavior: 'smooth' });
+          }
+        }
+      }
+    }, speed);
+  }
+}
+
+// Render Đề xuất liên quan cho bạn theo cấu hình popupRec trong setup.json
+function renderPopupRelatedBySetup(currentItem) {
+  const track = document.getElementById('detailRelatedList');
+  if (!track) return;
+
+  if (KPazzStore.popupRecAutoTimer) {
+    clearInterval(KPazzStore.popupRecAutoTimer);
+    KPazzStore.popupRecAutoTimer = null;
+  }
+  if (typeof track._cleanupMomentum === 'function') {
+    track._cleanupMomentum();
+    track._cleanupMomentum = null;
+  }
+
+  const pCfg = KPazzStore.setup?.popupRec || {};
+  const cardStyle = parseStyleNumberFromSetup(pickSetupField(pCfg, ['cardStyle', 'card_style', 'card']), 1);
+  const slideStyle = parseStyleNumberFromSetup(pickSetupField(pCfg, ['slideStyle', 'listStyle', 'list_style', 'slide_style']), 3);
+  const direction = String(pCfg.direction || 'horizontal').toLowerCase();
+  const autoplay = pCfg.autoplay !== false;
+  const loop = pCfg.loop !== false;
+  const speed = Math.max(900, Number(pCfg.speed) || 5500);
+  const rawInertia = Number(pCfg.inertialSpeed);
+  const inertialSpeed = Number.isFinite(rawInertia) ? Math.min(0.985, Math.max(0.88, rawInertia)) : 0.945;
+  const rowsPerCol = Math.max(1, Number(pCfg.rows) || 5);
+  const maxItems = Math.max(1, Number(pCfg.maxItems) || 15);
+
+  const candidates = KPazzStore.allItems.filter(i => i.id !== currentItem.id).slice(0, maxItems);
+  const ordered = (direction === 'right' || direction === 'down' || direction === 'reverse')
+    ? [...candidates].reverse()
+    : candidates;
+
+  const cols = [];
+  for (let i = 0; i < ordered.length; i += rowsPerCol) {
+    cols.push(ordered.slice(i, i + rowsPerCol));
+  }
+
+  const isVertical = direction === 'vertical' || direction === 'up' || direction === 'down';
+  track.style.flexDirection = isVertical ? 'column' : 'row';
+  track.style.maxHeight = isVertical ? '420px' : 'none';
+  track.style.overflowX = isVertical ? 'visible' : 'auto';
+  track.style.overflowY = isVertical ? 'auto' : 'hidden';
+
+  const getInitials = (title = '') => {
+    const parts = String(title).trim().split(/\s+/).filter(Boolean);
+    return (parts.slice(0, 2).map(w => w[0]).join('') || 'KP').toUpperCase();
+  };
+
+  track.innerHTML = cols.map((col, cIdx) => `
+    <div class="popup-rec-col" data-col-idx="${cIdx}">
+      ${col.map(rel => `
+        <div class="popup-rec-card kp-card-style-${cardStyle}" onclick="openItemDetail('${rel.id}')">
+          <img src="${rel.icon}" class="popup-rec-icon" alt="${rel.title}"
+               onerror="this.replaceWith(Object.assign(document.createElement('div'), {className:'popup-rec-icon', style:'display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#007aff,#38bdf8);color:#fff;font-weight:800;font-size:15px;', textContent:'${getInitials(rel.title)}'}))">
+          <div style="flex:1;min-width:0;">
+            <div class="clamp-1" style="font-weight:800;font-size:13.5px;margin-bottom:3px;">${rel.title}</div>
+            <div class="clamp-1" style="font-size:12px;color:var(--text-sub);margin-bottom:4px;">${rel.description || ''}</div>
+            <span class="time-badge">${formatRelativeDateLabel(rel.date)}</span>
+          </div>
+          <i class="fa-solid fa-chevron-right" style="color:var(--text-muted);font-size:12px;flex-shrink:0;"></i>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+
+  const applyMotion = (vel = 0) => {
+    const colEls = Array.from(track.querySelectorAll('.popup-rec-col'));
+    if (!colEls.length) return;
+    const tRect = track.getBoundingClientRect();
+    const tCenter = isVertical ? (tRect.top + tRect.height / 2) : (tRect.left + tRect.width / 2);
+    const span = Math.max(100, (isVertical ? tRect.height : tRect.width) / 2);
+
+    colEls.forEach((el, idx) => {
+      const r = el.getBoundingClientRect();
+      const c = isVertical ? (r.top + r.height / 2) : (r.left + r.width / 2);
+      const norm = Math.max(-1, Math.min(1, (c - tCenter) / span));
+      const absN = Math.abs(norm);
+
+      let tx = 0, ty = 0, scale = 1, rotY = 0, skewX = 0, opacity = 1;
+      switch (slideStyle) {
+        case 2:
+          scale = 1 - absN * 0.04;
+          opacity = Math.max(0.7, 1 - absN * 0.3);
+          break;
+        case 3:
+          rotY = -norm * 10;
+          scale = 1 - absN * 0.035;
+          break;
+        case 4:
+          ty = norm * 6;
+          opacity = Math.max(0.75, 1 - absN * 0.25);
+          break;
+        case 5:
+          skewX = Math.max(-5, Math.min(5, vel * 0.2));
+          break;
+        case 6:
+          ty = (idx % 2 === 0 ? -3 : 3) + norm * 3;
+          break;
+      }
+      const parts = [];
+      if (tx || ty) parts.push(`translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`);
+      if (scale !== 1) parts.push(`scale(${scale.toFixed(3)})`);
+      if (rotY) parts.push(`rotateY(${rotY.toFixed(1)}deg)`);
+      if (skewX) parts.push(`skewX(${skewX.toFixed(1)}deg)`);
+      el.style.transform = parts.join(' ');
+      el.style.opacity = opacity.toFixed(2);
+    });
+  };
+
+  applyMotion(0);
+  track._cleanupMomentum = attachSmoothMomentumScroller(track, {
+    isVertical: () => isVertical,
+    damping: inertialSpeed,
+    onStep: applyMotion
+  });
+
+  if (autoplay && cols.length > 1) {
+    let paused = false;
+    track.addEventListener('pointerenter', () => { paused = true; }, { passive: true });
+    track.addEventListener('pointerleave', () => { paused = false; }, { passive: true });
+
+    const stepDir = (direction === 'right' || direction === 'down' || direction === 'reverse') ? -1 : 1;
+    KPazzStore.popupRecAutoTimer = setInterval(() => {
+      if (paused || !document.getElementById('detailModalBackdrop').classList.contains('open')) return;
+      if (isVertical) {
+        const stepY = (track.clientHeight || 220) * stepDir;
+        const maxY = Math.max(0, track.scrollHeight - track.clientHeight);
+        if (maxY <= 2) return;
+        if (stepDir > 0 && track.scrollTop + stepY >= maxY - 4) {
+          if (loop) track.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (stepDir < 0 && track.scrollTop + stepY <= 4) {
+          if (loop) track.scrollTo({ top: maxY, behavior: 'smooth' });
+        } else {
+          track.scrollBy({ top: stepY, behavior: 'smooth' });
+        }
+      } else {
+        const firstCol = track.querySelector('.popup-rec-col');
+        const stepX = ((firstCol ? firstCol.getBoundingClientRect().width + 12 : track.clientWidth) || 300) * stepDir;
+        const maxX = Math.max(0, track.scrollWidth - track.clientWidth);
+        if (maxX <= 2) return;
+        if (stepDir > 0 && track.scrollLeft + stepX >= maxX - 4) {
+          if (loop) track.scrollTo({ left: 0, behavior: 'smooth' });
+        } else if (stepDir < 0 && track.scrollLeft + stepX <= 4) {
+          if (loop) track.scrollTo({ left: maxX, behavior: 'smooth' });
+        } else {
+          track.scrollBy({ left: stepX, behavior: 'smooth' });
+        }
+      }
+    }, speed);
+  }
+}
+
+// Gắn quán tính lướt trôi chảy cho toàn bộ danh sách ngang/dọc chứa card & cùng tác giả
+function enhanceAllCardScrollersWithMomentum() {
+  const candidates = Array.from(document.querySelectorAll('#detailSameAuthorList, #mount-dynamic-sections *, #pcTopTripleRow *')).filter(el => {
+    const cs = getComputedStyle(el);
+    const hasScroll = (cs.overflowX === 'auto' || cs.overflowX === 'scroll') || (cs.overflowY === 'auto' || cs.overflowY === 'scroll');
+    return hasScroll && el.children.length > 0 && !el.dataset.momentumBound;
+  });
+
+  candidates.forEach(el => {
+    el.dataset.momentumBound = '1';
+    el.style.scrollBehavior = 'auto';
+    el.style.webkitOverflowScrolling = 'touch';
+    attachSmoothMomentumScroller(el, {
+      isVertical: () => el.scrollHeight - el.clientHeight > el.scrollWidth - el.clientWidth + 8,
+      damping: 0.945
+    });
+  });
+}
+
 // 13. Mở Popup Chi tiết nội dung & Popup chọn 5 link tải
 let currentDetailItem = null;
 function openItemDetail(itemId) {
@@ -2140,10 +3299,8 @@ function openItemDetail(itemId) {
     document.getElementById('detailYtIframe').src = '';
   }
 
-  // Screenshots
-  const shots = item.screenshots || [];
-  document.getElementById('detailScreenshotsSection').style.display = shots.length ? 'block' : 'none';
-  document.getElementById('detailScreenshotsStrip').innerHTML = shots.map(s => `<img src="${s}" loading="lazy">`).join('');
+  // Screenshots theo cấu hình popupScreenshot trong Tabs/setup.json
+  renderPopupScreenshotsBySetup(item.screenshots || []);
 
   // Nội dung bài viết (tô đậm & tạo màu cho link)
   document.getElementById('detailFullArticle').innerHTML = item.content || item.description;
@@ -2170,16 +3327,9 @@ function openItemDetail(itemId) {
     </div>
   `).join('');
 
-  // Đề xuất liên quan (Tối đa 10 nội dung)
-  const maxRel = KPazzStore.setup?.popupRelated?.maxItems || 10;
-  const related = KPazzStore.allItems.filter(i => i.id !== item.id).slice(0, maxRel);
-  document.getElementById('detailRelatedList').innerHTML = related.map(rel => `
-    <div onclick="openItemDetail('${rel.id}')" style="min-width:170px;max-width:170px;padding:10px;border-radius:16px;background:rgba(255,255,255,0.2);border:1px solid var(--glass-border);cursor:pointer;">
-      <img src="${rel.icon}" style="width:46px;height:46px;border-radius:12px;margin-bottom:6px;">
-      <div class="clamp-2" style="font-weight:700;font-size:13px;margin-bottom:4px;">${rel.title}</div>
-      <span class="time-badge">${formatRelativeDateLabel(rel.date)}</span>
-    </div>
-  `).join('');
+  // Đề xuất liên quan (Theo cấu hình popupRec trong setup.json)
+  renderPopupRelatedBySetup(item);
+  enhanceAllCardScrollersWithMomentum();
 
   // Reset cuộn trong popup
   const scrollArea = document.getElementById('detailScrollArea');
@@ -2276,33 +3426,133 @@ document.getElementById('clearSecModalSearch').addEventListener('click', () => {
   renderSectionModalList(activeModalSectionItems);
 });
 
-// 14. Nạp dữ liệu từ thư mục Tabs và gắn các HTML Module
+// Kiểm tra xem section có phải ads hoặc recommend hay không để ẩn khỏi menu và đưa vào cột phải trên PC
+function isAdsOrRecSection(secFile, meta) {
+  const key = (secFile || '').toLowerCase();
+  const title = (meta?.title || '').toLowerCase();
+  return (
+    key.includes('ads') ||
+    key.includes('rec') ||
+    key.includes('recommend') ||
+    title.includes('card_ads') ||
+    title.includes('card_rec') ||
+    title.includes('quảng cáo') ||
+    title.includes('đề xuất') ||
+    title.includes('khuyến nghị')
+  );
+}
+
+// Lấy số style card được cấu hình cho section trong setup.json
+function getSectionCardStyle(meta, secFile) {
+  const raw = meta?.cardStyle ?? meta?.style ?? meta?.card_style ?? meta?.card ?? KPazzStore.setup?.cardStyles?.[secFile] ?? 1;
+  return parseStyleNumberFromSetup(raw, 1);
+}
+
+// 14. Nạp dữ liệu từ thư mục Tabs và gắn các HTML Module đúng thứ tự trong setup.json
 async function loadHtmlFragment(url, targetId) {
   try {
     const res = await fetch(url);
-    if (!res.ok) return;
+    if (!res.ok) return false;
     const html = await res.text();
     const target = document.getElementById(targetId);
-    if (!target) return;
+    if (!target) return false;
     target.innerHTML = html;
     // Thực thi các thẻ <script> bên trong fragment
-    target.querySelectorAll('script').forEach(oldScript => {
+    const scripts = Array.from(target.querySelectorAll('script'));
+    for (const oldScript of scripts) {
       const newScript = document.createElement('script');
-      newScript.textContent = oldScript.textContent;
-      document.body.appendChild(newScript);
+      if (oldScript.id) newScript.id = oldScript.id;
+      if (oldScript.src) {
+        newScript.src = oldScript.src;
+      } else {
+        newScript.textContent = oldScript.textContent;
+      }
+      oldScript.replaceWith(newScript);
+    }
+    return true;
+  } catch (err) {
+    console.warn('Không tải được module:', url, err);
+    return false;
+  }
+}
+
+function arrangeDesktopSectionsLayout() {
+  const isDesktop = window.innerWidth >= 960;
+  const primaryStream = document.getElementById('primaryContentStream');
+  const slideHeroMount = document.getElementById('mount-slidehero');
+  const topTripleRow = document.getElementById('pcTopTripleRow');
+  const dynamicMount = document.getElementById('mount-dynamic-sections');
+  const rightCol = document.getElementById('pcRightColumn');
+  const bottomTwoCol = document.getElementById('pcBottomTwoCol');
+
+  const allSectionNodes = Array.from(dynamicMount.children).concat(
+    Array.from(rightCol.children),
+    Array.from(bottomTwoCol.children)
+  );
+
+  if (!isDesktop) {
+    if (slideHeroMount && primaryStream && slideHeroMount.parentElement !== primaryStream) {
+      primaryStream.insertBefore(slideHeroMount, dynamicMount);
+    }
+    allSectionNodes.forEach(node => {
+      if (node.parentElement !== dynamicMount) {
+        dynamicMount.appendChild(node);
+      }
     });
-  } catch (err) { console.warn('Không tải được module:', url, err); }
+    return;
+  }
+
+  // Trên PC: Slide Hero ở đầu hàng 3 cột (Slide Hero, Ads, Recommend)
+  if (slideHeroMount && topTripleRow && slideHeroMount.parentElement !== topTripleRow) {
+    topTripleRow.insertBefore(slideHeroMount, topTripleRow.firstChild);
+  }
+
+  let adsNode = null;
+  let recNode = null;
+  const remainingNodes = [];
+
+  allSectionNodes.forEach(node => {
+    const secFile = node.dataset.secFile || '';
+    const cleanName = secFile.replace('.html', '').toLowerCase();
+    const meta = KPazzStore.sectionsData[secFile]?.meta || {};
+    const titleLower = (meta?.title || '').toLowerCase();
+
+    if (!adsNode && (cleanName.includes('ads') || titleLower.includes('card_ads') || titleLower.includes('quảng cáo'))) {
+      adsNode = node;
+    } else if (!recNode && (cleanName.includes('rec') || cleanName.includes('recommend') || titleLower.includes('card_rec') || titleLower.includes('đề xuất') || titleLower.includes('khuyến nghị'))) {
+      recNode = node;
+    } else {
+      remainingNodes.push(node);
+    }
+  });
+
+  if (adsNode && topTripleRow && adsNode.parentElement !== topTripleRow) {
+    topTripleRow.appendChild(adsNode);
+  }
+  if (recNode && topTripleRow && recNode.parentElement !== topTripleRow) {
+    topTripleRow.appendChild(recNode);
+  }
+
+  // Các section còn lại xếp 2 cột chia đôi màn hình phía dưới theo đúng thứ tự cấu hình
+  remainingNodes.forEach(node => {
+    if (node.parentElement !== bottomTwoCol) {
+      bottomTwoCol.appendChild(node);
+    }
+  });
 }
 
 async function bootstrapKPazz() {
-  // Đọc setup.json (ưu tiên bản lưu mới nhất nếu vừa chỉnh ở admin)
+  // Đọc Tabs/setup.json (ưu tiên bản lưu mới nhất nếu vừa chỉnh ở admin)
   const localSetup = localStorage.getItem('kp_override_setup');
   if (localSetup) {
     KPazzStore.setup = JSON.parse(localSetup);
   } else {
-    const setupRes = await fetch('Tabs/setup.json');
-    KPazzStore.setup = await setupRes.json();
+    try {
+      const setupRes = await fetch('Tabs/setup.json');
+      if (setupRes.ok) KPazzStore.setup = await setupRes.json();
+    } catch (e) {}
   }
+  if (!KPazzStore.setup) KPazzStore.setup = { slotsection: [] };
 
   triggerLoadingEffect(KPazzStore.setup.loadingStyle || 1, 950);
 
@@ -2311,78 +3561,89 @@ async function bootstrapKPazz() {
   const pcTopLinks = document.getElementById('pcTopNavLinks');
   const dynamicMount = document.getElementById('mount-dynamic-sections');
 
-  // Nạp từng section theo thứ tự slotsection trong setup.json
+  // Nạp toàn bộ các section (bao gồm cả card_ads và card_rec) đúng thứ tự trong slotsection của setup.json
   for (const secFile of slotSections) {
-    const jsonFile = secFile.replace('.html', '.json');
+    const cleanName = secFile.replace('.html', '');
+    const isSpecialCardModule = ['card_ads', 'card_rec'].includes(cleanName);
+    const jsonFile = `${cleanName}.json`;
+
     let items = [];
     const overrideJson = localStorage.getItem('kp_override_' + jsonFile);
     if (overrideJson) {
       items = JSON.parse(overrideJson);
-    } else {
+    } else if (!isSpecialCardModule) {
       try {
         const jRes = await fetch(`Tabs/${jsonFile}`);
-        items = await jRes.json();
+        if (jRes.ok) items = await jRes.json();
       } catch (e) { items = []; }
     }
 
-    const meta = KPazzStore.setup.sections[secFile] || {
-      title: secFile.replace('sec_', '').replace('.html', '').toUpperCase(),
+    const meta = KPazzStore.setup.sections?.[secFile] || {
+      title: cleanName.replace('sec_', '').toUpperCase(),
       subtitle: 'Chuyên mục nội dung',
       icon: 'fa-folder-open',
       iconColor: '#007aff',
       isApp: true
     };
 
-    KPazzStore.sectionsData[secFile] = { meta, items };
-    KPazzStore.allItems.push(...items);
+    const cardStyleNum = getSectionCardStyle(meta, secFile);
+    KPazzStore.sectionsData[secFile] = { meta, items, cardStyle: cardStyleNum };
+    if (items.length) KPazzStore.allItems.push(...items);
 
-    // Tạo container mount cho section
+    // Tạo container mount cho section theo đúng thứ tự trong setup.json & gán style card
     const secWrapper = document.createElement('div');
-    secWrapper.id = 'mount-' + secFile.replace('.html', '');
+    secWrapper.id = 'mount-' + cleanName;
+    secWrapper.dataset.secFile = secFile;
+    secWrapper.dataset.cardStyle = String(cardStyleNum);
+    secWrapper.classList.add(`kp-card-style-${cardStyleNum}`);
     dynamicMount.appendChild(secWrapper);
     await loadHtmlFragment(`Tabs/${secFile}`, secWrapper.id);
 
-    // Đưa vào Accordion Menu (icon lấy từ icon app hoặc json)
-    const accItem = document.createElement('div');
-    accItem.className = 'menu-sec-item';
-    accItem.innerHTML = `
-      <div class="menu-sec-header" onclick="toggleMenuAccordion(this)">
-        <span class="left-title">
-          <i class="fa-solid ${meta.icon}" style="color:${meta.iconColor};"></i>
-          <span>${meta.title}</span>
-        </span>
-        <i class="fa-solid fa-chevron-down chevron-icon"></i>
-      </div>
-      <div class="menu-sec-body">
-        ${items.map(it => `
-          <div class="menu-app-row" onclick="closeDrawer(); openItemDetail('${it.id}')">
-            <img src="${it.icon}" alt="">
-            <span class="clamp-1">${it.title}</span>
-          </div>
-        `).join('')}
-      </div>
-    `;
-    accordionEl.appendChild(accItem);
+    // Không đưa section ads và recommend vào menu
+    if (!isAdsOrRecSection(secFile, meta)) {
+      const accItem = document.createElement('div');
+      accItem.className = 'menu-sec-item';
+      accItem.innerHTML = `
+        <div class="menu-sec-header" onclick="toggleMenuAccordion(this)">
+          <span class="left-title">
+            <i class="fa-solid ${meta.icon}" style="color:${meta.iconColor};"></i>
+            <span>${meta.title}</span>
+          </span>
+          <i class="fa-solid fa-chevron-down chevron-icon"></i>
+        </div>
+        <div class="menu-sec-body">
+          ${items.map(it => `
+            <div class="menu-app-row" onclick="closeDrawer(); openItemDetail('${it.id}')">
+              <img src="${it.icon}" alt="">
+              <span class="clamp-1">${it.title}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      accordionEl.appendChild(accItem);
+    }
 
-    // Đưa lên thanh điều hướng PC
-    const pcPill = document.createElement('div');
-    pcPill.className = 'pc-nav-pill';
-    pcPill.innerHTML = `<i class="fa-solid ${meta.icon}" style="color:${meta.iconColor};"></i> ${meta.title}`;
-    pcPill.onclick = () => {
-      document.getElementById(secWrapper.id).scrollIntoView({ behavior: 'smooth', block: 'start' });
-    };
-    pcTopLinks.appendChild(pcPill);
+    // Đưa lên thanh điều hướng PC (bỏ hiển thị tiêu đề section ads và recommend trên navbar PC)
+    if (!isAdsOrRecSection(secFile, meta)) {
+      const pcPill = document.createElement('div');
+      pcPill.className = 'pc-nav-pill';
+      pcPill.innerHTML = `<i class="fa-solid ${meta.icon}" style="color:${meta.iconColor};"></i> ${meta.title}`;
+      pcPill.onclick = () => {
+        document.getElementById(secWrapper.id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      pcTopLinks.appendChild(pcPill);
+    }
   }
 
-  // Nạp Slide Hero (Đoạn 2), Card Ads (Đoạn 6), Card Đề Xuất (Đoạn 7)
+  // Nạp Slide Hero sau khi KPazzStore.setup và KPazzStore.allItems đã sẵn sàng
   await loadHtmlFragment('Tabs/slidehero.html', 'mount-slidehero');
-  if (window.innerWidth >= 960) {
-    await loadHtmlFragment('Tabs/card_ads.html', 'mount-card-ads-pc');
-  } else {
-    await loadHtmlFragment('Tabs/card_ads.html', 'mount-card-ads-mobile');
+  arrangeDesktopSectionsLayout();
+  window.addEventListener('resize', arrangeDesktopSectionsLayout, { passive: true });
+  if (typeof window.renderSlideHero === 'function') {
+    window.renderSlideHero();
   }
-  await loadHtmlFragment('Tabs/card_rec.html', 'mount-card-rec');
 
+  enhanceAllCardScrollersWithMomentum();
   renderSearchHistory();
   renderNotifications();
   scheduleRandomTooltip();
@@ -2391,9 +3652,14 @@ async function bootstrapKPazz() {
 }
 
 function toggleMenuAccordion(headerEl) {
+  clearTimeout(KPazzStore.menuDemoTimer);
+  clearTimeout(KPazzStore.menuDemoClassTimer);
   const parent = headerEl.parentElement;
   const wasExpanded = parent.classList.contains('expanded');
-  document.querySelectorAll('.menu-sec-item').forEach(el => el.classList.remove('expanded'));
+  document.querySelectorAll('.menu-sec-item').forEach(el => {
+    el.classList.remove('expanded');
+    el.classList.remove('demo-opening');
+  });
   if (!wasExpanded) parent.classList.add('expanded');
 }
 

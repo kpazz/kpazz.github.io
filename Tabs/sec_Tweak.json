@@ -1,0 +1,18 @@
+[
+  {
+    "id": "Tweak_01",
+    "isApp": false,
+    "title": "Hướng dẫn cài chứng chỉ chống thu hồi bằng DNS trên iOS 18",
+    "description": "Cách cấu hình DNS chặn máy chủ Apple kiểm tra chứng chỉ doanh nghiệp đơn giản...",
+    "icon": "https://placehold.co/120x120/ff9500/fff?text=DNS",
+    "banner": "https://placehold.co/640x320/d97706/fff?text=Huong+Dan+DNS+iOS+18",
+    "date": "2026-11-30",
+    "author": "Biên tập KPazz",
+    "category": "Thủ thuật",
+    "screenshots": [
+      "https://placehold.co/320x560/451a03/fbbf24?text=Step+1"
+    ],
+    "content": "Để tránh tình trạng ứng dụng ký bằng chứng chỉ doanh nghiệp bị văng đột ngột, bạn hãy tải cấu hình tại <a href='https://kpazz.vn/dns-profile' target='_blank'>Cấu hình DNS KPazz</a> và kích hoạt trong phần Cài đặt > VPN & Quản lý thiết bị.",
+    "rating": 4.9
+  }
+]

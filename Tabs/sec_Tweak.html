@@ -1,0 +1,338 @@
+<section id="section-box-Tweak" class="kp-sec-Tweak-container liquid-glass" style="border-radius:24px; padding:16px;">
+  <style id="sec-tweak-style">
+    #section-box-Tweak .sec-Tweak-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px; cursor: pointer; gap: 10px;
+    }
+    #secTweakList.kp-sec-Tweak-list {
+      display: flex; gap: 12px; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+      scroll-behavior: smooth; perspective: 1200px; transform-style: preserve-3d;
+    }
+    #secTweakList.kp-sec-Tweak-list::-webkit-scrollbar {
+      display: none; width: 0; height: 0;
+    }
+    #secTweakList .kp-sec-Tweak-card {
+      position: relative; min-width: 290px; max-width: 310px; flex-shrink: 0;
+      padding: 12px; border-radius: 18px;
+      background: rgba(255,255,255,0.22); border: 1px solid var(--glass-border);
+      display: flex; gap: 11px; align-items: center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, filter 0.35s ease, box-shadow 0.35s ease, border-radius 0.35s ease;
+    }
+    #secTweakList .sec-tweak-thumb {
+      width: 86px; height: 86px; border-radius: 14px; object-fit: cover; flex-shrink: 0;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #secTweakList .sec-tweak-body {
+      flex: 1; min-width: 0;
+    }
+    #secTweakList .sec-tweak-badge {
+      margin-bottom: 5px;
+    }
+    #secTweakList .sec-tweak-title {
+      margin: 0 0 4px; font-size: 13.5px; font-weight: 800;
+    }
+    #secTweakList .sec-tweak-desc {
+      margin: 0; font-size: 12px; color: var(--text-sub);
+    }
+
+    /* Card styles (1 - 40) */
+    #section-box-Tweak[data-card-style="2"] .kp-sec-Tweak-card { display: block; min-height: 190px; overflow: hidden; }
+    #section-box-Tweak[data-card-style="2"] .sec-tweak-thumb { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; }
+    #section-box-Tweak[data-card-style="2"] .sec-tweak-body { position: relative; z-index: 2; margin-top: 76px; padding: 8px; border-radius: 12px; background: var(--glass-bg-strong); backdrop-filter: blur(14px); }
+
+    #section-box-Tweak[data-card-style="4"] .kp-sec-Tweak-card,
+    #section-box-Tweak[data-card-style="31"] .kp-sec-Tweak-card,
+    #section-box-Tweak[data-card-style="37"] .kp-sec-Tweak-card { flex-direction: column; text-align: center; }
+    #section-box-Tweak[data-card-style="4"] .sec-tweak-thumb,
+    #section-box-Tweak[data-card-style="31"] .sec-tweak-thumb { width: 72px; height: 72px; border-radius: 18px; }
+
+    #section-box-Tweak[data-card-style="5"] .kp-sec-Tweak-card,
+    #section-box-Tweak[data-card-style="16"] .kp-sec-Tweak-card { min-width: 320px; max-width: 350px; }
+    #section-box-Tweak[data-card-style="5"] .sec-tweak-thumb,
+    #section-box-Tweak[data-card-style="16"] .sec-tweak-thumb { width: 120px; height: 74px; border-radius: 12px; }
+
+    #section-box-Tweak[data-card-style="6"] .kp-sec-Tweak-card { border-color: var(--accent); box-shadow: 0 0 16px var(--accent-glow); }
+    #section-box-Tweak[data-card-style="8"] .sec-tweak-thumb { clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); }
+    #section-box-Tweak[data-card-style="9"] .kp-sec-Tweak-card { flex-direction: column; min-width: 215px; max-width: 235px; }
+    #section-box-Tweak[data-card-style="9"] .sec-tweak-thumb { width: 100%; height: 180px; }
+    #section-box-Tweak[data-card-style="10"] .kp-sec-Tweak-card { min-height: 68px; padding: 8px 10px; }
+    #section-box-Tweak[data-card-style="10"] .sec-tweak-thumb { width: 50px; height: 50px; border-radius: 12px; }
+    #section-box-Tweak[data-card-style="10"] .sec-tweak-desc { display: none; }
+    #section-box-Tweak[data-card-style="11"] .kp-sec-Tweak-card { background: transparent; border-color: transparent; box-shadow: none; }
+    #section-box-Tweak[data-card-style="12"] .sec-tweak-badge { position: absolute; top: 8px; right: 8px; margin: 0; }
+    #section-box-Tweak[data-card-style="14"] .sec-tweak-thumb { border-radius: 22px; }
+    #section-box-Tweak[data-card-style="15"] .kp-sec-Tweak-card,
+    #section-box-Tweak[data-card-style="33"] .kp-sec-Tweak-card { flex-direction: row-reverse; }
+    #section-box-Tweak[data-card-style="18"] .kp-sec-Tweak-card { border-radius: 28px; }
+    #section-box-Tweak[data-card-style="21"] .kp-sec-Tweak-card { min-width: 210px; max-width: 235px; }
+    #section-box-Tweak[data-card-style="22"] .kp-sec-Tweak-card { outline: 2px solid var(--glass-border); outline-offset: -4px; }
+    #section-box-Tweak[data-card-style="24"] .kp-sec-Tweak-card { background: var(--glass-input); }
+    #section-box-Tweak[data-card-style="27"] .kp-sec-Tweak-card { border-radius: 28px 8px 28px 8px; }
+    #section-box-Tweak[data-card-style="28"] .kp-sec-Tweak-card { background: linear-gradient(145deg, var(--card-highlight-1), rgba(255,255,255,0.22), var(--card-highlight-2)); }
+    #section-box-Tweak[data-card-style="29"] .sec-tweak-thumb { display: none; }
+    #section-box-Tweak[data-card-style="30"] .kp-sec-Tweak-card { border-left: 4px solid #ff9500; border-radius: 14px; }
+    #section-box-Tweak[data-card-style="32"] .kp-sec-Tweak-card { box-shadow: 0 16px 30px rgba(0, 0, 0, 0.24), 0 4px 12px var(--accent-glow); }
+    #section-box-Tweak[data-card-style="35"] .kp-sec-Tweak-card { backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); }
+    #section-box-Tweak[data-card-style="37"] .kp-sec-Tweak-card { width: 240px; min-width: 240px; height: 240px; }
+    #section-box-Tweak[data-card-style="37"] .sec-tweak-thumb { width: 84px; height: 84px; }
+    #section-box-Tweak[data-card-style="40"] .kp-sec-Tweak-card { border-radius: 24px; background: linear-gradient(160deg, var(--glass-bg-strong), var(--card-highlight-1)); }
+
+    /* Slide styles (1 - 20) */
+    #section-box-Tweak[data-slide-style="2"] #secTweakList .kp-sec-Tweak-card { margin-left: -18px; }
+    #section-box-Tweak[data-slide-style="2"] #secTweakList .kp-sec-Tweak-card:first-child { margin-left: 0; }
+    #section-box-Tweak[data-slide-style="4"] #secTweakList,
+    #section-box-Tweak[data-slide-style="14"] #secTweakList { flex-direction: column; max-height: 420px; overflow-x: visible; overflow-y: auto; }
+    #section-box-Tweak[data-slide-style="4"] #secTweakList .kp-sec-Tweak-card,
+    #section-box-Tweak[data-slide-style="14"] #secTweakList .kp-sec-Tweak-card { min-width: 0; max-width: none; width: 100%; }
+    #section-box-Tweak[data-slide-style="5"] #secTweakList,
+    #section-box-Tweak[data-slide-style="12"] #secTweakList,
+    #section-box-Tweak[data-slide-style="15"] #secTweakList { scroll-snap-type: x mandatory; }
+    #section-box-Tweak[data-slide-style="5"] #secTweakList .kp-sec-Tweak-card,
+    #section-box-Tweak[data-slide-style="12"] #secTweakList .kp-sec-Tweak-card,
+    #section-box-Tweak[data-slide-style="15"] #secTweakList .kp-sec-Tweak-card { scroll-snap-align: center; }
+    #section-box-Tweak[data-slide-style="7"] #secTweakList { gap: 18px; }
+    #section-box-Tweak[data-slide-style="17"] #secTweakList { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: 290px; }
+    #section-box-Tweak[data-slide-style="18"] #secTweakList .kp-sec-Tweak-card { border-radius: 6px; }
+  </style>
+
+  <div id="secTweakHeader" class="sec-Tweak-header" onclick="openSectionAllPopup('sec_Tweak.html')">
+    <div id="secTweakHeaderLeft" style="display:flex; align-items:center; gap:10px; min-width:0;">
+      <div id="secTweakIconBox" style="width:40px;height:40px;border-radius:12px;background:rgba(255,149,0,0.16);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <i id="secTweakIcon" class="fa-solid fa-newspaper" style="color:#ff9500;font-size:18px;"></i>
+      </div>
+      <div id="secTweakHeaderText" style="min-width:0;">
+        <h2 id="secTweakTitle" class="clamp-1" style="margin:0; font-size:17px; font-weight:800;">Tin Tức & Thủ Thuật</h2>
+        <p id="secTweakSub" class="clamp-1" style="margin:2px 0 0; font-size:12.5px; color:var(--text-sub);">Chạm để đọc toàn bộ bài viết</p>
+      </div>
+    </div>
+    <span id="secTweakAllBtn" style="font-size:12px; font-weight:700; color:#ff9500; white-space:nowrap;">
+      Tất cả <i class="fa-solid fa-angle-right"></i>
+    </span>
+  </div>
+
+  <div id="secTweakList" class="kp-sec-Tweak-list"></div>
+</section>
+
+<script id="sec-tweak-script">
+(function initSecTweak() {
+  const section = document.getElementById('section-box-Tweak');
+  const secObj = KPazzStore.sectionsData['sec_Tweak.html'];
+  if (!section || !secObj) return;
+
+  const { meta = {}, items = [] } = secObj;
+  const globalSetup = KPazzStore.setup || {};
+  const heroFallback = globalSetup.slideHero || {};
+
+  const cardStyleId = Math.min(40, Math.max(1, Number(meta.cardStyle ?? heroFallback.cardStyle ?? 1) || 1));
+  const slideStyleId = Math.min(20, Math.max(1, Number(meta.slideStyle ?? heroFallback.slideStyle ?? 1) || 1));
+  const direction = String(meta.direction || heroFallback.direction || 'left').toLowerCase();
+  const autoplay = meta.autoplay !== false;
+  const rawLoop = meta.loop !== undefined ? meta.loop : (heroFallback.loop !== undefined ? heroFallback.loop : globalSetup.loop);
+  const loop = rawLoop === undefined ? true : Boolean(rawLoop);
+  const speed = Math.max(900, Number(meta.speed || heroFallback.speed) || 4000);
+  const rawInertia = Number(meta.inertialSpeed ?? heroFallback.inertialSpeed);
+  const inertialSpeed = Number.isFinite(rawInertia) ? Math.min(0.985, Math.max(0.5, rawInertia)) : 0.92;
+
+  section.dataset.cardStyle = String(cardStyleId);
+  section.dataset.slideStyle = String(slideStyleId);
+  section.dataset.loop = String(loop);
+
+  if (meta.title) document.getElementById('secTweakTitle').textContent = meta.title;
+  if (meta.subtitle) document.getElementById('secTweakSub').textContent = meta.subtitle;
+  if (meta.icon) document.getElementById('secTweakIcon').className = `fa-solid ${meta.icon}`;
+  if (meta.iconColor) document.getElementById('secTweakIcon').style.color = meta.iconColor;
+
+  const track = document.getElementById('secTweakList');
+  const isVertical = direction === 'up' || direction === 'down' || slideStyleId === 4 || slideStyleId === 14;
+
+  if (isVertical) {
+    track.style.flexDirection = 'column';
+    track.style.maxHeight = '420px';
+    track.style.overflowX = 'visible';
+    track.style.overflowY = 'auto';
+  }
+
+  const orderedItems = (direction === 'right' || direction === 'down') ? [...items].reverse() : [...items];
+
+  track.innerHTML = orderedItems.map((item, idx) => `
+    <article id="secTweakCard-${idx}" class="kp-card kp-sec-Tweak-card" onclick="openItemDetail('${item.id}')">
+      <img id="secTweakThumb-${idx}" src="${item.banner || item.icon}" class="sec-tweak-thumb" alt="${item.title}">
+      <div id="secTweakBody-${idx}" class="sec-tweak-body">
+        <span id="secTweakBadge-${idx}" class="time-badge sec-tweak-badge">${formatRelativeDateLabel(item.date)}</span>
+        <h3 id="secTweakCardTitle-${idx}" class="clamp-2 sec-tweak-title">${item.title}</h3>
+        <p id="secTweakCardDesc-${idx}" class="clamp-2 sec-tweak-desc">${item.description}</p>
+      </div>
+    </article>
+  `).join('');
+
+  const applySlideStyleMotion = (vel = 0) => {
+    const cards = Array.from(track.querySelectorAll('.kp-sec-Tweak-card'));
+    if (!cards.length) return;
+    const trackRect = track.getBoundingClientRect();
+    const trackCenter = isVertical ? (trackRect.top + trackRect.height / 2) : (trackRect.left + trackRect.width / 2);
+    const halfSpan = Math.max(120, (isVertical ? trackRect.height : trackRect.width) / 2);
+
+    cards.forEach((el, i) => {
+      const rect = el.getBoundingClientRect();
+      const center = isVertical ? (rect.top + rect.height / 2) : (rect.left + rect.width / 2);
+      const norm = Math.max(-1, Math.min(1, (center - trackCenter) / halfSpan));
+      const absN = Math.abs(norm);
+
+      let tx = 0, ty = 0, scale = 1, rotY = 0, skewX = 0, opacity = 1, blurPx = 0, parallaxX = 0, zIndex = 1;
+      switch (slideStyleId) {
+        case 2:
+          scale = 1 - Math.min(0.12, Math.max(0, -norm) * 0.12);
+          opacity = 1 - Math.min(0.38, Math.max(0, -norm) * 0.38);
+          zIndex = Math.round((1 - absN) * 10);
+          break;
+        case 3:
+          rotY = -norm * 24;
+          scale = 1 - absN * 0.1;
+          zIndex = Math.round((1 - absN) * 10);
+          break;
+        case 5:
+          scale = 1.05 - absN * 0.08;
+          zIndex = Math.round((1 - absN) * 10);
+          break;
+        case 6:
+          opacity = Math.max(0.45, 1 - absN * 0.55);
+          tx = -norm * 15;
+          break;
+        case 9:
+          rotY = norm * 15;
+          break;
+        case 10:
+          parallaxX = norm * 14;
+          break;
+        case 11:
+          ty = (i % 2 === 1 ? 10 : -4) + norm * 4;
+          break;
+        case 13:
+          skewX = Math.max(-11, Math.min(11, vel * 0.4));
+          break;
+        case 15:
+          blurPx = absN * 3;
+          opacity = Math.max(0.65, 1 - absN * 0.35);
+          scale = 1.03 - absN * 0.04;
+          break;
+        case 16:
+          ty = Math.sin(i * 1.4 + track.scrollLeft * 0.025) * 9;
+          break;
+        case 18:
+          scale = 1 - absN * 0.05;
+          break;
+        case 19:
+          ty = Math.cos(i * 1.3 + track.scrollLeft * 0.018) * 8;
+          break;
+      }
+
+      const transforms = [];
+      if (tx !== 0 || ty !== 0) transforms.push(`translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`);
+      if (scale !== 1) transforms.push(`scale(${scale.toFixed(3)})`);
+      if (rotY !== 0) transforms.push(`rotateY(${rotY.toFixed(1)}deg)`);
+      if (skewX !== 0) transforms.push(`skewX(${skewX.toFixed(1)}deg)`);
+
+      el.style.transform = transforms.join(' ');
+      el.style.opacity = String(opacity.toFixed(2));
+      el.style.filter = blurPx > 0 ? `blur(${blurPx.toFixed(1)}px)` : '';
+      el.style.zIndex = String(zIndex);
+
+      const thumbEl = el.querySelector('.sec-tweak-thumb');
+      if (thumbEl) thumbEl.style.transform = slideStyleId === 10 ? `translateX(${parallaxX.toFixed(1)}px)` : '';
+    });
+  };
+
+  applySlideStyleMotion(0);
+  track.addEventListener('scroll', () => applySlideStyleMotion(0), { passive: true });
+
+  // Quán tính cuộn theo inertialSpeed
+  let isDown = false, lastPos = 0, velocity = 0, inertiaRaf = null;
+  const stepInertia = () => {
+    if (Math.abs(velocity) > 0.25) {
+      if (isVertical) track.scrollTop += velocity;
+      else track.scrollLeft += velocity;
+      applySlideStyleMotion(velocity);
+      velocity *= inertialSpeed;
+      inertiaRaf = requestAnimationFrame(stepInertia);
+    } else {
+      velocity = 0;
+      applySlideStyleMotion(0);
+      inertiaRaf = null;
+    }
+  };
+
+  track.addEventListener('pointerdown', (e) => {
+    isDown = true;
+    lastPos = isVertical ? e.clientY : e.clientX;
+    velocity = 0;
+    if (inertiaRaf) { cancelAnimationFrame(inertiaRaf); inertiaRaf = null; }
+  }, { passive: true });
+
+  track.addEventListener('pointermove', (e) => {
+    if (!isDown) return;
+    const pos = isVertical ? e.clientY : e.clientX;
+    velocity = -(pos - lastPos) * 1.15;
+    lastPos = pos;
+    applySlideStyleMotion(velocity);
+  }, { passive: true });
+
+  const endDrag = () => {
+    if (!isDown) return;
+    isDown = false;
+    if (Math.abs(velocity) > 0.5) inertiaRaf = requestAnimationFrame(stepInertia);
+    else applySlideStyleMotion(0);
+  };
+  track.addEventListener('pointerup', endDrag, { passive: true });
+  track.addEventListener('pointercancel', endDrag, { passive: true });
+  track.addEventListener('pointerleave', endDrag, { passive: true });
+
+  if (autoplay && orderedItems.length > 1) {
+    let paused = false;
+    section.addEventListener('pointerenter', () => { paused = true; }, { passive: true });
+    section.addEventListener('pointerleave', () => { paused = false; }, { passive: true });
+    section.addEventListener('touchstart', () => { paused = true; }, { passive: true });
+    section.addEventListener('touchend', () => { setTimeout(() => { paused = false; }, 1200); }, { passive: true });
+
+    const effectiveSpeed = slideStyleId === 8 ? Math.max(850, Math.round(speed * 0.55)) : speed;
+
+    const timer = setInterval(() => {
+      if (paused) return;
+      const firstCard = track.querySelector('.kp-sec-Tweak-card');
+
+      if (isVertical) {
+        const stepY = firstCard ? (firstCard.getBoundingClientRect().height + 12) : 190;
+        const maxY = Math.max(0, track.scrollHeight - track.clientHeight);
+        if (maxY <= 2) return;
+        if (direction === 'down') {
+          if (track.scrollTop <= 4) {
+            if (loop) track.scrollTo({ top: maxY, behavior: 'smooth' });
+            else clearInterval(timer);
+          } else track.scrollBy({ top: -stepY, behavior: 'smooth' });
+        } else {
+          if (track.scrollTop + stepY >= maxY - 4) {
+            if (loop) track.scrollTo({ top: 0, behavior: 'smooth' });
+            else clearInterval(timer);
+          } else track.scrollBy({ top: stepY, behavior: 'smooth' });
+        }
+        return;
+      }
+
+      const stepX = firstCard ? (firstCard.getBoundingClientRect().width + 12) : 302;
+      const maxX = Math.max(0, track.scrollWidth - track.clientWidth);
+      if (maxX <= 2) return;
+
+      if (direction === 'right') {
+        if (track.scrollLeft <= 4) {
+          if (loop) track.scrollTo({ left: maxX, behavior: 'smooth' });
+          else clearInterval(timer);
+        } else track.scrollBy({ left: -stepX, behavior: 'smooth' });
+      } else {
+        if (track.scrollLeft + stepX >= maxX - 4) {
+          if (loop) track.scrollTo({ left: 0, behavior: 'smooth' });
+          else clearInterval(timer);
+        } else track.scrollBy({ left: stepX, behavior: 'smooth' });
+      }
+    }, effectiveSpeed);
+  }
+})();
+</script>

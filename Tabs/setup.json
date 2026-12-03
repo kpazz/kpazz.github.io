@@ -2,77 +2,157 @@
   "siteName": "KPazz",
   "loadingStyle": 1,
   "slotsection": [
-    "sec_apps.html",
-    "sec_games.html",
-    "sec_news.html"
+    "sec_Appios.html",
+    "card_ads.html",
+    "sec_Appapk.html",
+    "sec_Tips.html",
+    "card_rec.html",
+    "sec_Tweak.html",
+    "sec_Windows.html"
   ],
   "slideHero": {
-    "cardStyle": 1,
-    "slideStyle": 1,
+    "cardStyle": 26,
+    "slideStyle": 15,
     "direction": "left",
     "autoplay": true,
-    "speed": 4000,
+    "loop" : true,
+    "speed": 3000,
     "inertialSpeed": 0.92,
     "maxItems": 6
   },
   "popupRelated": {
     "cardStyle": 4,
     "slideStyle": 2,
+    "loop" : true,
     "direction": "left",
     "autoplay": true,
     "speed": 3500,
     "inertialSpeed": 0.90,
     "maxItems": 10
   },
-  "cardRec": {
-    "cardStyle": 3,
+  
+  "cardAds": {
+    "cardStyle": 1,
+    "slideStyle": 3,
     "direction": "horizontal",
     "autoplay": true,
+    "loop" : true,
+    "speed": 5500,
+    "inertialSpeed": 0.92,
+    "rows": 5,
+    "maxItems": 15
+  },
+  
+  "cardRec": {
+    "cardStyle": 3,
+    "slideStyle": 10,
+    "direction": "horizontal",
+    "autoplay": true,
+    "loop" : true,
     "speed": 4500,
     "inertialSpeed": 0.92,
     "rows": 5,
     "maxItems": 15
   },
+
+  "popupRec": {
+    "cardStyle": 1,
+    "slideStyle": 3,
+    "direction": "horizontal",
+    "autoplay": true,
+    "loop" : true,
+    "speed": 3500,
+    "inertialSpeed": 0.92,
+    "rows": 3,
+    "maxItems": 15
+  },  
+
+   "popupScreenshort": {
+    "cardStyle": 1,
+    "slideStyle": 3,
+    "direction": "horizontal",
+    "autoplay": true,
+    "loop" : true,
+    "speed": 3500,
+    "inertialSpeed": 0.92,
+    "rows": 1,
+    "maxItems": 15
+  },   
+
   "sections": {
-    "sec_apps.html": {
-      "title": "Ứng Dụng & Tinh Chỉnh",
-      "subtitle": "Kho ứng dụng IPA, Jailbreak và công cụ hệ thống",
-      "icon": "fa-rocket",
+    "sec_Appios.html": {
+      "title": "Ứng Dụng ios",
+      "subtitle": "Kho ứng dụng IPA, APP dành cho iphone.ipad",
+      "icon": "fa-brands fa-apple",
       "iconColor": "#007aff",
       "isApp": true,
       "cardStyle": 1,
       "slideStyle": 1,
+      "loop" : true,
       "direction": "left",
       "autoplay": true,
       "speed": 3800,
       "inertialSpeed": 0.92
     },
-    "sec_games.html": {
-      "title": "Trò Chơi Đã Mở Khóa",
-      "subtitle": "Game hành động, nhập vai mod tính năng mới nhất",
-      "icon": "fa-gamepad",
+    "sec_Appapk.html": {
+      "title": "Ứng Dụng Android (APK)",
+      "subtitle": "Kho ứng dụng APK cho hệ điều hành android",
+      "icon": "fa-brands fa-android",
       "iconColor": "#ff2d55",
+      "isApp": true,
+      "cardStyle": 6,
+      "slideStyle": 3,
+      "direction": "left",
+      "autoplay": true,
+      "loop" : true,
+      "speed": 4200,
+      "inertialSpeed": 0.90
+    },
+    "sec_Tips.html": {
+      "title": "Mẹo & Thủ Thuật",
+      "subtitle": "Cập nhật mẹo và hướng dẫn công nghệ",
+      "icon": "fa-solid fa-wand-magic-sparkles",
+      "iconColor": "#ff9500",
+      "isApp": false,
+      "cardStyle": 11,
+      "slideStyle": 4,
+      "direction": "left",
+      "autoplay": true,
+      "loop" : true,
+      "speed": 5000,
+      "inertialSpeed": 0.94
+    },
+     "sec_Tweak.html": {
+      "title": "Tweak cho iphone Jailbreak",
+      "subtitle": "Tinh chỉnh cho thiết bị ios đẫ jailbreak",
+      "icon": "fa-solid fa-screwdriver-wrench",
+      "iconColor": "#ff9500",
       "isApp": true,
       "cardStyle": 2,
       "slideStyle": 3,
       "direction": "left",
-      "autoplay": false,
-      "speed": 4200,
-      "inertialSpeed": 0.90
+      "autoplay": true,
+      "loop" : true,
+      "speed": 5000,
+      "inertialSpeed": 0.94
     },
-    "sec_news.html": {
-      "title": "Tin Tức & Thủ Thuật",
-      "subtitle": "Cập nhật công nghệ, hướng dẫn tối ưu thiết bị",
-      "icon": "fa-newspaper",
-      "iconColor": "#ff9500",
-      "isApp": false,
-      "cardStyle": 5,
-      "slideStyle": 4,
+      "sec_Windows.html": {
+      "title": "Phần mềm cho PC - Windows",
+      "subtitle": "Phần mềm cài đặt cho PC chạy Windows",
+      "icon": "fa-brands fa-windows", 
+      "iconColor": "#00ff5c",
+      "isApp": true,
+      "cardStyle": 2,
+      "slideStyle": 3,
       "direction": "left",
       "autoplay": true,
+      "loop" : true,
       "speed": 5000,
       "inertialSpeed": 0.94
     }
+
+
+
   },
   "catalogs": {
     "loadingStyles": [

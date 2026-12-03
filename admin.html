@@ -310,6 +310,7 @@ input[type="checkbox"] {
   .kp-drawer:not(.open) .drawer-dash-label,
   .kp-drawer:not(.open) .drawer-setup-label,
   .kp-drawer:not(.open) .menu-sec-label,
+  .kp-drawer:not(.open) .menu-sec-sub,
   .kp-drawer:not(.open) .menu-sec-badge {
     display: none !important;
   }
@@ -424,7 +425,6 @@ input[type="checkbox"] {
 }
 .icon-btn:active { transform: scale(0.95); }
 
-/* Nổi bật màu nền icon menu & nền trắng đục cho icon chuông thông báo ở chế độ sáng */
 html:not(.dark) #navMenuOpenBtn {
   background: linear-gradient(135deg, #2563eb, #1d4ed8);
   border-color: rgba(29, 78, 216, 0.35);
@@ -442,7 +442,6 @@ html:not(.dark) #notifBellBtn i {
   color: #f59e0b !important;
 }
 
-/* Hiệu ứng rung lắc chuông mỗi 2s khi có thông báo mới */
 @keyframes bellShakeLoop2s {
   0%, 100% { transform: rotate(0deg); }
   7% { transform: rotate(16deg); }
@@ -457,7 +456,6 @@ html:not(.dark) #notifBellBtn i {
   transform-origin: top center;
 }
 
-/* Nút chuông thông báo trên Navbar cân đối giữa dòng cùng các nút khác */
 .notif-bell-wrap {
   position: relative;
   display: inline-flex;
@@ -498,7 +496,6 @@ html:not(.dark) #notifBellBtn i {
 }
 .btn-kp:active { transform: scale(0.96); }
 
-/* Nền phía sau cụm nút trong mờ giống nền navbar với hiệu ứng ẩn/hiện chậm rãi */
 .sec-actions-glass-wrap {
   position: relative;
   display: inline-flex;
@@ -571,7 +568,6 @@ html:not(.dark) #notifBellBtn i {
   box-shadow: 0 3px 10px rgba(220, 38, 38, 0.28);
 }
 
-/* Các nút trong phần Quản lý chuyên mục Tabs nổi bật hơn nền và đồng nhất màu */
 .btn-menu-section {
   background: linear-gradient(135deg, #2563eb, #1d4ed8);
   color: #ffffff;
@@ -583,7 +579,7 @@ html:not(.dark) #notifBellBtn i {
   gap: 8px;
   width: 100%;
   height: auto;
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 12px;
 }
 html.dark .btn-menu-section {
@@ -597,30 +593,51 @@ html.dark .btn-menu-section {
   align-items: center;
   gap: 8px;
   min-width: 0;
+  flex: 1;
   text-align: left;
   line-height: 1.3;
   white-space: normal;
+}
+.menu-sec-text-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+.menu-sec-sub {
+  font-size: 10.5px;
+  font-weight: 500;
+  opacity: 0.9;
+  line-height: 1.25;
 }
 .menu-sec-badge {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 28px;
-  height: 24px;
+  min-width: 30px;
+  height: 26px;
   padding: 0 8px;
   border-radius: 999px;
-  font-size: 12px;
-  font-weight: 800;
   background: rgba(255, 255, 255, 0.24);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.35);
+  overflow: visible;
   transition: background var(--theme-speed) ease, color var(--theme-speed) ease, border-color var(--theme-speed) ease;
 }
 html.dark .menu-sec-badge {
   background: rgba(15, 23, 42, 0.42);
   color: #e0f2fe;
   border: 1px solid rgba(224, 242, 254, 0.4);
+}
+
+.linear-smooth-num {
+  display: inline-block;
+  font-weight: 900;
+  line-height: 1;
+  transform-origin: center center;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .btn-card-slide {
@@ -686,7 +703,6 @@ html.dark .btn-edit-highlight {
   box-shadow: 0 2px 10px rgba(34, 197, 94, 0.32);
 }
 
-/* Hiệu ứng xuất hiện/ẩn đi chậm rãi cho nút Sửa hàng loạt */
 .bulk-edit-toggle-btn {
   opacity: 0;
   transform: translateY(-6px) scale(0.96);
@@ -701,7 +717,6 @@ html.dark .btn-edit-highlight {
   pointer-events: auto;
 }
 
-/* Giữ vị trí cố định không giật trang khi 2 nút inline mờ dần sang cụm nổi */
 .sec-action-reveal {
   opacity: 1;
   transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1);
@@ -711,7 +726,6 @@ html.dark .btn-edit-highlight {
   pointer-events: none;
 }
 
-/* Nền bao trọn bên dưới phải navbar: trong mờ giống navbar, hiệu ứng ẩn/hiện chậm rãi */
 .floating-sec-actions {
   position: fixed;
   top: 78px;
@@ -778,7 +792,6 @@ html.dark .btn-edit-highlight {
   font-size: 12px;
 }
 
-/* Khung tìm kiếm khi nằm trong nền bao trọn có chiều dài cố định khớp đúng 2 nút chuẩn */
 .sec-search-box.docked-in-floating {
   margin-bottom: 0;
   width: 100%;
@@ -790,7 +803,6 @@ html.dark .btn-edit-highlight {
   width: 100%;
 }
 
-/* Nút nổi cuộn lên đầu trang */
 .scroll-top-btn {
   position: fixed;
   right: 16px;
@@ -823,7 +835,6 @@ html.dark .btn-edit-highlight {
   }
 }
 
-/* Drawer / Sidebar Menu Admin — hiệu ứng liquid glass trong mờ nhìn xuyên qua nội dung bên dưới */
 .backdrop-overlay {
   position: fixed; inset: 0; background: rgba(15, 23, 42, 0.25);
   backdrop-filter: blur(3px); z-index: 1100; opacity: 0; pointer-events: none;
@@ -831,7 +842,7 @@ html.dark .btn-edit-highlight {
 }
 .backdrop-overlay.show { opacity: 1; pointer-events: auto; }
 .kp-drawer {
-  position: fixed; top: 5px; bottom: 5px; left: 5px; width: min(320px, calc(100vw - 24px));
+  position: fixed; top: 20px; bottom: 20px; left: 20px; width: min(320px, calc(100vw - 24px));
   border-radius: 22px; z-index: 1150; display: flex; flex-direction: column; overflow: hidden;
   background: var(--nav-drawer-glass);
   backdrop-filter: blur(18px) saturate(180%);
@@ -857,14 +868,14 @@ html.dark .btn-edit-highlight {
               background var(--theme-speed) ease;
 }
 .kp-drawer.open {
-  top: 5px;
-  bottom: 5px;
-  left: 5px;
+  top: 20px;
+  bottom: 20px;
+  left: 10px;
   width: min(320px, calc(100vw - 24px));
   height: auto;
   max-height: none;
   padding: 0;
-  border-radius: 22px;
+  border-radius: 25px;
   transform: translateX(0);
 }
 
@@ -881,14 +892,12 @@ html.dark .drawer-dash-btn {
   background: rgba(56, 189, 248, 0.16);
 }
 
-/* Main Admin Container */
 .admin-main {
   max-width: 1240px;
   margin: 0 auto;
   padding: 80px 14px 40px;
 }
 
-/* Khung tìm kiếm nội dung trong mục ngay dưới ô chọn Grid */
 .sec-search-box {
   position: relative;
   display: flex;
@@ -923,7 +932,6 @@ html.dark .drawer-dash-btn {
   transition: color var(--theme-speed) ease;
 }
 
-/* Bộ chọn số cột Grid */
 .grid-selector-group {
   display: inline-flex;
   flex-wrap: wrap;
@@ -961,7 +969,6 @@ html.dark .grid-col-btn.active {
   color: #071324;
 }
 
-/* Grid thẻ đếm Dashboard mặc định 3 thẻ 1 hàng, hỗ trợ đổi 1, 2 hoặc 3 cột */
 .dashboard-counters-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -989,7 +996,7 @@ html.dark .grid-col-btn.active {
 }
 .dash-counter-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
   min-width: 0;
@@ -997,13 +1004,22 @@ html.dark .grid-col-btn.active {
 .dash-counter-icon {
   font-size: 17px;
   flex-shrink: 0;
+  margin-top: 2px;
+}
+.dash-counter-headings {
+  min-width: 0;
+  text-align: right;
 }
 .dash-counter-title {
-  font-weight: 700;
+  font-weight: 800;
   font-size: 13.5px;
-  text-align: right;
-  min-width: 0;
   line-height: 1.3;
+}
+.dash-counter-sub {
+  font-size: 11px;
+  color: var(--text-sub);
+  line-height: 1.3;
+  margin-top: 2px;
 }
 .dash-counter-center {
   text-align: center;
@@ -1031,10 +1047,13 @@ html.dark .grid-col-btn.active {
   .dashboard-counters-grid:not(.cols-1):not(.cols-2) .dash-counter-title {
     font-size: 11px;
   }
+  .dashboard-counters-grid:not(.cols-1):not(.cols-2) .dash-counter-sub {
+    font-size: 9.5px;
+  }
   .dashboard-counters-grid:not(.cols-1):not(.cols-2) .counter-value {
     font-size: 24px;
   }
-  .dashboard-counters-grid:not(.cols-1):not(.cols-2) .counter-value.finished-pop {
+  .dashboard-counters-grid:not(.cols-1):not(.cols-2) .counter-value.zoomed-5px {
     font-size: 29px !important;
   }
   .dashboard-counters-grid:not(.cols-1):not(.cols-2) .dash-counter-file {
@@ -1042,7 +1061,6 @@ html.dark .grid-col-btn.active {
   }
 }
 
-/* Bố cục chia đôi trên PC: Slide Hero 50% bên trái, bên phải là Biểu đồ cột + Biểu đồ tròn */
 .dashboard-hero-charts-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1202,7 +1220,6 @@ html.dark .grid-col-btn.active {
   min-width: 0;
 }
 
-/* Lưới biểu đồ Progressbar bên dưới */
 .charts-grid-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1251,7 +1268,6 @@ html.dark .chart-tab-btn.active {
   color: #071324;
 }
 
-/* Biểu đồ cột: hiển thị 5 biểu đồ/lần, nhiều hơn lướt ngang để xem thêm */
 .bar-chart-wrap {
   display: flex;
   align-items: flex-end;
@@ -1310,7 +1326,6 @@ html.dark .chart-tab-btn.active {
   max-width: 100%;
 }
 
-/* Biểu đồ tròn */
 .donut-chart-box {
   display: flex;
   flex-wrap: wrap;
@@ -1368,7 +1383,6 @@ html.dark .chart-tab-btn.active {
   flex-shrink: 0;
 }
 
-/* Biểu đồ Progressbar */
 .progress-list-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1408,7 +1422,6 @@ html.dark .chart-tab-btn.active {
   border-radius: 999px;
 }
 
-/* Danh sách thông báo hiển thị đúng 6 mục mỗi lần, dài hơn tự động cuộn dọc */
 .notifications-scroll-list {
   display: flex;
   flex-direction: column;
@@ -1419,7 +1432,6 @@ html.dark .chart-tab-btn.active {
   padding-right: 2px;
 }
 
-/* Mục thông báo kiểu App Store: ấn giữ hoặc lướt trái/phải đều trượt lộ nút Xóa đỏ bo tròn bên cạnh */
 .notif-swipe-card {
   position: relative;
   display: flex;
@@ -1507,7 +1519,6 @@ html.dark .chart-tab-btn.active {
   transform: scale(0.95);
 }
 
-/* Hiệu ứng xóa từng mục nhật ký lần lượt */
 .log-entry-item {
   padding: 9px 12px;
   border-radius: 12px;
@@ -1530,20 +1541,25 @@ html.dark .chart-tab-btn.active {
   margin-top: -8px;
 }
 
-/* Bộ đếm Dashboard: phóng to hơn 5px kèm màu đỏ khi đếm xong */
 .counter-value {
   font-size: 32px;
   font-weight: 900;
   color: var(--accent);
-  transition: font-size 0.3s ease, color 0.3s ease, transform 0.3s ease;
-  display: inline-block;
 }
-.counter-value.finished-pop {
+.counter-value.zoomed-5px {
   font-size: 37px !important;
   color: #ff2d55 !important;
 }
 
-/* Ô nhập dữ liệu sáng nổi bật, tự giãn theo nội dung & có nút kéo giãn góc dưới phải */
+.menu-sec-count-num {
+  font-size: 12px;
+  color: #ffffff;
+}
+.menu-sec-count-num.zoomed-5px {
+  font-size: 17px !important;
+  color: #ff3b30 !important;
+}
+
 .field-group { margin-bottom: 14px; }
 .field-label-row {
   display: flex;
@@ -1632,7 +1648,6 @@ html.dark .chart-tab-btn.active {
   overflow: hidden;
   transition: color var(--theme-speed) ease;
 }
-/* Nút giữ kéo giãn ô nhập dữ liệu ở mép dưới phải */
 .resize-grip-handle {
   position: absolute;
   bottom: 3px;
@@ -1648,7 +1663,6 @@ html.dark .chart-tab-btn.active {
   user-select: none;
 }
 
-/* Popup Admin & Thanh Lưu/Hủy cố định không dịch chuyển */
 .kp-modal-backdrop {
   position: fixed; inset: 0; background: rgba(10, 15, 28, 0.58);
   backdrop-filter: blur(8px); z-index: 1200;
@@ -1682,7 +1696,6 @@ html.dark .chart-tab-btn.active {
   transition: background var(--theme-speed) ease, border-color var(--theme-speed) ease;
 }
 
-/* Footer bản quyền bỏ nền, dùng trực tiếp nền trang phía sau */
 .transparent-footer {
   background: transparent !important;
   backdrop-filter: none !important;
@@ -1705,7 +1718,7 @@ html.dark .chart-tab-btn.active {
 
 <div class="page-bg-layer"></div>
 
-<!-- Màn hình bắt buộc nhập Pass PAT khi truy cập trang Admin -->
+<!-- Màn hình bắt buộc nhập Pass PAT khi truy cập Admin -->
 <div id="adminPatGate" class="auth-gate-overlay">
   <div class="auth-gate-card liquid-glass-strong">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
@@ -1723,7 +1736,7 @@ html.dark .chart-tab-btn.active {
       <div class="pat-input-wrap">
         <input type="password" id="gatePatInput" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off">
         <button type="button" class="pat-action-btn btn-clear-highlight" title="Xóa nhanh" onclick="document.getElementById('gatePatInput').value='';"><i class="fa-solid fa-xmark"></i></button>
-        <button type="button" class="pat-action-btn btn-paste-highlight" title="Dán" onclick="pasteToField('gatePatInput')"><i class="fa-solid fa-paste"></i></button>
+        <button type="button" class="pat-action-btn btn-paste-highlight" title="Dán & Tự đăng nhập" onclick="pasteGatePatAndLogin()"><i class="fa-solid fa-paste"></i></button>
       </div>
     </div>
 
@@ -1747,7 +1760,6 @@ html.dark .chart-tab-btn.active {
       <span>KPazz <small>Admin</small></span>
     </div>
 
-    <!-- Nút Dashboard và nút chỉnh cấu hình Slide, Card trên PC bên phải chữ Admin -->
     <div class="pc-brand-quick-btns">
       <button type="button" id="pcQuickDashBtn" class="pc-quick-nav-btn active-dash" onclick="switchAdminView('dashboard')" title="Dashboard">
         <i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span>
@@ -1758,7 +1770,6 @@ html.dark .chart-tab-btn.active {
     </div>
   </div>
 
-  <!-- Danh sách tên các chuyên mục Tabs trên Navbar của PC -->
   <nav id="pcNavbarTabs" class="pc-nav-tabs-strip" aria-label="Chuyên mục Tabs"></nav>
 
   <div class="nav-actions">
@@ -1777,7 +1788,6 @@ html.dark .chart-tab-btn.active {
   </div>
 </header>
 
-<!-- Nền bao trọn bên dưới phải navbar: trong mờ giống navbar, 2 nút trên làm chuẩn chiều dài cố định -->
 <div id="floatingSecActions" class="floating-sec-actions">
   <div class="floating-sec-main-row" id="floatingSecMainRow">
     <button id="floatingCardSlideBtn" class="btn-kp btn-card-slide" onclick="openSectionConfigModal()">
@@ -1798,12 +1808,10 @@ html.dark .chart-tab-btn.active {
   </div>
 </div>
 
-<!-- Nút nổi cuộn lên đầu trang -->
 <button id="scrollTopBtn" type="button" class="icon-btn liquid-glass-strong scroll-top-btn" onclick="scrollToTopSmooth()" title="Cuộn lên đầu trang" aria-label="Cuộn lên đầu trang">
   <i class="fa-solid fa-arrow-up" style="color:var(--accent);"></i>
 </button>
 
-<!-- Drawer / Sidebar Menu Admin -->
 <div class="backdrop-overlay" id="adminMenuBackdrop" onclick="closeAdminDrawer()"></div>
 <aside id="adminDrawer" class="kp-drawer liquid-glass-strong">
   <div class="drawer-header-box" style="padding:14px; border-bottom:1px solid var(--glass-border); display:flex; align-items:center; justify-content:space-between;">
@@ -1815,12 +1823,10 @@ html.dark .chart-tab-btn.active {
   </div>
 
   <div class="drawer-body-box" style="padding:14px; overflow-y:auto; flex:1; display:flex; flex-direction:column; gap:10px;">
-    <!-- Nút Dashboard -->
     <button class="drawer-dash-btn" onclick="switchAdminView('dashboard'); closeAdminDrawer();" title="Dashboard">
       <i class="fa-solid fa-chart-pie"></i> <span class="drawer-dash-label">Dashboard</span>
     </button>
 
-    <!-- Nút chỉnh Slide, Card ngay bên dưới nút Dashboard -->
     <button class="btn-kp btn-card-slide drawer-setup-btn" style="width:100%; justify-content:flex-start; margin-bottom:36px;" onclick="switchAdminView('setup'); closeAdminDrawer();" title="Cấu hình Slide, Card & Thứ tự">
       <i class="fa-solid fa-sliders"></i> <span class="drawer-setup-label">Cấu hình Slide, Card & Thứ tự</span>
     </button>
@@ -1834,14 +1840,10 @@ html.dark .chart-tab-btn.active {
   </div>
 </aside>
 
-<!-- Nội dung chính Admin -->
 <main class="admin-main">
-  <!-- VIEW 1: DASHBOARD RIÊNG BIỆT -->
   <div id="viewDashboard">
-    <!-- Báo cáo kiểm tra tình trạng file trong thư mục Tabs -->
     <div id="fileHealthPanel" class="liquid-glass" style="border-radius:20px; padding:16px; margin-bottom:18px;"></div>
 
-    <!-- Thanh tùy chọn Grid 1, 2 hoặc 3 cột cho Dashboard (mặc định 3) -->
     <div style="display:flex; justify-content:flex-end; align-items:center; gap:8px; margin-bottom:10px;">
       <span style="font-size:12px; font-weight:700; color:var(--text-sub);">Hiển thị Grid:</span>
       <div class="grid-selector-group" id="dashGridSelector">
@@ -1851,15 +1853,11 @@ html.dark .chart-tab-btn.active {
       </div>
     </div>
 
-    <!-- Bộ đếm số lượng nội dung các Section (chạy từ 0 -> vượt đỉnh rồi tụt về tổng số trong 1.5s) -->
     <div id="dashboardCountersGrid" class="dashboard-counters-grid cols-3"></div>
 
-    <!-- Chia đôi trên PC: 50% bên trái là Slide Hero mới nhất, 50% bên phải là Biểu đồ cột + Biểu đồ tròn -->
     <div class="dashboard-hero-charts-split">
-      <!-- Slide Hero bên trái: hiển thị tối đa 6 nội dung mới nhất theo thứ tự thêm mới nhất trước -->
       <div id="latestHeroSlidePanel" class="liquid-glass hero-latest-section"></div>
 
-      <!-- Cột phải: Biểu đồ cột (Tuần/Tháng/Năm) + Biểu đồ tròn (Ngày/Tháng/Năm) -->
       <div class="right-charts-column">
         <div id="barChartCardPanel" class="liquid-glass chart-panel-card">
           <div class="chart-panel-head">
@@ -1887,7 +1885,6 @@ html.dark .chart-tab-btn.active {
       </div>
     </div>
 
-    <!-- Biểu đồ Progressbar số lượng Ảnh, HTML, JSON, File trong từng thư mục -->
     <div class="charts-grid-layout">
       <div id="progressChartCardPanel" class="liquid-glass chart-panel-card">
         <div class="chart-panel-head">
@@ -1897,7 +1894,6 @@ html.dark .chart-tab-btn.active {
       </div>
     </div>
 
-    <!-- Lịch sử chỉnh sửa, thêm mới, xóa nội dung -->
     <div class="liquid-glass" style="border-radius:20px; padding:18px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
         <h3 style="margin:0; font-size:16px;"><i class="fa-solid fa-clock-rotate-left" style="color:var(--accent);"></i> Lịch sử chỉnh sửa & thay đổi dữ liệu</h3>
@@ -1909,12 +1905,12 @@ html.dark .chart-tab-btn.active {
     </div>
   </div>
 
-  <!-- VIEW 2: QUẢN LÝ NỘI DUNG TỪNG SECTION (THÊM / SỬA / XÓA 1 HOẶC XÓA NHIỀU + CHỈNH SLIDE/CARD) -->
   <div id="viewSectionManager" style="display:none;">
     <div class="liquid-glass" style="border-radius:22px; padding:14px; margin-bottom:16px;">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
         <div>
           <h2 id="mgrSectionTitle" style="margin:0; font-size:19px;"></h2>
+          <div id="mgrSectionSubtitle" style="font-size:12.5px; color:var(--text-sub); margin-top:2px;"></div>
           <span id="mgrSectionFile" style="font-size:12px; color:var(--text-muted);"></span>
         </div>
         <div class="sec-actions-glass-wrap" id="inlineMainActionsWrap">
@@ -1955,7 +1951,6 @@ html.dark .chart-tab-btn.active {
         </div>
       </div>
 
-      <!-- Khung tìm kiếm nội dung có trong mục ngay dưới ô chọn Grid -->
       <div id="secSearchAnchor" style="min-height:46px; margin-bottom:12px;">
         <div class="sec-search-box" id="secSearchBox">
           <i class="fa-solid fa-magnifying-glass"></i>
@@ -1970,7 +1965,6 @@ html.dark .chart-tab-btn.active {
     </div>
   </div>
 
-  <!-- VIEW 3: CẤU HÌNH SETUP.JSON (SLIDE HERO, THỨ TỰ SLOTSECTION, 20 LOADING) -->
   <div id="viewSetupManager" style="display:none;">
     <div class="liquid-glass" style="border-radius:22px; padding:18px;">
       <h2 style="margin:0 0 14px; font-size:19px;"><i class="fa-solid fa-sliders" style="color:var(--accent);"></i> Cấu hình hệ thống (Tabs/setup.json)</h2>
@@ -1988,9 +1982,6 @@ html.dark .chart-tab-btn.active {
   </footer>
 </main>
 
-<!-- ======================================================================
-     POPUP THÔNG BÁO LỖI & TRẠNG THÁI (HIỂN THỊ ĐÚNG 6 MỤC/LẦN, CUỘN ĐỂ XEM TIẾP)
-     ====================================================================== -->
 <div class="kp-modal-backdrop" id="notificationsModal">
   <div class="kp-modal-box liquid-glass-strong" style="width:min(540px, 100%);">
     <div class="modal-fixed-header">
@@ -2015,9 +2006,6 @@ html.dark .chart-tab-btn.active {
   </div>
 </div>
 
-<!-- ======================================================================
-     POPUP ĐẨY CODE LÊN SERVER GITHUB REPO (NHẬP PAT TOKEN NẾU HẾT PHIÊN)
-     ====================================================================== -->
 <div class="kp-modal-backdrop" id="githubPushModal">
   <div class="kp-modal-box liquid-glass-strong" style="width:min(460px, 100%);">
     <div class="modal-fixed-header">
@@ -2052,9 +2040,6 @@ html.dark .chart-tab-btn.active {
   </div>
 </div>
 
-<!-- ======================================================================
-     POPUP CHỈNH SỬA HÀNG LOẠT TOÀN BỘ THÀNH PHẦN CHO CÁC MỤC ĐANG CHỌN
-     ====================================================================== -->
 <div class="kp-modal-backdrop" id="bulkSharedEditorModal">
   <div class="kp-modal-box liquid-glass-strong">
     <div class="modal-fixed-header">
@@ -2075,9 +2060,6 @@ html.dark .chart-tab-btn.active {
   </div>
 </div>
 
-<!-- ======================================================================
-     POPUP THÊM / CHỈNH SỬA NỘI DUNG JSON (NÚT LƯU & HỦY CỐ ĐỊNH, Ô TỰ GIÃN + KÉO GIÃN)
-     ====================================================================== -->
 <div class="kp-modal-backdrop" id="itemEditorModal">
   <div class="kp-modal-box liquid-glass-strong">
     <div class="modal-fixed-header">
@@ -2087,7 +2069,6 @@ html.dark .chart-tab-btn.active {
 
     <div class="modal-scroll-content" id="editorFieldsBody"></div>
 
-    <!-- Thanh nút Lưu và Hủy luôn cố định không dịch chuyển -->
     <div class="modal-fixed-footer">
       <button class="btn-kp btn-cancel-highlight" onclick="closeAdminModal('itemEditorModal')">
         <i class="fa-solid fa-xmark"></i> Hủy bỏ
@@ -2099,9 +2080,6 @@ html.dark .chart-tab-btn.active {
   </div>
 </div>
 
-<!-- ======================================================================
-     POPUP CHỈNH CARD STYLE (40 KIỂU) & SLIDE STYLE (20 KIỂU) CHI TIẾT CHO SECTION
-     ====================================================================== -->
 <div class="kp-modal-backdrop" id="secConfigModal">
   <div class="kp-modal-box liquid-glass-strong">
     <div class="modal-fixed-header">
@@ -2119,6 +2097,7 @@ html.dark .chart-tab-btn.active {
 <script>
 const isPcViewport = () => window.innerWidth >= 960;
 const CHART_ANIM_DURATION_MS = 1500;
+const COUNTER_SLOW_DURATION_MS = 2400;
 const SESSION_DURATION_MS = 30 * 60 * 1000;
 const AUTH_STORAGE_KEY = 'kp_admin_pat_session';
 
@@ -2156,13 +2135,108 @@ const AdminState = {
     bar: { running: false, played: false, raf: null },
     pie: { running: false, played: false, raf: null },
     progress: { running: false, played: false, raf: null },
-    counters: { running: false, played: false, raf: null }
+    counters: { running: false, played: false, raf: null, zoomTimer: null },
+    menuCounters: { running: false, played: false, raf: null, zoomTimer: null }
   },
   visObserver: null,
   latestPieParams: { targetDeg1: 0, targetDeg2: 0, activeVal: 0, totalBase: 0 }
 };
 
 document.querySelectorAll('.auto-year').forEach(e => e.textContent = new Date().getFullYear());
+
+function pickFirstNonEmptyString(obj, keys, fallback = '') {
+  if (!obj || typeof obj !== 'object') return fallback;
+  for (const k of keys) {
+    const val = obj[k];
+    if (typeof val === 'string' && val.trim() !== '') {
+      return val.trim();
+    }
+  }
+  return fallback;
+}
+
+function getSectionMetaNormalized(setupObj, secFile) {
+  const sectionsMap = (setupObj && typeof setupObj.sections === 'object' && setupObj.sections) ? setupObj.sections : {};
+  const raw = sectionsMap[secFile] || {};
+  const title = pickFirstNonEmptyString(raw, ['title', 'tittle'], secFile);
+  const subtitle = pickFirstNonEmptyString(raw, ['subtitle', 'subtittle'], '');
+  return {
+    ...raw,
+    title,
+    subtitle,
+    icon: pickFirstNonEmptyString(raw, ['icon'], 'fa-folder'),
+    iconColor: pickFirstNonEmptyString(raw, ['iconColor'], '#007aff')
+  };
+}
+
+function getOrderedSectionFiles(setupObj) {
+  const ordered = [];
+  const seen = new Set();
+  const slotList = Array.isArray(setupObj?.slotsection) ? setupObj.slotsection : [];
+  for (const s of slotList) {
+    if (typeof s === 'string' && s.trim() && !seen.has(s.trim())) {
+      seen.add(s.trim());
+      ordered.push(s.trim());
+    }
+  }
+  const sectionsMap = (setupObj && typeof setupObj.sections === 'object' && setupObj.sections) ? setupObj.sections : {};
+  for (const key of Object.keys(sectionsMap)) {
+    if (typeof key === 'string' && key.trim() && !seen.has(key.trim())) {
+      seen.add(key.trim());
+      ordered.push(key.trim());
+    }
+  }
+  return ordered;
+}
+
+function mergeSetupWithFile(fileSetup, localSetup) {
+  if (!fileSetup) return localSetup || { slotsection: [], sections: {}, catalogs: { loadingStyles: [], slideStyles: [], cardStyles: [] } };
+  if (!localSetup) return fileSetup;
+
+  const merged = {
+    ...fileSetup,
+    ...localSetup,
+    slideHero: { ...(fileSetup.slideHero || {}), ...(localSetup.slideHero || {}) },
+    popupRelated: { ...(fileSetup.popupRelated || {}), ...(localSetup.popupRelated || {}) },
+    cardRec: { ...(fileSetup.cardRec || {}), ...(localSetup.cardRec || {}) },
+    catalogs: { ...(fileSetup.catalogs || {}), ...(localSetup.catalogs || {}) },
+    sections: {}
+  };
+
+  const fileSlots = Array.isArray(fileSetup.slotsection) ? fileSetup.slotsection : [];
+  const localSlots = Array.isArray(localSetup.slotsection) ? localSetup.slotsection : [];
+  const combinedSlots = [];
+  for (const s of [...fileSlots, ...localSlots]) {
+    if (typeof s === 'string' && s.trim() && !combinedSlots.includes(s.trim())) {
+      combinedSlots.push(s.trim());
+    }
+  }
+  merged.slotsection = combinedSlots;
+
+  const allSectionKeys = new Set([
+    ...Object.keys(fileSetup.sections || {}),
+    ...Object.keys(localSetup.sections || {}),
+    ...combinedSlots
+  ]);
+
+  for (const secKey of allSectionKeys) {
+    const fSec = (fileSetup.sections && fileSetup.sections[secKey]) || {};
+    const lSec = (localSetup.sections && localSetup.sections[secKey]) || {};
+    const fTitle = pickFirstNonEmptyString(fSec, ['title', 'tittle'], '');
+    const lTitle = pickFirstNonEmptyString(lSec, ['title', 'tittle'], '');
+    const fSub = pickFirstNonEmptyString(fSec, ['subtitle', 'subtittle'], '');
+    const lSub = pickFirstNonEmptyString(lSec, ['subtitle', 'subtittle'], '');
+
+    merged.sections[secKey] = {
+      ...fSec,
+      ...lSec,
+      title: fTitle || lTitle || secKey,
+      subtitle: fSub || lSub || ''
+    };
+  }
+
+  return merged;
+}
 
 function formatRemainingTime(ms) {
   const safeMs = Math.max(0, ms);
@@ -2230,6 +2304,24 @@ async function verifyGithubPatToken(pat) {
   }
   const userObj = await res.json().catch(() => ({}));
   return userObj.login || 'GitHub';
+}
+
+async function pasteGatePatAndLogin() {
+  const inputEl = document.getElementById('gatePatInput');
+  const statusEl = document.getElementById('gateStatusMsg');
+  if (!inputEl) return;
+  try {
+    const text = await navigator.clipboard.readText();
+    if (typeof text === 'string' && text.trim()) {
+      inputEl.value = text.trim();
+      await submitAdminGatePat();
+      return;
+    }
+  } catch {}
+  inputEl.focus();
+  if (statusEl) {
+    statusEl.innerHTML = '<span style="color:var(--text-muted);">Không đọc được clipboard tự động, hãy dán vào ô rồi bấm Xác nhận.</span>';
+  }
 }
 
 async function submitAdminGatePat() {
@@ -2615,7 +2707,6 @@ function clearNotificationsSequential() {
 updateNotificationBadgeCount();
 syncBellShakeState();
 
-// Giao diện Sáng/Tối theo giờ & chuyển đổi chậm 4s
 (function initTheme() {
   const saved = localStorage.getItem('kp_theme_manual');
   if (saved) document.documentElement.classList.toggle('dark', saved === 'dark');
@@ -2699,7 +2790,6 @@ function handleCardSelectClick(event, itemId) {
   toggleItemSelect(itemId, nextChecked);
 }
 
-// Tính chiều dài cố định dựa trên 2 nút trên cùng (Chỉnh Card & Slide + Thêm mới nội dung)
 function lockFloatingWidthToTwoTopButtons() {
   const floatingBox = document.getElementById('floatingSecActions');
   const mainRow = document.getElementById('floatingSecMainRow');
@@ -2837,6 +2927,10 @@ function resetSingleChartToZero(chartKey) {
     cancelAnimationFrame(st.raf);
     st.raf = null;
   }
+  if (st.zoomTimer) {
+    clearTimeout(st.zoomTimer);
+    st.zoomTimer = null;
+  }
   st.running = false;
   st.played = false;
 
@@ -2855,10 +2949,85 @@ function resetSingleChartToZero(chartKey) {
     });
   } else if (chartKey === 'counters') {
     document.querySelectorAll('#dashboardCountersGrid .counter-value').forEach(el => {
-      el.classList.remove('finished-pop');
+      el.classList.remove('zoomed-5px');
+      el.textContent = '0';
+    });
+  } else if (chartKey === 'menuCounters') {
+    document.querySelectorAll('#adminMenuSections .menu-sec-count-num').forEach(el => {
+      el.classList.remove('zoomed-5px');
       el.textContent = '0';
     });
   }
+}
+
+function runLinearSmoothCounterAnimation(stateKey, elements) {
+  const st = AdminState.chartAnimState[stateKey];
+  if (!st || !elements || !elements.length) return;
+
+  if (st.raf) { cancelAnimationFrame(st.raf); st.raf = null; }
+  if (st.zoomTimer) { clearTimeout(st.zoomTimer); st.zoomTimer = null; }
+
+  st.running = true;
+  st.played = false;
+
+  const entries = elements.map(el => {
+    const target = Math.max(0, Number(el.dataset.target) || 0);
+    const extraOver = 5 + (target % 6);
+    const peak = target + extraOver;
+    el.classList.remove('zoomed-5px');
+    el.classList.add('linear-smooth-num');
+    el.textContent = '0';
+    return { el, target, peak };
+  });
+
+  const startMs = performance.now();
+  function frame(now) {
+    const t = Math.min(1, (now - startMs) / COUNTER_SLOW_DURATION_MS);
+    entries.forEach(({ el, target, peak }) => {
+      let curVal = 0;
+      if (t < 0.62) {
+        const p = t / 0.62;
+        const smoothUp = p * p * (3 - 2 * p);
+        curVal = Math.round(peak * smoothUp);
+      } else {
+        const p = (t - 0.62) / 0.38;
+        const smoothDown = p * p * (3 - 2 * p);
+        curVal = Math.round(peak + (target - peak) * smoothDown);
+      }
+      el.textContent = String(Math.max(0, curVal));
+    });
+
+    if (t < 1) {
+      st.raf = requestAnimationFrame(frame);
+    } else {
+      st.raf = null;
+      entries.forEach(({ el, target }) => {
+        el.textContent = String(target);
+        el.classList.add('zoomed-5px');
+      });
+
+      st.zoomTimer = setTimeout(() => {
+        entries.forEach(({ el }) => {
+          el.classList.remove('zoomed-5px');
+        });
+        st.zoomTimer = null;
+        st.running = false;
+        st.played = true;
+      }, 2500);
+    }
+  }
+
+  st.raf = requestAnimationFrame(frame);
+}
+
+function runDashboardCountersOvershoot() {
+  const counterEls = Array.from(document.querySelectorAll('#dashboardCountersGrid .counter-value'));
+  runLinearSmoothCounterAnimation('counters', counterEls);
+}
+
+function runMenuSectionCountersOvershoot() {
+  const counterEls = Array.from(document.querySelectorAll('#adminMenuSections .menu-sec-count-num'));
+  runLinearSmoothCounterAnimation('menuCounters', counterEls);
 }
 
 function isElementInViewport(el) {
@@ -2941,6 +3110,7 @@ window.addEventListener('scroll', () => {
 function openAdminDrawer() {
   document.getElementById('adminDrawer').classList.add('open');
   document.getElementById('adminMenuBackdrop').classList.add('show');
+  runMenuSectionCountersOvershoot();
 }
 function closeAdminDrawer() {
   document.getElementById('adminDrawer').classList.remove('open');
@@ -3099,11 +3269,82 @@ async function executeGithubPush() {
 async function persistJsonFile(fileName, dataObj) {
   const jsonText = JSON.stringify(dataObj, null, 2);
   localStorage.setItem('kp_override_' + fileName, jsonText);
+  if (fileName !== 'setup.json') {
+    const matchedEntry = Object.values(AdminState.sectionsData).find(s => s && s.jsonFile === fileName);
+    if (matchedEntry && Array.isArray(dataObj)) {
+      matchedEntry.items = dataObj;
+      matchedEntry.jsonExists = true;
+    }
+  }
   if (!AdminState.stagedFiles.includes(fileName)) {
     AdminState.stagedFiles.push(fileName);
     localStorage.setItem('kp_staged_files', JSON.stringify(AdminState.stagedFiles));
   }
   updateGithubPushButtonCount();
+}
+
+async function syncSectionJsonImmediate(secFile, nextItems) {
+  const secObj = AdminState.sectionsData[secFile];
+  if (!secObj) return;
+  const normalizedItems = Array.isArray(nextItems) ? nextItems : [];
+  secObj.items = normalizedItems;
+  secObj.jsonExists = true;
+  await persistJsonFile(secObj.jsonFile, normalizedItems);
+  refreshMenuAndDashboardCounts();
+}
+
+function refreshMenuAndDashboardCounts() {
+  const orderedFiles = getOrderedSectionFiles(AdminState.setup);
+  const menuSecBox = document.getElementById('adminMenuSections');
+  if (menuSecBox) {
+    menuSecBox.innerHTML = '';
+    for (const secFile of orderedFiles) {
+      const entry = AdminState.sectionsData[secFile];
+      if (!entry) continue;
+      const meta = entry.meta;
+      const count = (entry.items || []).length;
+      const btn = document.createElement('button');
+      btn.className = 'btn-kp btn-menu-section';
+      btn.title = meta.subtitle ? `${meta.title} — ${meta.subtitle} (${count})` : `${meta.title} (${count})`;
+      btn.innerHTML = `
+        <span class="menu-sec-left">
+          <i class="fa-solid ${meta.icon}" style="color:#ffffff;flex-shrink:0;"></i>
+          <span class="menu-sec-text-wrap">
+            <span class="menu-sec-label">${meta.title}</span>
+            ${meta.subtitle ? `<span class="menu-sec-sub">${meta.subtitle}</span>` : ''}
+          </span>
+        </span>
+        <span class="menu-sec-badge"><span class="menu-sec-count-num linear-smooth-num" data-target="${count}">${count}</span></span>
+      `;
+      btn.onclick = () => { openSectionManager(secFile); closeAdminDrawer(); };
+      menuSecBox.appendChild(btn);
+    }
+  }
+
+  const grid = document.getElementById('dashboardCountersGrid');
+  if (grid) {
+    const entries = Object.entries(AdminState.sectionsData);
+    grid.innerHTML = entries.map(([secFile, obj], idx) => `
+      <div class="liquid-glass dash-counter-card" onclick="openSectionManager('${secFile}')">
+        <div class="dash-counter-header">
+          <i class="fa-solid ${obj.meta.icon} dash-counter-icon" style="color:${obj.meta.iconColor};"></i>
+          <div class="dash-counter-headings">
+            <div class="dash-counter-title">${obj.meta.title}</div>
+            ${obj.meta.subtitle ? `<div class="dash-counter-sub">${obj.meta.subtitle}</div>` : ''}
+          </div>
+        </div>
+        <div class="dash-counter-center">
+          <div class="counter-value linear-smooth-num" id="dash-counter-${idx}" data-target="${obj.items.length}">${obj.items.length}</div>
+        </div>
+        <div class="dash-counter-file">Tệp: Tabs/${obj.jsonFile}</div>
+      </div>
+    `).join('');
+  }
+
+  renderLatestHeroSlide();
+  renderBarChart();
+  renderPieChart();
+  renderProgressStats();
 }
 
 function addAdminLog(action) {
@@ -3178,30 +3419,48 @@ function syncPcNavbarTabActive() {
 
 async function initAdmin() {
   const healthIssues = [];
+  let fileSetup = null;
+  let localSetup = null;
+
   try {
-    const localSetup = localStorage.getItem('kp_override_setup.json');
-    if (localSetup) AdminState.setup = JSON.parse(localSetup);
-    else {
-      const r = await fetch('Tabs/setup.json');
-      if (!r.ok) throw new Error('Không đọc được Tabs/setup.json');
-      AdminState.setup = await r.json();
-    }
+    const rawLocal = localStorage.getItem('kp_override_setup.json');
+    if (rawLocal) localSetup = JSON.parse(rawLocal);
+  } catch {}
+
+  try {
+    const r = await fetch(`Tabs/setup.json?_=${Date.now()}`, { cache: 'no-store' });
+    if (!r.ok) throw new Error('Không đọc được Tabs/setup.json');
+    fileSetup = await r.json();
   } catch (e) {
-    healthIssues.push('Lỗi đọc file cấu hình: Tabs/setup.json');
-    addNotificationItem('Lỗi đọc file cấu hình: Tabs/setup.json', 'error');
+    if (!localSetup) {
+      healthIssues.push('Lỗi đọc file cấu hình: Tabs/setup.json');
+      addNotificationItem('Lỗi đọc file cấu hình: Tabs/setup.json', 'error');
+    }
+  }
+
+  if (fileSetup || localSetup) {
+    AdminState.setup = mergeSetupWithFile(fileSetup, localSetup);
+  } else {
     AdminState.setup = { slotsection: [], sections: {}, catalogs: { loadingStyles: [], slideStyles: [], cardStyles: [] } };
   }
+
+  if (!AdminState.setup.sections || typeof AdminState.setup.sections !== 'object') {
+    AdminState.setup.sections = {};
+  }
+
+  const orderedFiles = getOrderedSectionFiles(AdminState.setup);
+  AdminState.sectionsData = {};
 
   const menuSecBox = document.getElementById('adminMenuSections');
   const pcNavTabsBox = document.getElementById('pcNavbarTabs');
   menuSecBox.innerHTML = '';
   if (pcNavTabsBox) pcNavTabsBox.innerHTML = '';
 
-  for (const secFile of (AdminState.setup.slotsection || [])) {
+  for (const secFile of orderedFiles) {
     const jsonFile = secFile.replace('.html', '.json');
     let htmlExists = false;
     try {
-      const hCheck = await fetch(`Tabs/${secFile}`);
+      const hCheck = await fetch(`Tabs/${secFile}?_=${Date.now()}`, { cache: 'no-store' });
       if (!hCheck.ok) {
         healthIssues.push(`Thiếu file giao diện: Tabs/${secFile}`);
         addNotificationItem(`Thiếu file giao diện: Tabs/${secFile}`, 'error');
@@ -3219,7 +3478,7 @@ async function initAdmin() {
       jsonExists = true;
     } else {
       try {
-        const jRes = await fetch(`Tabs/${jsonFile}`);
+        const jRes = await fetch(`Tabs/${jsonFile}?_=${Date.now()}`, { cache: 'no-store' });
         if (!jRes.ok) {
           healthIssues.push(`Thiếu file dữ liệu: Tabs/${jsonFile}`);
           addNotificationItem(`Thiếu file dữ liệu: Tabs/${jsonFile}`, 'error');
@@ -3233,15 +3492,22 @@ async function initAdmin() {
       }
     }
 
-    const meta = AdminState.setup.sections[secFile] || { title: secFile, icon: 'fa-folder', iconColor: '#007aff' };
+    const meta = getSectionMetaNormalized(AdminState.setup, secFile);
+    AdminState.setup.sections[secFile] = meta;
     AdminState.sectionsData[secFile] = { meta, items, jsonFile, htmlExists, jsonExists };
 
     const btn = document.createElement('button');
     btn.className = 'btn-kp btn-menu-section';
-    btn.title = `${meta.title} (${items.length})`;
+    btn.title = meta.subtitle ? `${meta.title} — ${meta.subtitle} (${items.length})` : `${meta.title} (${items.length})`;
     btn.innerHTML = `
-      <span class="menu-sec-left"><i class="fa-solid ${meta.icon}" style="color:#ffffff;"></i> <span class="menu-sec-label">${meta.title}</span></span>
-      <span class="menu-sec-badge">${items.length}</span>
+      <span class="menu-sec-left">
+        <i class="fa-solid ${meta.icon}" style="color:#ffffff;flex-shrink:0;"></i>
+        <span class="menu-sec-text-wrap">
+          <span class="menu-sec-label">${meta.title}</span>
+          ${meta.subtitle ? `<span class="menu-sec-sub">${meta.subtitle}</span>` : ''}
+        </span>
+      </span>
+      <span class="menu-sec-badge"><span class="menu-sec-count-num linear-smooth-num" data-target="${items.length}">0</span></span>
     `;
     btn.onclick = () => { openSectionManager(secFile); closeAdminDrawer(); };
     menuSecBox.appendChild(btn);
@@ -3251,11 +3517,22 @@ async function initAdmin() {
       chip.type = 'button';
       chip.className = 'pc-nav-tab-chip';
       chip.dataset.secFile = secFile;
-      chip.title = meta.title;
+      chip.title = meta.subtitle ? `${meta.title} — ${meta.subtitle}` : meta.title;
       chip.innerHTML = `<i class="fa-solid ${meta.icon}"></i> <span>${meta.title}</span>`;
       chip.onclick = () => { openSectionManager(secFile); };
       pcNavTabsBox.appendChild(chip);
     }
+  }
+
+  if (AdminState.currentSecFile && AdminState.sectionsData[AdminState.currentSecFile]) {
+    const curObj = AdminState.sectionsData[AdminState.currentSecFile];
+    document.getElementById('mgrSectionTitle').innerHTML = `<i class="fa-solid ${curObj.meta.icon}" style="color:${curObj.meta.iconColor};"></i> ${curObj.meta.title}`;
+    const subEl = document.getElementById('mgrSectionSubtitle');
+    if (subEl) {
+      subEl.textContent = curObj.meta.subtitle || '';
+      subEl.style.display = curObj.meta.subtitle ? 'block' : 'none';
+    }
+    document.getElementById('mgrSectionFile').textContent = `Dữ liệu đang chỉnh sửa: Tabs/${curObj.jsonFile}`;
   }
 
   if (AdminState.notifications.length === 0) {
@@ -3272,6 +3549,7 @@ async function initAdmin() {
   updateNotificationBadgeCount();
   syncBellShakeState();
   renderDashboard(healthIssues);
+  runMenuSectionCountersOvershoot();
   renderAdminLogs();
   syncPcNavbarTabActive();
   setupPerBlockVisibilityObserver();
@@ -3633,46 +3911,6 @@ function runProgressChartOvershoot() {
   AdminState.chartAnimState.progress.raf = requestAnimationFrame(frame);
 }
 
-function runDashboardCountersOvershoot() {
-  const counterEls = Array.from(document.querySelectorAll('#dashboardCountersGrid .counter-value'));
-  if (!counterEls.length) return;
-  if (AdminState.chartAnimState.counters.raf) cancelAnimationFrame(AdminState.chartAnimState.counters.raf);
-
-  AdminState.chartAnimState.counters.running = true;
-  AdminState.chartAnimState.counters.played = false;
-
-  const items = counterEls.map(el => {
-    el.classList.remove('finished-pop');
-    el.textContent = '0';
-    return {
-      el,
-      target: Number(el.dataset.target) || 0
-    };
-  });
-
-  const startMs = performance.now();
-  function frame(now) {
-    const t = Math.min(1, (now - startMs) / CHART_ANIM_DURATION_MS);
-    items.forEach(({ el, target }) => {
-      const curVal = Math.max(0, Math.round(overshootSettleValue(t, target, 1.25)));
-      el.textContent = curVal;
-    });
-    if (t < 1) {
-      AdminState.chartAnimState.counters.raf = requestAnimationFrame(frame);
-    } else {
-      items.forEach(({ el, target }) => {
-        el.textContent = target;
-        el.classList.add('finished-pop');
-        setTimeout(() => el.classList.remove('finished-pop'), CHART_ANIM_DURATION_MS);
-      });
-      AdminState.chartAnimState.counters.raf = null;
-      AdminState.chartAnimState.counters.running = false;
-      AdminState.chartAnimState.counters.played = true;
-    }
-  }
-  AdminState.chartAnimState.counters.raf = requestAnimationFrame(frame);
-}
-
 function setBarChartPeriod(period) {
   AdminState.barPeriod = ['week', 'month', 'year'].includes(period) ? period : 'week';
   document.querySelectorAll('#barPeriodTabs .chart-tab-btn').forEach(btn => {
@@ -3930,10 +4168,13 @@ function renderDashboard(issues) {
     <div class="liquid-glass dash-counter-card" onclick="openSectionManager('${secFile}')">
       <div class="dash-counter-header">
         <i class="fa-solid ${obj.meta.icon} dash-counter-icon" style="color:${obj.meta.iconColor};"></i>
-        <span class="dash-counter-title">${obj.meta.title}</span>
+        <div class="dash-counter-headings">
+          <div class="dash-counter-title">${obj.meta.title}</div>
+          ${obj.meta.subtitle ? `<div class="dash-counter-sub">${obj.meta.subtitle}</div>` : ''}
+        </div>
       </div>
       <div class="dash-counter-center">
-        <div class="counter-value" id="dash-counter-${idx}" data-target="${obj.items.length}">0</div>
+        <div class="counter-value linear-smooth-num" id="dash-counter-${idx}" data-target="${obj.items.length}">0</div>
       </div>
       <div class="dash-counter-file">Tệp: Tabs/${obj.jsonFile}</div>
     </div>
@@ -4022,6 +4263,11 @@ function openSectionManager(secFile) {
 
   const secObj = AdminState.sectionsData[secFile];
   document.getElementById('mgrSectionTitle').innerHTML = `<i class="fa-solid ${secObj.meta.icon}" style="color:${secObj.meta.iconColor};"></i> ${secObj.meta.title}`;
+  const subEl = document.getElementById('mgrSectionSubtitle');
+  if (subEl) {
+    subEl.textContent = secObj.meta.subtitle || '';
+    subEl.style.display = secObj.meta.subtitle ? 'block' : 'none';
+  }
   document.getElementById('mgrSectionFile').textContent = `Dữ liệu đang chỉnh sửa: Tabs/${secObj.jsonFile}`;
 
   renderSectionItemsList();
@@ -4164,14 +4410,15 @@ function openBulkSharedEditorModal() {
 }
 
 async function saveBulkSharedChanges() {
-  const secObj = AdminState.sectionsData[AdminState.currentSecFile];
+  const secFile = AdminState.currentSecFile;
+  const secObj = AdminState.sectionsData[secFile];
   const selectedItems = secObj.items.filter(i => AdminState.selectedIds.has(i.id));
   const fieldDefs = getAllBulkEditableFields(selectedItems);
 
   const booleanEl = document.getElementById('bulk_f_isApp');
   const nextIsApp = booleanEl ? booleanEl.value === 'true' : null;
 
-  secObj.items = secObj.items.map(it => {
+  const updatedItems = secObj.items.map(it => {
     if (!AdminState.selectedIds.has(it.id)) return it;
     const updated = { ...it };
     if (nextIsApp !== null) updated.isApp = nextIsApp;
@@ -4187,32 +4434,40 @@ async function saveBulkSharedChanges() {
     return updated;
   });
 
-  await persistJsonFile(secObj.jsonFile, secObj.items);
-  addAdminLog(`Đã lưu tạm sửa hàng loạt ${selectedItems.length} mục trong ${secObj.jsonFile} (chờ đẩy server)`);
-  addNotificationItem(`Chỉnh sửa dữ liệu hàng loạt: ${selectedItems.length} mục trong ${secObj.jsonFile}`, 'info');
+  await syncSectionJsonImmediate(secFile, updatedItems);
+  addAdminLog(`Đã ghi đè ngay sửa hàng loạt ${selectedItems.length} mục vào Tabs/${secObj.jsonFile}`);
+  addNotificationItem(`Chỉnh sửa dữ liệu hàng loạt: ${selectedItems.length} mục trong Tabs/${secObj.jsonFile}`, 'info');
   closeAdminModal('bulkSharedEditorModal');
-  location.reload();
+  renderSectionItemsList();
+  updateFloatingSecActions();
 }
 
 async function deleteSingleItem(id) {
   if (!confirm('Xác nhận xóa nội dung này?')) return;
-  const secObj = AdminState.sectionsData[AdminState.currentSecFile];
-  secObj.items = secObj.items.filter(i => i.id !== id);
-  await persistJsonFile(secObj.jsonFile, secObj.items);
-  addAdminLog(`Đã xóa tạm thời 1 mục (${id}) trong ${secObj.jsonFile}`);
-  addNotificationItem(`Đã xóa 1 nội dung (${id}) trong ${secObj.jsonFile}`, 'info');
-  location.reload();
+  const secFile = AdminState.currentSecFile;
+  const secObj = AdminState.sectionsData[secFile];
+  const nextItems = secObj.items.filter(i => i.id !== id);
+  AdminState.selectedIds.delete(id);
+  await syncSectionJsonImmediate(secFile, nextItems);
+  addAdminLog(`Đã xóa ngay 1 mục (${id}) trong Tabs/${secObj.jsonFile}`);
+  addNotificationItem(`Đã xóa 1 nội dung (${id}) trong Tabs/${secObj.jsonFile}`, 'info');
+  renderSectionItemsList();
+  updateBulkDeleteBtn();
 }
 
 async function bulkDeleteSelected() {
   if (!confirm(`Xác nhận xóa ${AdminState.selectedIds.size} nội dung đã chọn?`)) return;
-  const secObj = AdminState.sectionsData[AdminState.currentSecFile];
+  const secFile = AdminState.currentSecFile;
+  const secObj = AdminState.sectionsData[secFile];
   const delCount = AdminState.selectedIds.size;
-  secObj.items = secObj.items.filter(i => !AdminState.selectedIds.has(i.id));
-  await persistJsonFile(secObj.jsonFile, secObj.items);
-  addAdminLog(`Đã xóa tạm thời hàng loạt ${delCount} mục trong ${secObj.jsonFile}`);
-  addNotificationItem(`Đã xóa hàng loạt ${delCount} nội dung trong ${secObj.jsonFile}`, 'info');
-  location.reload();
+  const nextItems = secObj.items.filter(i => !AdminState.selectedIds.has(i.id));
+  AdminState.selectedIds.clear();
+  document.getElementById('selectAllCheckbox').checked = false;
+  await syncSectionJsonImmediate(secFile, nextItems);
+  addAdminLog(`Đã xóa ngay hàng loạt ${delCount} mục trong Tabs/${secObj.jsonFile}`);
+  addNotificationItem(`Đã xóa hàng loạt ${delCount} nội dung trong Tabs/${secObj.jsonFile}`, 'info');
+  renderSectionItemsList();
+  updateBulkDeleteBtn();
 }
 
 async function pasteToField(id) {
@@ -4329,7 +4584,8 @@ function openItemEditorModal(itemId) {
 }
 
 async function saveCurrentEditedItem() {
-  const secObj = AdminState.sectionsData[AdminState.currentSecFile];
+  const secFile = AdminState.currentSecFile;
+  const secObj = AdminState.sectionsData[secFile];
   const parseLinks = document.getElementById('f_downloadLinks').value.split('\n').filter(Boolean).map(line => {
     const [name, url] = line.split('|').map(s => s.trim());
     return { name: name || 'Link tải', url: url || '#' };
@@ -4362,25 +4618,29 @@ async function saveCurrentEditedItem() {
     downloadLinks: parseLinks
   };
 
+  const nextItems = [...(secObj.items || [])];
   if (AdminState.editingItemId) {
-    const idx = secObj.items.findIndex(i => i.id === AdminState.editingItemId);
-    if (idx !== -1) secObj.items[idx] = payload;
-    addAdminLog(`Đã lưu tạm "${payload.title}" trong ${secObj.jsonFile} (chưa đẩy GitHub)`);
-    addNotificationItem(`Chỉnh sửa dữ liệu: "${payload.title}" (${secObj.jsonFile})`, 'info');
+    const idx = nextItems.findIndex(i => i.id === AdminState.editingItemId);
+    if (idx !== -1) nextItems[idx] = payload;
+    else nextItems.unshift(payload);
+    await syncSectionJsonImmediate(secFile, nextItems);
+    addAdminLog(`Đã ghi đè ngay "${payload.title}" vào Tabs/${secObj.jsonFile}`);
+    addNotificationItem(`Chỉnh sửa dữ liệu: "${payload.title}" (Tabs/${secObj.jsonFile})`, 'info');
   } else {
-    secObj.items.unshift(payload);
-    addAdminLog(`Đã thêm tạm "${payload.title}" vào ${secObj.jsonFile} (chưa đẩy GitHub)`);
-    addNotificationItem(`Thêm mới dữ liệu: "${payload.title}" (${secObj.jsonFile})`, 'info');
+    nextItems.unshift(payload);
+    await syncSectionJsonImmediate(secFile, nextItems);
+    addAdminLog(`Đã ghi ngay "${payload.title}" vào Tabs/${secObj.jsonFile}`);
+    addNotificationItem(`Thêm mới dữ liệu: "${payload.title}" (Tabs/${secObj.jsonFile})`, 'info');
   }
 
-  await persistJsonFile(secObj.jsonFile, secObj.items);
   closeAdminModal('itemEditorModal');
-  location.reload();
+  renderSectionItemsList();
+  updateFloatingSecActions();
 }
 
 function openSectionConfigModal() {
   const secFile = AdminState.currentSecFile;
-  const meta = AdminState.setup.sections[secFile];
+  const meta = getSectionMetaNormalized(AdminState.setup, secFile);
   const cardCatalog = AdminState.setup.catalogs?.cardStyles || [];
   const slideCatalog = AdminState.setup.catalogs?.slideStyles || [];
 
@@ -4444,7 +4704,7 @@ function openSectionConfigModal() {
 
 async function saveSectionConfig() {
   const secFile = AdminState.currentSecFile;
-  const meta = AdminState.setup.sections[secFile];
+  const meta = getSectionMetaNormalized(AdminState.setup, secFile);
   meta.title = document.getElementById('cfg_sec_title').value.trim();
   meta.subtitle = document.getElementById('cfg_sec_sub').value.trim();
   meta.cardStyle = Number(document.getElementById('cfg_cardStyle').value);
@@ -4453,12 +4713,13 @@ async function saveSectionConfig() {
   meta.autoplay = document.getElementById('cfg_autoplay').value === 'true';
   meta.speed = Number(document.getElementById('cfg_speed').value) || 3800;
   meta.inertialSpeed = parseFloat(document.getElementById('cfg_inertial').value) || 0.92;
+  AdminState.setup.sections[secFile] = meta;
 
   await persistJsonFile('setup.json', AdminState.setup);
   addAdminLog(`Đã lưu tạm cấu hình Card/Slide cho ${secFile} (chưa đẩy GitHub)`);
   addNotificationItem(`Dữ liệu cập nhật: Cấu hình Card/Slide cho ${secFile}`, 'info');
   closeAdminModal('secConfigModal');
-  location.reload();
+  await initAdmin();
 }
 
 function renderSetupManager() {
@@ -4468,7 +4729,7 @@ function renderSetupManager() {
   const hero = AdminState.setup.slideHero || {};
 
   document.getElementById('setupFormContainer').innerHTML = `
-    ${createAutoExpandField('set_slots', 'Thứ tự hiển thị các Section (Trường "slotsection", mỗi file HTML 1 dòng):', 'Ví dụ:\nsec_apps.html\nsec_games.html\nsec_news.html', (AdminState.setup.slotsection || []).join('\n'), 4)}
+    ${createAutoExpandField('set_slots', 'Thứ tự hiển thị các Section (Trường "slotsection", mỗi file HTML 1 dòng):', 'Ví dụ:\nsec_apps.html\nsec_games.html\nsec_Appapk.html', (AdminState.setup.slotsection || []).join('\n'), 4)}
 
     <div class="field-group">
       <div class="field-label-row">
@@ -4514,7 +4775,8 @@ async function saveGlobalSetupConfig() {
   await persistJsonFile('setup.json', AdminState.setup);
   addAdminLog('Đã lưu tạm cấu hình toàn cục Tabs/setup.json (chưa đẩy GitHub)');
   addNotificationItem('Dữ liệu cập nhật: Cấu hình toàn cục Tabs/setup.json', 'info');
-  location.reload();
+  await initAdmin();
+  renderSetupManager();
 }
 
 initAdmin();
