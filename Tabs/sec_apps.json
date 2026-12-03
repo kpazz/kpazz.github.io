@@ -365,6 +365,50 @@
     ]
   },
   {
+    "id": "app_09",
+    "isApp": true,
+    "title": "GoodNotes 6 Unlimited",
+    "description": "Sổ tay kỹ thuật số viết tay mượt mà cho iPad và iPhone mở khóa toàn bộ...",
+    "icon": "https://placehold.co/120x120/eab308/ffffff?text=GN",
+    "banner": "https://placehold.co/640x320/ca8a04/ffffff?text=GoodNotes+6",
+    "date": "2026-08-05",
+    "author": "Time Base",
+    "category": "Học tập",
+    "fileType": "IPA",
+    "fileSize": "260 MB",
+    "version": "6.4.8",
+    "changelog": "Mở khóa không giới hạn số lượng sổ tay và mẫu giấy.",
+    "youtubeId": "",
+    "screenshots": [
+      "https://placehold.co/320x560/422006/fde047?text=Notes+UI"
+    ],
+    "content": "Công cụ ghi chú hoàn hảo cho sinh viên và dân văn phòng.",
+    "systemReq": "iOS / iPadOS 15.0 trở lên.",
+    "rating": 4.9,
+    "downloadLinks": [
+      {
+        "name": "Link 1 - VIP",
+        "url": "#1"
+      },
+      {
+        "name": "Link 2 - Drive",
+        "url": "#2"
+      },
+      {
+        "name": "Link 3 - Mega",
+        "url": "#3"
+      },
+      {
+        "name": "Link 4 - MediaFire",
+        "url": "#4"
+      },
+      {
+        "name": "Link 5 - OneDrive",
+        "url": "#5"
+      }
+    ]
+  },
+  {
     "id": "app_10",
     "isApp": true,
     "title": "Dopamine Jailbreak 2.2",
