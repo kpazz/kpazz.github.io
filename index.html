@@ -80,7 +80,10 @@ input, textarea, select {
 /* Nền trang Liquid Glass đa lớp chuyển đổi 4s mượt mà & hiển thị xuyên suốt vùng trên/dưới */
 .page-bg-layer {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: calc(-1 * env(safe-area-inset-bottom, 48px));
   z-index: -2;
   background: var(--bg-page);
   transition: background var(--theme-speed) ease, opacity var(--theme-speed) ease;
@@ -351,7 +354,7 @@ input, textarea, select {
    ========================================================================== */
 .main-wrapper {
   padding-top: 76px;
-  padding-bottom: 40px;
+  padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px));
   margin: 0 auto;
 }
 
@@ -1198,7 +1201,7 @@ html.dark .detail-top-bar.scrolled-header #detailShareBtn i {
   background: var(--glass-bg-strong);
 }
 
-/* Banner sát top & 2 lề, blur đáy đúng 1/3 banner từ dưới lên, đồng màu nền popup ở chế độ sáng */
+/* Banner sát top & 2 lề, hòa mịn vào nền không vạch chia */
 .detail-banner-wrap {
   position: relative;
   width: 100%;
