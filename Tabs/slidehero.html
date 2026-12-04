@@ -1,831 +1,156 @@
-<style id="slidehero-style">
-  .slidehero-root {
-    width: 100%;
-    background: transparent;
-    padding: 0;
-    margin: 0;
-  }
-  .slidehero-header {
-    padding: 0 14px 10px;
-  }
-  @media (min-width: 960px) {
-    .slidehero-header {
-      padding: 0 28px 12px;
+<section id="kpSlideHeroSection" class="kp-hero-wrapper">
+  <style>
+    #kpSlideHeroSection {
+      position: relative;
+      width: 100%;
+      border-radius: 26px;
+      overflow: hidden;
     }
-  }
-  .slidehero-heading {
-    margin: 0;
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: -0.2px;
-    color: var(--text-main);
-  }
-  .slidehero-subtitle {
-    margin: 3px 0 0;
-    font-size: 13px;
-    color: var(--text-sub);
-  }
-  .slidehero-track {
-    display: flex;
-    gap: 14px;
-    overflow-x: auto;
-    margin-left: 12px;
-    padding: 4px 14px 10px 0;
-    scroll-snap-type: x proximity;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-    perspective: 1200px;
-    transform-style: preserve-3d;
-  }
-  @media (min-width: 960px) {
-    .slidehero-track {
-      margin-left: 28px;
-      padding: 6px 28px 12px 0;
+    .kp-hero-track {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 4px 2px;
     }
-  }
-  .slidehero-track::-webkit-scrollbar {
-    display: none;
-    width: 0;
-    height: 0;
-  }
-  .slidehero-card {
-    position: relative;
-    min-width: min(268px, 72vw);
-    max-width: 300px;
-    flex-shrink: 0;
-    scroll-snap-align: start;
-    border-radius: 18px;
-    overflow: hidden;
-    cursor: pointer;
-    border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-shadow);
-    background: var(--glass-bg-strong);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, filter 0.35s ease, box-shadow 0.35s ease, border-radius 0.35s ease;
-  }
-  .slidehero-card:first-child {
-    margin-left: 14px;
-  }
-  @media (min-width: 960px) {
-    .slidehero-card:first-child {
-      margin-left: 28px;
+    .kp-hero-track::-webkit-scrollbar { display: none; }
+    .kp-hero-track.dir-vertical {
+      flex-direction: column;
+      max-height: 280px;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
     }
-  }
-  .slidehero-card:hover {
-    transform: translateY(-3px);
-  }
-  .slidehero-card-img {
-    width: 100%;
-    height: 168px;
-    object-fit: cover;
-    display: block;
-    flex-shrink: 0;
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .slidehero-card-content {
-    position: relative;
-    padding: 12px 14px;
-    min-width: 0;
-    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .slidehero-card-title {
-    font-weight: 800;
-    font-size: 14.5px;
-    margin-bottom: 4px;
-    color: var(--text-main);
-  }
-  .slidehero-card-desc {
-    font-size: 12.5px;
-    color: var(--text-sub);
-    margin-bottom: 6px;
-  }
-  .slidehero-extra-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 8px;
-    margin-right: 6px;
-    margin-bottom: 6px;
-    background: var(--card-highlight-1);
-    color: var(--accent);
-  }
-  .slidehero-card-action {
-    margin-top: 8px;
-    width: 100%;
-    padding: 7px 11px;
-    font-size: 12px;
-  }
-
-  /* =====================================================================
-     40 KIỂU CARD STYLE (1 -> 40)
-     ===================================================================== */
-  /* 1. Card Kính Chuẩn App Store */
-  .slidehero-root[data-card-style="1"] .slidehero-card { border-radius: 18px; }
-
-  /* 2. Card Banner Phủ Mờ Toàn Phần */
-  .slidehero-root[data-card-style="2"] .slidehero-card { min-height: 228px; }
-  .slidehero-root[data-card-style="2"] .slidehero-card-img { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .slidehero-root[data-card-style="2"] .slidehero-card-content {
-    position: relative; z-index: 2; margin-top: 102px;
-    background: var(--glass-bg-strong); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border-top: 1px solid var(--glass-border);
-  }
-
-  /* 3. Card Ngang Danh Sách Gọn */
-  .slidehero-root[data-card-style="3"] .slidehero-card { display: flex; align-items: center; gap: 12px; padding: 10px 12px; min-width: min(336px, 88vw); }
-  .slidehero-root[data-card-style="3"] .slidehero-card-img { width: 78px; height: 78px; border-radius: 14px; }
-  .slidehero-root[data-card-style="3"] .slidehero-card-content { padding: 0; flex: 1; }
-
-  /* 4. Card Vuông Tối Giản (Minimal Tile) */
-  .slidehero-root[data-card-style="4"] .slidehero-card { min-width: 215px; max-width: 235px; text-align: center; background: var(--glass-bg); }
-  .slidehero-root[data-card-style="4"] .slidehero-card-img { width: 88px; height: 88px; margin: 16px auto 4px; border-radius: 20px; }
-
-  /* 5. Card Tin Tức Tạp Chí */
-  .slidehero-root[data-card-style="5"] .slidehero-card { display: flex; align-items: stretch; min-width: min(356px, 90vw); max-width: 410px; }
-  .slidehero-root[data-card-style="5"] .slidehero-card-img { width: 148px; height: auto; min-height: 128px; aspect-ratio: 16 / 9; }
-  .slidehero-root[data-card-style="5"] .slidehero-card-content { flex: 1; }
-
-  /* 6. Card Nổi Bật Viền Neon */
-  .slidehero-root[data-card-style="6"] .slidehero-card {
-    border: 1.5px solid var(--accent);
-    box-shadow: 0 0 18px var(--accent-glow), var(--glass-shadow);
-  }
-
-  /* 7. Card Hai Tầng Thông Tin */
-  .slidehero-root[data-card-style="7"] .slidehero-card-content {
-    background: var(--glass-bg);
-    border-top: 1px solid var(--glass-border);
-    padding-top: 10px; padding-bottom: 10px;
-  }
-
-  /* 8. Card Góc Nghiêng Hiện Đại */
-  .slidehero-root[data-card-style="8"] .slidehero-card-img { clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%); }
-  .slidehero-root[data-card-style="8"] .slidehero-card-content { margin-top: -8px; }
-
-  /* 9. Card Dọc Poster Phim/Game (3:4) */
-  .slidehero-root[data-card-style="9"] .slidehero-card { min-width: 224px; max-width: 244px; }
-  .slidehero-root[data-card-style="9"] .slidehero-card-img { height: 298px; }
-
-  /* 10. Card Thanh Ngang Siêu Mỏng (68px) */
-  .slidehero-root[data-card-style="10"] .slidehero-card { display: flex; align-items: center; gap: 10px; min-height: 68px; padding: 8px 12px; min-width: min(330px, 86vw); }
-  .slidehero-root[data-card-style="10"] .slidehero-card-img { width: 52px; height: 52px; border-radius: 12px; }
-  .slidehero-root[data-card-style="10"] .slidehero-card-content { padding: 0; flex: 1; }
-  .slidehero-root[data-card-style="10"] .slidehero-card-desc { display: none; }
-
-  /* 11. Card Kính Trong Suốt Không Viền */
-  .slidehero-root[data-card-style="11"] .slidehero-card {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: transparent;
-    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-    box-shadow: none;
-  }
-
-  /* 12. Card Huy Hiệu Thời Gian Nổi */
-  .slidehero-root[data-card-style="12"] .slidehero-card .time-badge {
-    position: absolute; top: 10px; right: 10px; z-index: 3;
-    background: var(--glass-bg-strong); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
-  }
-
-  /* 13. Card Tóm Tắt Kỹ Thuật */
-  .slidehero-root[data-card-style="13"] .slidehero-extra-tag { background: var(--card-highlight-2); color: #10b981; }
-
-  /* 14. Card Banner Cánh Cung */
-  .slidehero-root[data-card-style="14"] .slidehero-card-img { border-bottom-left-radius: 32px; border-bottom-right-radius: 32px; }
-
-  /* 15. Card Đảo Ngược (Icon Trên Đỉnh) */
-  .slidehero-root[data-card-style="15"] .slidehero-card { display: flex; flex-direction: column-reverse; }
-
-  /* 16. Card Khung Đôi (Split Glass) */
-  .slidehero-root[data-card-style="16"] .slidehero-card { display: flex; align-items: stretch; min-width: min(354px, 90vw); max-width: 410px; }
-  .slidehero-root[data-card-style="16"] .slidehero-card-img { width: 136px; height: auto; min-height: 132px; }
-  .slidehero-root[data-card-style="16"] .slidehero-card-content { flex: 1; background: var(--glass-bg-strong); border-left: 1px solid var(--glass-border); }
-
-  /* 17. Card Nút Tải Tràn Đáy */
-  .slidehero-root[data-card-style="17"] .slidehero-card { display: flex; flex-direction: column; }
-  .slidehero-root[data-card-style="17"] .slidehero-card-content { flex: 1; padding-bottom: 0; display: flex; flex-direction: column; }
-  .slidehero-root[data-card-style="17"] .slidehero-card-action { margin-top: auto; border-radius: 0; padding: 9px 12px; }
-
-  /* 18. Card Thẻ Bài Bo Tròn Lớn (28px) */
-  .slidehero-root[data-card-style="18"] .slidehero-card { border-radius: 28px; box-shadow: 0 16px 34px rgba(15, 23, 42, 0.24); }
-
-  /* 19. Card Dạng Hộp Công Cụ */
-  .slidehero-root[data-card-style="19"] .slidehero-card-catbar {
-    padding: 6px 14px; font-size: 11px; font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase;
-    color: var(--accent); background: var(--card-highlight-1); border-bottom: 1px solid var(--glass-border);
-  }
-
-  /* 20. Card Spotlight Hero Lớn */
-  .slidehero-root[data-card-style="20"] .slidehero-card { min-width: min(364px, 90vw); max-width: 420px; }
-  .slidehero-root[data-card-style="20"] .slidehero-card-img { height: 198px; }
-
-  /* 21. Card Lưới Nhỏ Gọn 2 Cột */
-  .slidehero-root[data-card-style="21"] .slidehero-card { min-width: 185px; max-width: 215px; }
-  .slidehero-root[data-card-style="21"] .slidehero-card-img { height: 120px; }
-
-  /* 22. Card Viền Kính Kép (Double Border) */
-  .slidehero-root[data-card-style="22"] .slidehero-card { outline: 2px solid var(--glass-border); outline-offset: -5px; }
-
-  /* 23. Card Nhãn Góc Trái */
-  .slidehero-root[data-card-style="23"] .slidehero-card .time-badge {
-    position: absolute; top: 10px; left: 10px; z-index: 3;
-    background: var(--glass-bg-strong); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  }
-
-  /* 24. Card Tương Phản Cao (High Contrast) */
-  .slidehero-root[data-card-style="24"] .slidehero-card { background: var(--glass-input); border-color: var(--accent); }
-
-  /* 25. Card Preview Ngang Rộng (21:9) */
-  .slidehero-root[data-card-style="25"] .slidehero-card { min-width: min(350px, 88vw); max-width: 400px; }
-  .slidehero-root[data-card-style="25"] .slidehero-card-img { aspect-ratio: 21 / 9; height: auto; }
-
-  /* 26. Card Kèm Thanh Đánh Giá Sao */
-  .slidehero-root[data-card-style="26"] .slidehero-extra-tag { background: rgba(245, 158, 11, 0.16); color: #f59e0b; }
-
-  /* 27. Card Bo Góc Bất Đối Xứng */
-  .slidehero-root[data-card-style="27"] .slidehero-card { border-radius: 28px 8px 28px 8px; }
-
-  /* 28. Card Nền Gradient Mờ */
-  .slidehero-root[data-card-style="28"] .slidehero-card {
-    background: linear-gradient(145deg, var(--card-highlight-1), var(--glass-bg-strong), var(--card-highlight-2));
-  }
-
-  /* 29. Card Tối Giản Chỉ Chữ & Icon */
-  .slidehero-root[data-card-style="29"] .slidehero-card { display: flex; align-items: center; gap: 12px; padding: 12px; min-width: min(320px, 84vw); }
-  .slidehero-root[data-card-style="29"] .slidehero-card-img { width: 58px; height: 58px; border-radius: 14px; }
-  .slidehero-root[data-card-style="29"] .slidehero-card-content { padding: 0; flex: 1; }
-
-  /* 30. Card Dạng Thẻ Ghi Chú */
-  .slidehero-root[data-card-style="30"] .slidehero-card { border-left: 4px solid #f59e0b; border-radius: 14px; }
-
-  /* 31. Card Căn Giữa Toàn Bộ */
-  .slidehero-root[data-card-style="31"] .slidehero-card { text-align: center; }
-  .slidehero-root[data-card-style="31"] .slidehero-card-content { display: flex; flex-direction: column; align-items: center; }
-
-  /* 32. Card Hiệu Ứng Nổi 3D */
-  .slidehero-root[data-card-style="32"] .slidehero-card {
-    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.25), 0 6px 14px var(--accent-glow);
-  }
-
-  /* 33. Card Banner Thu Nhỏ Góc Phải */
-  .slidehero-root[data-card-style="33"] .slidehero-card { display: flex; flex-direction: row-reverse; align-items: center; min-width: min(344px, 88vw); }
-  .slidehero-root[data-card-style="33"] .slidehero-card-img { width: 108px; height: 108px; margin: 12px; border-radius: 16px; }
-  .slidehero-root[data-card-style="33"] .slidehero-card-content { flex: 1; }
-
-  /* 34. Card Dải Ruy Băng Mới */
-  .slidehero-root[data-card-style="34"] .slidehero-card .time-badge {
-    position: absolute; top: 12px; left: -4px; z-index: 3; border-radius: 0 10px 10px 0;
-    background: linear-gradient(90deg, #007aff, #38bdf8); color: #fff;
-  }
-
-  /* 35. Card Kính Mờ Sương (Frosted) */
-  .slidehero-root[data-card-style="35"] .slidehero-card {
-    backdrop-filter: blur(28px) saturate(210%); -webkit-backdrop-filter: blur(28px) saturate(210%);
-    background: var(--glass-bg);
-  }
-
-  /* 36. Card Tích Hợp Phiên Bản */
-  .slidehero-root[data-card-style="36"] .slidehero-extra-tag { background: rgba(16, 185, 129, 0.16); color: #10b981; }
-
-  /* 37. Card Khung Vuông Tỉ Lệ 1:1 */
-  .slidehero-root[data-card-style="37"] .slidehero-card { width: 250px; min-width: 250px; max-width: 250px; height: 250px; display: flex; flex-direction: column; }
-  .slidehero-root[data-card-style="37"] .slidehero-card-img { height: 132px; }
-  .slidehero-root[data-card-style="37"] .slidehero-card-content { flex: 1; padding: 10px 12px; }
-
-  /* 38. Card Thanh Tiêu Đề Nổi */
-  .slidehero-root[data-card-style="38"] .slidehero-card-title {
-    position: absolute; top: 126px; left: 10px; right: 10px; z-index: 3; margin: 0;
-    padding: 5px 10px; border-radius: 10px; background: var(--glass-bg-strong);
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  }
-  .slidehero-root[data-card-style="38"] .slidehero-card-content { padding-top: 18px; }
-
-  /* 39. Card Chuyên Biệt Bài Viết */
-  .slidehero-root[data-card-style="39"] .slidehero-card-action { background: var(--card-highlight-1); color: var(--accent); border: 1px solid var(--glass-border); }
-
-  /* 40. Card Siêu Cấp KPazz Signature */
-  .slidehero-root[data-card-style="40"] .slidehero-card {
-    border-radius: 24px; border: 1.5px solid var(--glass-border);
-    background: linear-gradient(160deg, var(--glass-bg-strong), var(--card-highlight-1));
-    box-shadow: 0 14px 32px rgba(0, 122, 255, 0.16), var(--glass-shadow);
-  }
-
-  /* =====================================================================
-     20 KIỂU SLIDE STYLE (1 -> 20)
-     ===================================================================== */
-  /* 2. Card Stack */
-  .slidehero-root[data-slide-style="2"] .slidehero-card { margin-left: -20px; }
-  .slidehero-root[data-slide-style="2"] .slidehero-card:first-child { margin-left: 14px; }
-  @media (min-width: 960px) { .slidehero-root[data-slide-style="2"] .slidehero-card:first-child { margin-left: 28px; } }
-
-  /* 4 & 14. Vertical Lift & Vertical Deck */
-  .slidehero-root[data-slide-style="4"] .slidehero-track,
-  .slidehero-root[data-slide-style="14"] .slidehero-track {
-    flex-direction: column; overflow-x: visible; overflow-y: auto; max-height: 460px;
-    margin-left: 0; padding: 4px 14px 10px 14px; scroll-snap-type: none;
-  }
-  @media (min-width: 960px) {
-    .slidehero-root[data-slide-style="4"] .slidehero-track,
-    .slidehero-root[data-slide-style="14"] .slidehero-track { padding: 6px 28px 12px 28px; }
-  }
-  .slidehero-root[data-slide-style="4"] .slidehero-card,
-  .slidehero-root[data-slide-style="14"] .slidehero-card { min-width: 0; max-width: none; width: 100%; }
-  .slidehero-root[data-slide-style="4"] .slidehero-card:first-child,
-  .slidehero-root[data-slide-style="14"] .slidehero-card:first-child { margin-left: 0; }
-
-  /* 5, 12, 15. Center Zoom, Magnetic Snap, Glass Lens */
-  .slidehero-root[data-slide-style="5"] .slidehero-track,
-  .slidehero-root[data-slide-style="12"] .slidehero-track,
-  .slidehero-root[data-slide-style="15"] .slidehero-track { scroll-snap-type: x mandatory; }
-  .slidehero-root[data-slide-style="5"] .slidehero-card,
-  .slidehero-root[data-slide-style="12"] .slidehero-card,
-  .slidehero-root[data-slide-style="15"] .slidehero-card { scroll-snap-align: center; }
-
-  /* 7. Elastic Bounce */
-  .slidehero-root[data-slide-style="7"] .slidehero-track { gap: 20px; }
-
-  /* 11, 16, 19. Staggered Cascade, Wave Motion, Bubble Float */
-  .slidehero-root[data-slide-style="11"] .slidehero-track,
-  .slidehero-root[data-slide-style="16"] .slidehero-track,
-  .slidehero-root[data-slide-style="19"] .slidehero-track { padding-top: 14px; padding-bottom: 18px; }
-
-  /* 17. Dual Track */
-  .slidehero-root[data-slide-style="17"] .slidehero-track {
-    display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto);
-    grid-auto-columns: min(260px, 70vw); margin-left: 0; padding-left: 14px;
-  }
-  @media (min-width: 960px) { .slidehero-root[data-slide-style="17"] .slidehero-track { padding-left: 28px; } }
-  .slidehero-root[data-slide-style="17"] .slidehero-card:first-child { margin-left: 0; }
-
-  /* 18. Shutter Slide */
-  .slidehero-root[data-slide-style="18"] .slidehero-card { border-radius: 6px; }
-</style>
-
-<section id="slidehero-section" class="slidehero-root">
-  <div id="slidehero-header" class="slidehero-header">
-    <h2 id="slidehero-title" class="slidehero-heading"><i class="fa-solid fa-fire" style="color:#f97316; margin-right:6px;"></i>Nội dung mới cập nhật</h2>
-    <p id="slidehero-subtitle" class="slidehero-subtitle">Hôm nay mới cập nhật những gì?</p>
-  </div>
-  <div id="slidehero-track" class="slidehero-track"></div>
-</section>
-
-<script id="slidehero-script">
-  window.renderSlideHero = async function initSlideHero() {
-    const section = document.getElementById("slidehero-section");
-    const track = document.getElementById("slidehero-track");
-    if (!section || !track) return;
-
-    if (window.__slideHeroAutoplayTimer) {
-      clearInterval(window.__slideHeroAutoplayTimer);
-      window.__slideHeroAutoplayTimer = null;
+    .kp-hero-card {
+      position: relative;
+      min-width: 100%;
+      height: 245px;
+      border-radius: 24px;
+      overflow: hidden;
+      scroll-snap-align: start;
+      cursor: pointer;
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      flex-shrink: 0;
+      transition: transform 0.35s ease;
     }
-    if (window.__slideHeroInertiaRaf) {
-      cancelAnimationFrame(window.__slideHeroInertiaRaf);
-      window.__slideHeroInertiaRaf = null;
+    @media (min-width: 768px) {
+      .kp-hero-card { min-width: calc(50% - 7px); height: 265px; }
     }
-
-    const store = window.KPazzStore || {};
-    let setup = store.setup;
-    if (!setup || !Object.keys(setup).length) {
-      const localSetup = localStorage.getItem("kp_override_setup");
-      if (localSetup) {
-        try { setup = JSON.parse(localSetup); } catch (e) {}
-      }
-      if (!setup || !Object.keys(setup).length) {
-        try {
-          const r = await fetch("Tabs/setup.json");
-          if (r.ok) setup = await r.json();
-        } catch (e) {}
-      }
+    .kp-hero-card img.hero-bg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
-    setup = setup || {};
-
-    const heroCfg = setup.slideHero || setup.slidehero || {};
-    const cardStyleId = Math.min(40, Math.max(1, Number(heroCfg.cardStyle ?? 1) || 1));
-    const slideStyleId = Math.min(20, Math.max(1, Number(heroCfg.slideStyle ?? 1) || 1));
-    const direction = String(heroCfg.direction || "left").toLowerCase() === "right" ? "right" : "left";
-    const autoplay = heroCfg.autoplay !== false;
-    const rawLoop = heroCfg.loop !== undefined ? heroCfg.loop : setup.loop;
-    const loop = rawLoop === undefined ? true : Boolean(rawLoop);
-    const speed = Math.max(1200, Number(heroCfg.speed) || 4000);
-    const rawInertia = Number(heroCfg.inertialSpeed);
-    const inertialSpeed = Number.isFinite(rawInertia) ? Math.min(0.985, Math.max(0.5, rawInertia)) : 0.92;
-    const maxItems = Math.max(1, Number(heroCfg.maxItems) || 6);
-
-    section.dataset.cardStyle = String(cardStyleId);
-    section.dataset.slideStyle = String(slideStyleId);
-    section.dataset.loop = String(loop);
-
-    const jsonNames = new Set();
-    const addJsonCandidate = (name) => {
-      if (!name || typeof name !== "string") return;
-      const base = name.split("/").pop().replace(/\.html$/i, ".json");
-      if (!base.toLowerCase().endsWith(".json")) return;
-      const lower = base.toLowerCase();
-      if (lower === "setup.json" || lower === "card_ads.json" || lower === "card_rec.json") return;
-      jsonNames.add(base);
-    };
-
-    if (Array.isArray(setup.slotsection)) setup.slotsection.forEach(addJsonCandidate);
-    if (setup.sections && typeof setup.sections === "object") Object.keys(setup.sections).forEach(addJsonCandidate);
-    if (Array.isArray(setup.jsonFiles)) setup.jsonFiles.forEach(addJsonCandidate);
-    if (Array.isArray(setup.files)) setup.files.forEach(addJsonCandidate);
-    if (store.sectionsData && typeof store.sectionsData === "object") Object.keys(store.sectionsData).forEach(addJsonCandidate);
-
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i);
-      if (k && k.startsWith("kp_override_") && k !== "kp_override_setup") {
-        addJsonCandidate(k.replace("kp_override_", ""));
-      }
+    .kp-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(2, 6, 23, 0.88) 0%, rgba(2, 6, 23, 0.25) 55%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px;
+      color: #fff;
     }
+    .kp-hero-card.style-2 .kp-hero-overlay {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(14px);
+      top: auto;
+      height: 46%;
+    }
+    .kp-hero-card.style-3 .hero-app-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .kp-hero-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .kp-hero-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.45);
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+    .kp-hero-dot.active {
+      width: 22px;
+      background: var(--accent);
+    }
+  </style>
 
-    let rawList = [];
-    for (const fileName of jsonNames) {
-      const overrideVal = localStorage.getItem("kp_override_" + fileName);
-      if (overrideVal) {
-        try {
-          const parsed = JSON.parse(overrideVal);
-          if (Array.isArray(parsed)) {
-            rawList.push(...parsed);
-            continue;
-          }
-        } catch (e) {}
+  <div class="kp-hero-track" id="kpHeroTrack"></div>
+  <div class="kp-hero-dots" id="kpHeroDots"></div>
+
+  <script>
+    (function initHeroModule() {
+      const cfg = (KPazzApp.setup && KPazzApp.setup.heroConfig) || {};
+      const maxItems = cfg.maxItems || 6;
+      const latest6 = [...KPazzApp.allItems]
+        .sort((a, b) => new Date(b.date) - new Date(a.date))
+        .slice(0, maxItems);
+
+      const track = document.getElementById('kpHeroTrack');
+      const dots = document.getElementById('kpHeroDots');
+      if (!track || !latest6.length) return;
+
+      if (cfg.direction === 'up' || cfg.direction === 'down') {
+        track.classList.add('dir-vertical');
       }
 
-      const secKeyHtml = fileName.replace(/\.json$/i, ".html");
-      if (store.sectionsData && Array.isArray(store.sectionsData[secKeyHtml]?.items) && store.sectionsData[secKeyHtml].items.length) {
-        rawList.push(...store.sectionsData[secKeyHtml].items);
-        continue;
-      }
+      const cardStyleClass = 'style-' + (cfg.cardStyle || 3);
 
-      try {
-        const res = await fetch(`Tabs/${fileName}`);
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data)) rawList.push(...data);
-          else if (Array.isArray(data?.items)) rawList.push(...data.items);
-        }
-      } catch (e) {}
-    }
+      track.innerHTML = latest6.map((item, idx) => `
+        <article class="kp-hero-card ${cardStyleClass}" data-idx="${idx}" onclick="KPazzApp.openItemById('${item.id}')">
+          <img src="${item.banner || item.icon}" alt="${item.title}" class="hero-bg" />
+          <div class="kp-hero-overlay">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="time-badge" style="background:rgba(56,189,248,0.28); color:#fff;">
+                <i class="fa-solid fa-bolt"></i> ${KPazzApp.formatRelativeDate(item.date)}
+              </span>
+              <span style="font-size:11px; background:rgba(255,255,255,0.2); padding:3px 9px; border-radius:99px;">
+                ${item.category || 'Nổi bật'}
+              </span>
+            </div>
+            <div class="hero-app-row" style="display:flex; align-items:center; gap:12px;">
+              <img src="${item.icon}" alt="" style="width:48px; height:48px; border-radius:13px; object-fit:cover; border:1px solid rgba(255,255,255,0.4); flex-shrink:0;" />
+              <div style="min-width:0; flex:1;">
+                <h3 class="clamp-2" style="margin:0 0 3px 0; font-size:16.5px; font-weight:800; line-height:1.25;">${item.title}</h3>
+                <p class="clamp-2" style="margin:0; font-size:12.5px; opacity:0.86; line-height:1.35;">${item.description}</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join('');
 
-    if (!rawList.length && Array.isArray(store.allItems) && store.allItems.length) {
-      rawList = store.allItems;
-    }
+      dots.innerHTML = latest6.map((_, i) => `<span class="kp-hero-dot ${i === 0 ? 'active' : ''}"></span>`).join('');
 
-    const parseTime = (item) => {
-      const rawDate = item?.updatedAt || item?.date || item?.createdAt || "";
-      const ts = Date.parse(rawDate);
-      return Number.isNaN(ts) ? 0 : ts;
-    };
-
-    let cards = [...rawList]
-      .sort((a, b) => parseTime(b) - parseTime(a))
-      .slice(0, maxItems)
-      .map((it) => ({
-        id: it.id || it.itemId || "",
-        title: it.title || "KPazz Featured",
-        description: it.description || "",
-        image: it.banner || it.image || it.icon || "CydiaIcon.png",
-        icon: it.icon || it.image || "CydiaIcon.png",
-        date: it.updatedAt || it.date || it.createdAt || new Date().toISOString(),
-        category: it.category || "Nổi bật",
-        fileType: it.fileType || (it.isApp ? "IPA" : "Bài viết"),
-        fileSize: it.fileSize || "",
-        author: it.author || "",
-        rating: it.rating || "",
-        version: it.version || ""
-      }));
-
-    if (!cards.length) {
-      cards.push({
-        id: "",
-        title: "KPazz Store Featured",
-        description: "Khám phá kho ứng dụng, tweak và mẹo công nghệ mới nhất.",
-        image: "CydiaIcon.png",
-        icon: "CydiaIcon.png",
-        date: new Date().toISOString()
-      });
-    }
-
-    if (direction === "right") {
-      cards = [...cards].reverse();
-    }
-
-    const isSquareOrTile = cardStyleId === 4 || cardStyleId === 21 || cardStyleId === 37;
-    const isMinimalNoImgText = cardStyleId === 29;
-
-    track.innerHTML = "";
-    cards.forEach((card, idx) => {
-      const targetId = String(card.id || "");
-      const imgSrc = isSquareOrTile || isMinimalNoImgText ? (card.icon || card.image) : (card.image || card.icon);
-      const dateLabel = typeof window.formatRelativeDateLabel === "function"
-        ? window.formatRelativeDateLabel(card.date)
-        : (card.date || "Hôm nay");
-
-      const article = document.createElement("article");
-      article.id = "slidehero-card-" + idx;
-      article.className = "slidehero-card";
-      if (targetId) article.dataset.itemId = targetId;
-
-      if (targetId && typeof window.openItemDetail === "function") {
-        article.addEventListener("click", () => window.openItemDetail(targetId));
-      }
-
-      if (cardStyleId === 19) {
-        const catBar = document.createElement("div");
-        catBar.className = "slidehero-card-catbar clamp-1";
-        catBar.textContent = card.category || "Tiện ích";
-        article.appendChild(catBar);
-      }
-
-      const img = document.createElement("img");
-      img.id = "slidehero-img-" + idx;
-      img.className = "slidehero-card-img";
-      img.src = imgSrc;
-      img.alt = card.title;
-      img.onerror = function () {
-        this.onerror = null;
-        this.src = "https://placehold.co/600x320/007aff/ffffff?text=KPazz+Hero";
+      let currentIdx = 0;
+      const updateDots = (i) => {
+        dots.querySelectorAll('.kp-hero-dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
       };
 
-      const content = document.createElement("div");
-      content.id = "slidehero-content-" + idx;
-      content.className = "slidehero-card-content";
-
-      const titleEl = document.createElement("div");
-      titleEl.className = "slidehero-card-title clamp-1";
-      titleEl.textContent = card.title;
-
-      const descEl = document.createElement("div");
-      descEl.className = "slidehero-card-desc clamp-2";
-      descEl.textContent = card.description;
-
-      content.appendChild(titleEl);
-      content.appendChild(descEl);
-
-      if (cardStyleId === 13) {
-        const t13 = document.createElement("span");
-        t13.className = "slidehero-extra-tag";
-        t13.textContent = [card.fileType, card.fileSize].filter(Boolean).join(" • ") || "IPA";
-        content.appendChild(t13);
-      } else if (cardStyleId === 26) {
-        const t26 = document.createElement("span");
-        t26.className = "slidehero-extra-tag";
-        t26.textContent = [card.rating ? `${card.rating} ★` : "4.9 ★", card.author].filter(Boolean).join(" • ");
-        content.appendChild(t26);
-      } else if (cardStyleId === 36) {
-        const t36 = document.createElement("span");
-        t36.className = "slidehero-extra-tag";
-        t36.textContent = card.version ? `v${card.version}` : "Latest";
-        content.appendChild(t36);
-      }
-
-      const badgeEl = document.createElement("span");
-      badgeEl.className = "time-badge";
-      badgeEl.innerHTML = `<i class="fa-regular fa-clock"></i> ${dateLabel}`;
-      content.appendChild(badgeEl);
-
-      if (cardStyleId === 17 && targetId && typeof window.openDownloadPopup === "function") {
-        const dlBtn = document.createElement("button");
-        dlBtn.type = "button";
-        dlBtn.className = "btn-kp btn-primary slidehero-card-action";
-        dlBtn.innerHTML = `<i class="fa-solid fa-download"></i> Tải xuống`;
-        dlBtn.addEventListener("click", (ev) => {
-          ev.stopPropagation();
-          window.openDownloadPopup(targetId, ev);
-        });
-        content.appendChild(dlBtn);
-      } else if (cardStyleId === 39) {
-        const readBtn = document.createElement("button");
-        readBtn.type = "button";
-        readBtn.className = "btn-kp slidehero-card-action";
-        readBtn.innerHTML = `<i class="fa-solid fa-eye"></i> Đọc ngay`;
-        content.appendChild(readBtn);
-      }
-
-      article.appendChild(img);
-      article.appendChild(content);
-      track.appendChild(article);
-    });
-
-    const isVerticalSlide = slideStyleId === 4 || slideStyleId === 14;
-
-    const applySlideStyleMotion = (vel = 0) => {
-      const cardEls = Array.from(track.querySelectorAll(".slidehero-card"));
-      if (!cardEls.length) return;
-
-      const trackRect = track.getBoundingClientRect();
-      const trackCenter = isVerticalSlide
-        ? (trackRect.top + trackRect.height / 2)
-        : (trackRect.left + trackRect.width / 2);
-      const halfSpan = Math.max(120, (isVerticalSlide ? trackRect.height : trackRect.width) / 2);
-
-      cardEls.forEach((el, i) => {
-        const rect = el.getBoundingClientRect();
-        const center = isVerticalSlide
-          ? (rect.top + rect.height / 2)
-          : (rect.left + rect.width / 2);
-        const norm = Math.max(-1, Math.min(1, (center - trackCenter) / halfSpan));
-        const absN = Math.abs(norm);
-
-        let tx = 0;
-        let ty = 0;
-        let scale = 1;
-        let rotY = 0;
-        let skewX = 0;
-        let opacity = 1;
-        let blurPx = 0;
-        let parallaxX = 0;
-        let zIndex = 1;
-
-        switch (slideStyleId) {
-          case 2: // Card Stack
-            scale = 1 - Math.min(0.12, Math.max(0, -norm) * 0.12);
-            opacity = 1 - Math.min(0.38, Math.max(0, -norm) * 0.38);
-            zIndex = Math.round((1 - absN) * 10);
-            break;
-          case 3: // 3D Coverflow
-            rotY = -norm * 24;
-            scale = 1 - absN * 0.1;
-            zIndex = Math.round((1 - absN) * 10);
-            break;
-          case 5: // Center Zoom (1.05x)
-            scale = 1.05 - absN * 0.08;
-            zIndex = Math.round((1 - absN) * 10);
-            break;
-          case 6: // Crossfade Slide (15px)
-            opacity = Math.max(0.45, 1 - absN * 0.55);
-            tx = -norm * 15;
-            break;
-          case 9: // Magazine Flip
-            rotY = norm * 15;
-            break;
-          case 10: // Parallax Layer
-            parallaxX = norm * 14;
-            break;
-          case 11: // Staggered Cascade (50ms / step)
-            ty = (i % 2 === 1 ? 10 : -4) + norm * 4;
-            break;
-          case 13: // Skew Momentum
-            skewX = Math.max(-11, Math.min(11, vel * 0.4));
-            break;
-          case 15: // Glass Lens
-            blurPx = absN * 3;
-            opacity = Math.max(0.65, 1 - absN * 0.35);
-            scale = 1.03 - absN * 0.04;
-            break;
-          case 16: // Wave Motion
-            ty = Math.sin(i * 1.4 + track.scrollLeft * 0.025) * 9;
-            break;
-          case 18: // Shutter Slide
-            scale = 1 - absN * 0.05;
-            break;
-          case 19: // Bubble Float
-            ty = Math.cos(i * 1.3 + track.scrollLeft * 0.018) * 8;
-            break;
-          default:
-            break;
-        }
-
-        const transforms = [];
-        if (tx !== 0 || ty !== 0) transforms.push(`translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`);
-        if (scale !== 1) transforms.push(`scale(${scale.toFixed(3)})`);
-        if (rotY !== 0) transforms.push(`rotateY(${rotY.toFixed(1)}deg)`);
-        if (skewX !== 0) transforms.push(`skewX(${skewX.toFixed(1)}deg)`);
-
-        el.style.transform = transforms.join(" ");
-        el.style.opacity = String(opacity.toFixed(2));
-        el.style.filter = blurPx > 0 ? `blur(${blurPx.toFixed(1)}px)` : "";
-        el.style.zIndex = String(zIndex);
-
-        const imgEl = el.querySelector(".slidehero-card-img");
-        if (imgEl && slideStyleId === 10) {
-          imgEl.style.transform = `translateX(${parallaxX.toFixed(1)}px)`;
-        } else if (imgEl) {
-          imgEl.style.transform = "";
-        }
-      });
-    };
-
-    applySlideStyleMotion(0);
-    track.addEventListener("scroll", () => applySlideStyleMotion(0), { passive: true });
-
-    // Quán tính cuộn mượt theo inertialSpeed
-    let isPointerDown = false;
-    let lastX = 0;
-    let velocity = 0;
-
-    const stepInertia = () => {
-      if (Math.abs(velocity) > 0.25) {
-        track.scrollLeft += velocity;
-        applySlideStyleMotion(velocity);
-        velocity *= inertialSpeed;
-        window.__slideHeroInertiaRaf = requestAnimationFrame(stepInertia);
-      } else {
-        velocity = 0;
-        applySlideStyleMotion(0);
-        window.__slideHeroInertiaRaf = null;
-      }
-    };
-
-    track.addEventListener("pointerdown", (e) => {
-      isPointerDown = true;
-      lastX = e.clientX;
-      velocity = 0;
-      if (window.__slideHeroInertiaRaf) {
-        cancelAnimationFrame(window.__slideHeroInertiaRaf);
-        window.__slideHeroInertiaRaf = null;
-      }
-    }, { passive: true });
-
-    track.addEventListener("pointermove", (e) => {
-      if (!isPointerDown) return;
-      const dx = e.clientX - lastX;
-      lastX = e.clientX;
-      velocity = -dx * 1.15;
-      applySlideStyleMotion(velocity);
-    }, { passive: true });
-
-    const endPointer = () => {
-      if (!isPointerDown) return;
-      isPointerDown = false;
-      if (Math.abs(velocity) > 0.5) {
-        window.__slideHeroInertiaRaf = requestAnimationFrame(stepInertia);
-      } else {
-        applySlideStyleMotion(0);
-      }
-    };
-
-    track.addEventListener("pointerup", endPointer, { passive: true });
-    track.addEventListener("pointercancel", endPointer, { passive: true });
-    track.addEventListener("pointerleave", endPointer, { passive: true });
-
-    // Tự động trượt theo autoplay, speed, direction và loop
-    if (autoplay && cards.length > 1) {
-      let paused = false;
-      section.addEventListener("pointerenter", () => { paused = true; }, { passive: true });
-      section.addEventListener("pointerleave", () => { paused = false; }, { passive: true });
-      section.addEventListener("touchstart", () => { paused = true; }, { passive: true });
-      section.addEventListener("touchend", () => { setTimeout(() => { paused = false; }, 1200); }, { passive: true });
-
-      const effectiveSpeed = slideStyleId === 8 ? Math.max(850, Math.round(speed * 0.55)) : speed;
-
-      window.__slideHeroAutoplayTimer = setInterval(() => {
-        if (paused) return;
-
-        if (isVerticalSlide) {
-          const firstCard = track.querySelector(".slidehero-card");
-          const stepY = firstCard ? (firstCard.getBoundingClientRect().height + 14) : 220;
-          const maxScrollY = Math.max(0, track.scrollHeight - track.clientHeight);
-          if (maxScrollY <= 2) return;
-          if (track.scrollTop + stepY >= maxScrollY - 4) {
-            if (loop) {
-              track.scrollTo({ top: 0, behavior: "smooth" });
+      if (cfg.autoplay !== false) {
+        const interval = Number(cfg.slideTime) || 4500;
+        setInterval(() => {
+          currentIdx = (currentIdx + 1) % latest6.length;
+          if (!cfg.loop && currentIdx === 0) return;
+          const targetCard = track.children[currentIdx];
+          if (targetCard) {
+            if (cfg.direction === 'up' || cfg.direction === 'down') {
+              track.scrollTo({ top: targetCard.offsetTop, behavior: 'smooth' });
             } else {
-              clearInterval(window.__slideHeroAutoplayTimer);
-              window.__slideHeroAutoplayTimer = null;
+              track.scrollTo({ left: targetCard.offsetLeft, behavior: 'smooth' });
             }
-          } else {
-            track.scrollBy({ top: stepY, behavior: "smooth" });
+            updateDots(currentIdx);
           }
-          return;
-        }
-
-        const firstCard = track.querySelector(".slidehero-card");
-        const step = firstCard ? (firstCard.getBoundingClientRect().width + 14) : 282;
-        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-
-        if (maxScroll <= 2) return;
-
-        if (direction === "left") {
-          if (track.scrollLeft + step >= maxScroll - 4) {
-            if (loop) {
-              track.scrollTo({ left: 0, behavior: "smooth" });
-            } else {
-              clearInterval(window.__slideHeroAutoplayTimer);
-              window.__slideHeroAutoplayTimer = null;
-            }
-          } else {
-            track.scrollBy({ left: step, behavior: "smooth" });
-          }
-        } else {
-          if (track.scrollLeft <= 4) {
-            if (loop) {
-              track.scrollTo({ left: maxScroll, behavior: "smooth" });
-            } else {
-              clearInterval(window.__slideHeroAutoplayTimer);
-              window.__slideHeroAutoplayTimer = null;
-            }
-          } else {
-            track.scrollBy({ left: -step, behavior: "smooth" });
-          }
-        }
-      }, effectiveSpeed);
-    }
-  };
-
-  window.renderSlideHero();
-</script>
+        }, interval);
+      }
+    })();
+  </script>
+</section>

@@ -2,454 +2,368 @@
   {
     "id": "app_01",
     "isApp": true,
-    "title": "TrollStore X Installer Pro",
-    "description": "Cài đặt vĩnh viễn ứng dụng IPA không lo thu hồi chứng chỉ trên iOS...",
-    "icon": "https://placehold.co/120x120/007aff/ffffff?text=TS",
-    "banner": "https://placehold.co/640x320/0284c7/ffffff?text=TrollStore+X+Liquid",
-    "date": "2026-11-30",
-    "author": "Opa334 & KPazz",
-    "category": "Hệ thống",
-    "fileType": "IPA",
-    "fileSize": "28.4 MB",
-    "version": "2.1.4",
-    "changelog": "Tối ưu tốc độ ký ứng dụng và hỗ trợ thêm nhân CoreTrust mới nhất.",
+    "title": "Spotify++ Deluxe Pro",
+    "description": "Nghe nhạc chất lượng Lossless không quảng cáo, mở khóa toàn bộ tính năng cao cấp trên di động...",
+    "icon": "https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=200&q=80",
+    "banner": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=900&q=80",
+    "date": "2026-12-04",
+    "author": "KPazz Mod Team",
+    "category": "Âm nhạc",
+    "fileType": "IPA / APK",
+    "fileSize": "68.4 MB",
+    "version": "v8.9.94",
+    "changelog": "Mở khóa âm thanh Lossless 24-bit, sửa lỗi đồng bộ lời bài hát theo thời gian thực.",
     "versionHistory": [
-      {
-        "ver": "2.1.4",
-        "note": "Hỗ trợ iOS 17.0 - 18.1 ổn định"
-      },
-      {
-        "ver": "2.1.0",
-        "note": "Giao diện kính lỏng mới"
-      }
+      { "ver": "v8.9.94", "note": "Hỗ trợ CarPlay hiển thị lời bài hát và sửa lỗi văng app." },
+      { "ver": "v8.9.80", "note": "Tối ưu bộ nhớ đệm khi tải playlist ngoại tuyến." }
     ],
-    "youtubeId": "dQw4w9WgXcQ",
+    "systemRequirements": "iOS 15.0 trở lên (hỗ trợ cả iOS 27) hoặc Android 10.0+.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+    "views": 18420,
+    "rating": "4.9",
+    "ratingDist": [86, 9, 3, 1, 1],
     "screenshots": [
-      "https://placehold.co/320x560/0f172a/38bdf8?text=Screen+1",
-      "https://placehold.co/320x560/0f172a/38bdf8?text=Screen+2",
-      "https://placehold.co/320x560/0f172a/38bdf8?text=Screen+3"
+      "https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=500&q=80",
+      "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500&q=80",
+      "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&q=80",
+      "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=500&q=80",
+      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=500&q=80"
     ],
-    "content": "Công cụ cài đặt IPA vĩnh viễn mạnh mẽ nhất hiện nay. Xem thêm hướng dẫn chi tiết tại <a href='https://kpazz.vn' target='_blank'>Trang chủ KPazz Docs</a> để biết cách kích hoạt.",
-    "systemReq": "Yêu cầu iOS 15.0 đến iOS 18.1, chip A12 Bionic trở lên.",
-    "rating": 4.9,
+    "content": "Phiên bản Spotify++ Deluxe Pro mang lại trải nghiệm âm thanh trung thực cao, loại bỏ hoàn toàn quảng cáo âm thanh lẫn banner. Xem hướng dẫn chứng chỉ cài đặt tại https://kpazz.vn/huong-dan-ipa để cài trực tiếp không cần máy tính.",
     "downloadLinks": [
-      {
-        "name": "Link 1 - Tải trực tiếp IPA (Tốc độ cao)",
-        "url": "https://kpazz.vn/dl/ts1"
-      },
-      {
-        "name": "Link 2 - Google Drive Dự Phòng",
-        "url": "https://kpazz.vn/dl/ts2"
-      },
-      {
-        "name": "Link 3 - Cài đặt OTA không cần PC",
-        "url": "https://kpazz.vn/dl/ts3"
-      },
-      {
-        "name": "Link 4 - Mega.nz Mirror",
-        "url": "https://kpazz.vn/dl/ts4"
-      },
-      {
-        "name": "Link 5 - GitHub Release Gốc",
-        "url": "https://kpazz.vn/dl/ts5"
-      }
+      { "name": "Link 1: Server VIP Tốc Độ Cao", "url": "https://kpazz.vn/dl/spotify-1" },
+      { "name": "Link 2: Cài Trực Tiếp OTA", "url": "https://kpazz.vn/dl/spotify-ota" },
+      { "name": "Link 3: Google Drive Dự Phòng", "url": "https://kpazz.vn/dl/spotify-gd" },
+      { "name": "Link 4: Mega Cloud", "url": "https://kpazz.vn/dl/spotify-mega" },
+      { "name": "Link 5: MediaFire Mirror", "url": "https://kpazz.vn/dl/spotify-mf" }
     ]
   },
   {
     "id": "app_02",
     "isApp": true,
-    "title": "Spotify Premium Gold++",
-    "description": "Nghe nhạc chất lượng Lossless không quảng cáo, mở khóa toàn bộ tính năng...",
-    "icon": "https://placehold.co/120x120/1db954/ffffff?text=SP",
-    "banner": "https://placehold.co/640x320/15803d/ffffff?text=Spotify+Gold+Edition",
-    "date": "2026-11-29",
-    "author": "Spotilife Dev",
-    "category": "Âm nhạc",
-    "fileType": "IPA",
-    "fileSize": "84.2 MB",
-    "version": "8.9.74",
-    "changelog": "Mở khóa lời bài hát thời gian thực và chế độ nghe offline.",
-    "youtubeId": "",
-    "screenshots": [
-      "https://placehold.co/320x560/052e16/4ade80?text=Music+UI+1",
-      "https://placehold.co/320x560/052e16/4ade80?text=Music+UI+2"
+    "title": "YouTube ReVanced Liquid",
+    "description": "Chặn quảng cáo thông minh, phát nhạc trong nền khi tắt màn hình và hỗ trợ Picture-in-Picture...",
+    "icon": "https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=200&q=80",
+    "banner": "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=900&q=80",
+    "date": "2026-12-03",
+    "author": "KPazz Dev",
+    "category": "Video & Giải trí",
+    "fileType": "IPA / APK",
+    "fileSize": "94.2 MB",
+    "version": "v19.45.3",
+    "changelog": "Tích hợp SponsorBlock tự động bỏ qua đoạn tài trợ, hỗ trợ độ phân giải 4K HDR.",
+    "versionHistory": [
+      { "ver": "v19.45.3", "note": "Sửa lỗi đăng nhập tài khoản Google MicroG." }
     ],
-    "content": "Trải nghiệm âm thanh đỉnh cao không giới hạn lượt bỏ qua bài hát. Tải danh sách nhạc mẫu tại <a href='https://kpazz.vn/playlist' target='_blank'>Kho Playlist KPazz</a>.",
-    "systemReq": "iOS 14.0 trở lên, hỗ trợ cả tài khoản miễn phí.",
-    "rating": 4.8,
+    "systemRequirements": "iOS 15.0+ / Android 9.0+.",
+    "youtubeUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+    "views": 25100,
+    "rating": "4.9",
+    "ratingDist": [88, 8, 2, 1, 1],
+    "screenshots": [
+      "https://images.unsplash.com/photo-1611162616475-46b635cb6868?w=500&q=80",
+      "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=500&q=80",
+      "https://images.unsplash.com/photo-1536240478700-b869070f9279?w=500&q=80",
+      "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=500&q=80",
+      "https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=500&q=80"
+    ],
+    "content": "Trình phát video thế hệ mới hỗ trợ phát âm thanh nền mượt mà trên Apple CarPlay và tai nghe Bluetooth. Tham khảo thêm tại https://kpazz.vn/yt-liquid.",
     "downloadLinks": [
-      {
-        "name": "Link 1 - IPA Mod Full",
-        "url": "#1"
-      },
-      {
-        "name": "Link 2 - Google Drive",
-        "url": "#2"
-      },
-      {
-        "name": "Link 3 - MediaFire",
-        "url": "#3"
-      },
-      {
-        "name": "Link 4 - OneDrive",
-        "url": "#4"
-      },
-      {
-        "name": "Link 5 - Cài qua TrollStore",
-        "url": "#5"
-      }
+      { "name": "Link 1: Server VIP", "url": "https://kpazz.vn/dl/yt-1" },
+      { "name": "Link 2: OTA Trực Tiếp", "url": "https://kpazz.vn/dl/yt-2" },
+      { "name": "Link 3: Google Drive", "url": "https://kpazz.vn/dl/yt-3" },
+      { "name": "Link 4: Mega", "url": "https://kpazz.vn/dl/yt-4" },
+      { "name": "Link 5: Telegram Bot", "url": "https://kpazz.vn/dl/yt-5" }
     ]
   },
   {
     "id": "app_03",
     "isApp": true,
-    "title": "YouTube Reborn Ultra",
-    "description": "Chặn toàn bộ quảng cáo, phát nền khi tắt màn hình và hỗ trợ PiP mượt mà...",
-    "icon": "https://placehold.co/120x120/ff0000/ffffff?text=YT",
-    "banner": "https://placehold.co/640x320/b91c1c/ffffff?text=YouTube+Reborn+4K",
-    "date": "2026-11-28",
-    "author": "SarahH12099",
-    "category": "Đa phương tiện",
+    "title": "FLAC Hi-Res Audio Player",
+    "description": "Trình phát nhạc Lossless WAV/FLAC chuyên dụng, điều khiển khóa màn hình và CarPlay đầy đủ...",
+    "icon": "https://images.unsplash.com/photo-1558403194-611308249627?w=200&q=80",
+    "banner": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=900&q=80",
+    "date": "2026-12-02",
+    "author": "AudioLab VN",
+    "category": "Âm thanh",
     "fileType": "IPA",
-    "fileSize": "112 MB",
-    "version": "19.42.1",
-    "changelog": "Tích hợp SponsorBlock tự động bỏ qua đoạn giới thiệu tài trợ.",
-    "youtubeId": "",
-    "screenshots": [
-      "https://placehold.co/320x560/450a0a/f87171?text=YT+4K"
+    "fileSize": "32.0 MB",
+    "version": "v3.4.1",
+    "changelog": "Tự động phát nhạc khi kết nối Apple CarPlay kể cả khi khóa màn hình, nút Next/Prev chuẩn xác.",
+    "versionHistory": [
+      { "ver": "v3.4.1", "note": "Hỗ trợ nhập file trực tiếp từ ứng dụng Tệp không cần PC." }
     ],
-    "content": "Hỗ trợ tải video trực tiếp về thư viện ảnh độ phân giải lên tới 4K HDR.",
-    "systemReq": "iOS 15.0 trở lên.",
-    "rating": 5,
+    "systemRequirements": "iOS 16.0 trở lên.",
+    "youtubeUrl": "",
+    "views": 9320,
+    "rating": "4.8",
+    "ratingDist": [80, 14, 4, 1, 1],
+    "screenshots": [
+      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80",
+      "https://images.unsplash.com/photo-1558403194-611308249627?w=500&q=80",
+      "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=500&q=80",
+      "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500&q=80",
+      "https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?w=500&q=80"
+    ],
+    "content": "Giải pháp nghe nhạc ngoại tuyến chất lượng phòng thu cho xe hơi và tai nghe Hi-Fi. Tải bộ sưu tập nhạc mẫu tại https://kpazz.vn/flac-samples.",
     "downloadLinks": [
-      {
-        "name": "Link 1 - Server Chính",
-        "url": "#1"
-      },
-      {
-        "name": "Link 2 - Drive VIP",
-        "url": "#2"
-      },
-      {
-        "name": "Link 3 - Mega",
-        "url": "#3"
-      },
-      {
-        "name": "Link 4 - Dropbox",
-        "url": "#4"
-      },
-      {
-        "name": "Link 5 - Link Dự Phòng",
-        "url": "#5"
-      }
+      { "name": "Link 1: AppStore Mirror", "url": "https://kpazz.vn/dl/flac-1" },
+      { "name": "Link 2: IPA Không Giới Hạn", "url": "https://kpazz.vn/dl/flac-2" },
+      { "name": "Link 3: Google Drive", "url": "https://kpazz.vn/dl/flac-3" },
+      { "name": "Link 4: OneDrive", "url": "https://kpazz.vn/dl/flac-4" },
+      { "name": "Link 5: Box Cloud", "url": "https://kpazz.vn/dl/flac-5" }
     ]
   },
   {
     "id": "app_04",
     "isApp": true,
-    "title": "Filza File Manager Pro",
-    "description": "Trình quản lý tệp tin hệ thống mạnh mẽ nhất cho iPhone và iPad...",
-    "icon": "https://placehold.co/120x120/f59e0b/ffffff?text=FZ",
-    "banner": "https://placehold.co/640x320/d97706/ffffff?text=Filza+File+Manager",
-    "date": "2026-11-25",
-    "author": "TIGI Software",
-    "category": "Công cụ",
-    "fileType": "DEB / IPA",
-    "fileSize": "34.1 MB",
-    "version": "4.0.1",
-    "changelog": "Hỗ trợ giải nén file ZIP, RAR, 7Z và chỉnh sửa file JSON trực tiếp.",
-    "youtubeId": "",
+    "title": "ESign & KSign Cert Manager",
+    "description": "Công cụ ký file IPA trực tiếp trên iPhone không cần máy tính, hỗ trợ quản lý nhiều chứng chỉ...",
+    "icon": "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=200&q=80",
+    "banner": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=900&q=80",
+    "date": "2026-11-29",
+    "author": "KPazz Security",
+    "category": "Hệ thống",
+    "fileType": "IPA",
+    "fileSize": "18.5 MB",
+    "version": "v5.0.2",
+    "changelog": "Bổ sung DNS chống thu hồi chứng chỉ tích hợp sẵn.",
+    "versionHistory": [{ "ver": "v5.0.2", "note": "Tương thích hoàn hảo iOS 27." }],
+    "systemRequirements": "iOS 14.0 - iOS 27.x",
+    "youtubeUrl": "",
+    "views": 31200,
+    "rating": "5.0",
+    "ratingDist": [92, 6, 1, 1, 0],
     "screenshots": [
-      "https://placehold.co/320x560/451a03/fbbf24?text=Filza+Root"
+      "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=500&q=80",
+      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=500&q=80",
+      "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=500&q=80",
+      "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=500&q=80",
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&q=80"
     ],
-    "content": "Quản lý toàn bộ thư mục gốc, cài đặt gói DEB và chia sẻ file qua WebDAV cực nhanh.",
-    "systemReq": "iOS 13.0 - iOS 18.x (TrollStore hoặc Jailbreak).",
-    "rating": 4.9,
+    "content": "Cài đặt mọi ứng dụng ngoài App Store chỉ với 1 chạm. Lấy kho repo miễn phí tại https://kpazz.vn/repos.",
     "downloadLinks": [
-      {
-        "name": "Link 1 - Bản NoJailbreak (TrollStore)",
-        "url": "#1"
-      },
-      {
-        "name": "Link 2 - Bản Rootless DEB",
-        "url": "#2"
-      },
-      {
-        "name": "Link 3 - Google Drive",
-        "url": "#3"
-      },
-      {
-        "name": "Link 4 - MediaFire",
-        "url": "#4"
-      },
-      {
-        "name": "Link 5 - Server KPazz",
-        "url": "#5"
-      }
+      { "name": "Link 1: Cài Trực Tiếp OTA", "url": "https://kpazz.vn/dl/esign-1" },
+      { "name": "Link 2: File IPA Gốc", "url": "https://kpazz.vn/dl/esign-2" },
+      { "name": "Link 3: Cert Miễn Phí", "url": "https://kpazz.vn/dl/esign-3" },
+      { "name": "Link 4: Google Drive", "url": "https://kpazz.vn/dl/esign-4" },
+      { "name": "Link 5: Mega", "url": "https://kpazz.vn/dl/esign-5" }
     ]
   },
   {
     "id": "app_05",
     "isApp": true,
-    "title": "CapCut Pro Studio VIP",
-    "description": "Mở khóa toàn bộ hiệu ứng Pro, xuất video 4K 60fps không dính logo...",
-    "icon": "https://placehold.co/120x120/111827/ffffff?text=CC",
-    "banner": "https://placehold.co/640x320/1f2937/38bdf8?text=CapCut+Pro+Studio",
-    "date": "2026-11-18",
-    "author": "KPazz Mod Team",
-    "category": "Chỉnh sửa Video",
-    "fileType": "IPA",
-    "fileSize": "195 MB",
-    "version": "12.8.0",
-    "changelog": "Mở khóa bộ lọc màu điện ảnh và tính năng xóa phông AI.",
-    "youtubeId": "",
+    "title": "Lightroom Preset Studio",
+    "description": "Chỉnh sửa ảnh RAW chuyên nghiệp kèm hơn 500 bộ lọc màu điện ảnh mở khóa sẵn...",
+    "icon": "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=200&q=80",
+    "banner": "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=900&q=80",
+    "date": "2026-11-24",
+    "author": "PixelCraft",
+    "category": "Nhiếp ảnh",
+    "fileType": "IPA / APK",
+    "fileSize": "142 MB",
+    "version": "v9.6.0",
+    "changelog": "Mở khóa công cụ xóa vật thể AI và xuất ảnh DNG không nén.",
+    "versionHistory": [{ "ver": "v9.6.0", "note": "Thêm 50 preset film Kodak & Fujifilm." }],
+    "systemRequirements": "iOS 16.0+ / Android 11.0+",
+    "youtubeUrl": "",
+    "views": 14500,
+    "rating": "4.8",
+    "ratingDist": [81, 13, 4, 1, 1],
     "screenshots": [
-      "https://placehold.co/320x560/111827/e5e7eb?text=CapCut+Pro"
+      "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=500&q=80",
+      "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=500&q=80",
+      "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500&q=80",
+      "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=500&q=80",
+      "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=500&q=80"
     ],
-    "content": "Dựng video chuyên nghiệp ngay trên điện thoại với kho hiệu ứng chuyển cảnh khổng lồ.",
-    "systemReq": "iOS 15.0 trở lên, RAM 4GB trở lên.",
-    "rating": 4.8,
+    "content": "Biến bức ảnh chụp từ điện thoại thành tác phẩm nghệ thuật chuyên nghiệp. Tải thêm bộ màu tại https://kpazz.vn/presets.",
     "downloadLinks": [
-      {
-        "name": "Link 1 - Tải nhanh VIP",
-        "url": "#1"
-      },
-      {
-        "name": "Link 2 - Google Drive",
-        "url": "#2"
-      },
-      {
-        "name": "Link 3 - Mega",
-        "url": "#3"
-      },
-      {
-        "name": "Link 4 - OneDrive",
-        "url": "#4"
-      },
-      {
-        "name": "Link 5 - Link Dự Phòng",
-        "url": "#5"
-      }
+      { "name": "Link 1: Server VIP", "url": "#1" },
+      { "name": "Link 2: Google Drive", "url": "#2" },
+      { "name": "Link 3: Mega", "url": "#3" },
+      { "name": "Link 4: MediaFire", "url": "#4" },
+      { "name": "Link 5: Fshare", "url": "#5" }
     ]
   },
   {
     "id": "app_06",
     "isApp": true,
-    "title": "Shadowrocket Network Guard",
-    "description": "Công cụ quản lý Proxy, VPN và chặn quảng cáo toàn hệ thống theo rule...",
-    "icon": "https://placehold.co/120x120/6366f1/ffffff?text=SR",
-    "banner": "https://placehold.co/640x320/4338ca/ffffff?text=Shadowrocket+VPN",
-    "date": "2026-11-10",
-    "author": "Shadow Launch",
-    "category": "Mạng & Bảo mật",
-    "fileType": "IPA",
-    "fileSize": "22.5 MB",
-    "version": "2.2.58",
-    "changelog": "Tối ưu giao thức WireGuard và QUIC giảm độ trễ khi chơi game.",
-    "youtubeId": "",
+    "title": "CapCut Pro Creator",
+    "description": "Biên tập video 4K 60fps, mở khóa toàn bộ hiệu ứng Pro, chuyển cảnh mượt và phụ đề tự động...",
+    "icon": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=200&q=80",
+    "banner": "https://images.unsplash.com/photo-1536240478700-b869070f9279?w=900&q=80",
+    "date": "2026-11-18",
+    "author": "KPazz Mod Team",
+    "category": "Đồ họa & Video",
+    "fileType": "IPA / APK",
+    "fileSize": "215 MB",
+    "version": "v13.2.0",
+    "changelog": "Xuất video không logo mờ, mở khóa tách nền AI siêu tốc.",
+    "versionHistory": [{ "ver": "v13.2.0", "note": "Cập nhật kho hiệu ứng chuyển cảnh 3D." }],
+    "systemRequirements": "iOS 15.0+ / Android 10.0+",
+    "youtubeUrl": "",
+    "views": 29800,
+    "rating": "4.9",
+    "ratingDist": [87, 9, 2, 1, 1],
     "screenshots": [
-      "https://placehold.co/320x560/1e1b4b/818cf8?text=Proxy+Rule"
+      "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=500&q=80",
+      "https://images.unsplash.com/photo-1536240478700-b869070f9279?w=500&q=80",
+      "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=500&q=80",
+      "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500&q=80",
+      "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=500&q=80"
     ],
-    "content": "Hỗ trợ cấu hình chặn thu hồi chứng chỉ doanh nghiệp chỉ với 1 chạm.",
-    "systemReq": "iOS 14.0 trở lên.",
-    "rating": 4.9,
+    "content": "Công cụ dựng phim di động mạnh mẽ nhất cho nhà sáng tạo nội dung TikTok & YouTube Shorts.",
     "downloadLinks": [
-      {
-        "name": "Link 1 - IPA Sạch",
-        "url": "#1"
-      },
-      {
-        "name": "Link 2 - Drive",
-        "url": "#2"
-      },
-      {
-        "name": "Link 3 - Mega",
-        "url": "#3"
-      },
-      {
-        "name": "Link 4 - MediaFire",
-        "url": "#4"
-      },
-      {
-        "name": "Link 5 - OTA",
-        "url": "#5"
-      }
+      { "name": "Link 1: Server VIP", "url": "#1" },
+      { "name": "Link 2: Google Drive", "url": "#2" },
+      { "name": "Link 3: Mega", "url": "#3" },
+      { "name": "Link 4: MediaFire", "url": "#4" },
+      { "name": "Link 5: OTA", "url": "#5" }
     ]
   },
   {
     "id": "app_07",
     "isApp": true,
-    "title": "Lightroom Preset Master",
-    "description": "Chỉnh sửa ảnh RAW chuyên sâu kèm hơn 500 preset màu film độc quyền...",
-    "icon": "https://placehold.co/120x120/0ea5e9/ffffff?text=LR",
-    "banner": "https://placehold.co/640x320/0369a1/ffffff?text=Lightroom+Master",
-    "date": "2026-10-22",
-    "author": "Adobe Mod",
-    "category": "Nhiếp ảnh",
+    "title": "Shadowrocket VPN Client",
+    "description": "Quản lý proxy tốc độ cao, tối ưu ping chơi game và bảo mật kết nối Wi-Fi công cộng...",
+    "icon": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=200&q=80",
+    "banner": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=900&q=80",
+    "date": "2026-11-05",
+    "author": "NetTools",
+    "category": "Mạng & Bảo mật",
     "fileType": "IPA",
-    "fileSize": "148 MB",
-    "version": "9.5.2",
-    "changelog": "Mở khóa công cụ chỉnh màu chọn lọc Selective và Healing Brush.",
-    "youtubeId": "",
+    "fileSize": "24.8 MB",
+    "version": "v2.2.58",
+    "changelog": "Hỗ trợ giao thức Reality & Hysteria2 siêu ổn định.",
+    "versionHistory": [{ "ver": "v2.2.58", "note": "Giảm 30% mức tiêu thụ pin khi chạy nền." }],
+    "systemRequirements": "iOS 14.0+",
+    "youtubeUrl": "",
+    "views": 19200,
+    "rating": "4.9",
+    "ratingDist": [89, 7, 2, 1, 1],
     "screenshots": [
-      "https://placehold.co/320x560/0c4a6e/7dd3fc?text=Color+Grade"
+      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=500&q=80",
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=500&q=80",
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&q=80",
+      "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=500&q=80",
+      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=500&q=80"
     ],
-    "content": "Biến bức ảnh chụp từ điện thoại thành tác phẩm nghệ thuật chuẩn studio.",
-    "systemReq": "iOS 15.0 trở lên.",
-    "rating": 4.7,
+    "content": "Ứng dụng định tuyến mạng linh hoạt dành cho người dùng chuyên sâu.",
     "downloadLinks": [
-      {
-        "name": "Link 1 - Server 1",
-        "url": "#1"
-      },
-      {
-        "name": "Link 2 - Server 2",
-        "url": "#2"
-      },
-      {
-        "name": "Link 3 - Server 3",
-        "url": "#3"
-      },
-      {
-        "name": "Link 4 - Server 4",
-        "url": "#4"
-      },
-      {
-        "name": "Link 5 - Server 5",
-        "url": "#5"
-      }
+      { "name": "Link 1: Server VIP", "url": "#1" },
+      { "name": "Link 2: Google Drive", "url": "#2" },
+      { "name": "Link 3: Mega", "url": "#3" },
+      { "name": "Link 4: MediaFire", "url": "#4" },
+      { "name": "Link 5: OTA", "url": "#5" }
     ]
   },
   {
     "id": "app_08",
     "isApp": true,
-    "title": "ESign Cert Signer v5",
-    "description": "Ký file IPA trực tiếp trên điện thoại bằng chứng chỉ cá nhân cực nhanh...",
-    "icon": "https://placehold.co/120x120/8b5cf6/ffffff?text=ES",
-    "banner": "https://placehold.co/640x320/6d28d9/ffffff?text=ESign+IPA+Signer",
-    "date": "2026-09-15",
-    "author": "ESign Dev",
-    "category": "Tiện ích",
+    "title": "GoodNotes 6 Unlimited",
+    "description": "Ghi chú viết tay mượt mà, nhận diện chữ viết AI và quản lý tài liệu PDF học tập...",
+    "icon": "https://images.unsplash.com/photo-1517842645767-c639042777db?w=200&q=80",
+    "banner": "https://images.unsplash.com/photo-1456324504439-367cee3b3c32?w=900&q=80",
+    "date": "2026-10-15",
+    "author": "EduSuite",
+    "category": "Học tập",
     "fileType": "IPA",
-    "fileSize": "19.8 MB",
-    "version": "5.0.2",
-    "changelog": "Tự động chèn thư viện Dylib và đổi Bundle ID hàng loạt.",
-    "youtubeId": "",
+    "fileSize": "188 MB",
+    "version": "v6.5.1",
+    "changelog": "Mở khóa sổ tay không giới hạn và bộ nhãn dán học tập.",
+    "versionHistory": [{ "ver": "v6.5.1", "note": "Tối ưu độ trễ bút cảm ứng." }],
+    "systemRequirements": "iOS / iPadOS 16.0+",
+    "youtubeUrl": "",
+    "views": 11400,
+    "rating": "4.8",
+    "ratingDist": [83, 11, 4, 1, 1],
     "screenshots": [
-      "https://placehold.co/320x560/2e1065/c4b5fd?text=Sign+IPA"
+      "https://images.unsplash.com/photo-1517842645767-c639042777db?w=500&q=80",
+      "https://images.unsplash.com/photo-1456324504439-367cee3b3c32?w=500&q=80",
+      "https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=500&q=80",
+      "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=500&q=80",
+      "https://images.unsplash.com/photo-1513258496099-48168024aec0?w=500&q=80"
     ],
-    "content": "Giải pháp cài ứng dụng ngoài App Store không cần máy tính.",
-    "systemReq": "iOS 13.0 trở lên.",
-    "rating": 4.8,
+    "content": "Trợ thủ ghi chép không thể thiếu cho sinh viên và nhân viên văn phòng.",
     "downloadLinks": [
-      {
-        "name": "Link 1 - IPA Gốc",
-        "url": "#1"
-      },
-      {
-        "name": "Link 2 - Drive",
-        "url": "#2"
-      },
-      {
-        "name": "Link 3 - Mega",
-        "url": "#3"
-      },
-      {
-        "name": "Link 4 - MediaFire",
-        "url": "#4"
-      },
-      {
-        "name": "Link 5 - Mirror",
-        "url": "#5"
-      }
+      { "name": "Link 1: Server VIP", "url": "#1" },
+      { "name": "Link 2: Google Drive", "url": "#2" },
+      { "name": "Link 3: Mega", "url": "#3" },
+      { "name": "Link 4: MediaFire", "url": "#4" },
+      { "name": "Link 5: OTA", "url": "#5" }
     ]
   },
   {
     "id": "app_09",
     "isApp": true,
-    "title": "GoodNotes 6 Unlimited",
-    "description": "Sổ tay kỹ thuật số viết tay mượt mà cho iPad và iPhone mở khóa toàn bộ...",
-    "icon": "https://placehold.co/120x120/eab308/ffffff?text=GN",
-    "banner": "https://placehold.co/640x320/ca8a04/ffffff?text=GoodNotes+6",
-    "date": "2026-08-05",
-    "author": "Time Base",
-    "category": "Học tập",
+    "title": "Filza File Manager Pro",
+    "description": "Trình quản lý tệp tin nâng cao, giải nén ZIP/RAR, chỉnh sửa JSON/PLIST trực tiếp...",
+    "icon": "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=200&q=80",
+    "banner": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=80",
+    "date": "2026-09-10",
+    "author": "TIGI Software",
+    "category": "Công cụ",
     "fileType": "IPA",
-    "fileSize": "260 MB",
-    "version": "6.4.8",
-    "changelog": "Mở khóa không giới hạn số lượng sổ tay và mẫu giấy.",
-    "youtubeId": "",
+    "fileSize": "41.2 MB",
+    "version": "v4.0.1",
+    "changelog": "Hỗ trợ trình soạn thảo mã nguồn tích hợp màu cú pháp.",
+    "versionHistory": [{ "ver": "v4.0.1", "note": "Cập nhật giao diện tối." }],
+    "systemRequirements": "iOS 15.0+",
+    "youtubeUrl": "",
+    "views": 16700,
+    "rating": "4.9",
+    "ratingDist": [85, 10, 3, 1, 1],
     "screenshots": [
-      "https://placehold.co/320x560/422006/fde047?text=Notes+UI"
+      "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?w=500&q=80",
+      "https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&q=80",
+      "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=500&q=80",
+      "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=500&q=80",
+      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=500&q=80"
     ],
-    "content": "Công cụ ghi chú hoàn hảo cho sinh viên và dân văn phòng.",
-    "systemReq": "iOS / iPadOS 15.0 trở lên.",
-    "rating": 4.9,
+    "content": "Quản lý toàn bộ dữ liệu tệp tin chuyên nghiệp ngay trên thiết bị di động.",
     "downloadLinks": [
-      {
-        "name": "Link 1 - VIP",
-        "url": "#1"
-      },
-      {
-        "name": "Link 2 - Drive",
-        "url": "#2"
-      },
-      {
-        "name": "Link 3 - Mega",
-        "url": "#3"
-      },
-      {
-        "name": "Link 4 - MediaFire",
-        "url": "#4"
-      },
-      {
-        "name": "Link 5 - OneDrive",
-        "url": "#5"
-      }
+      { "name": "Link 1: Server VIP", "url": "#1" },
+      { "name": "Link 2: Google Drive", "url": "#2" },
+      { "name": "Link 3: Mega", "url": "#3" },
+      { "name": "Link 4: MediaFire", "url": "#4" },
+      { "name": "Link 5: OTA", "url": "#5" }
     ]
   },
   {
     "id": "app_10",
     "isApp": true,
-    "title": "Dopamine Jailbreak 2.2",
-    "description": "Công cụ bẻ khóa Rootless bán không ràng buộc ổn định nhất cho iOS 15-16...",
-    "icon": "https://placehold.co/120x120/ec4899/ffffff?text=DP",
-    "banner": "https://placehold.co/640x320/be185d/ffffff?text=Dopamine+2.2",
+    "title": "CarPlay Custom Dashboard",
+    "description": "Tùy biến giao diện màn hình ô tô với widget thời tiết, tốc độ GPS và trình phát nhạc...",
+    "icon": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=200&q=80",
+    "banner": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&q=80",
     "date": "2025-11-20",
-    "author": "Opa334 & KPazz",
-    "category": "Jailbreak",
-    "fileType": "IPA",
-    "fileSize": "41.0 MB",
-    "version": "2.2.2",
-    "changelog": "Cải thiện tỷ lệ thành công 99% và giảm hao pin ở chế độ chờ.",
-    "youtubeId": "",
+    "author": "AutoTech Labs",
+    "category": "Ô tô & Dẫn đường",
+    "fileType": "IPA / APK",
+    "fileSize": "54.0 MB",
+    "version": "v2.8.0",
+    "changelog": "Tương thích màn hình Mazda Connect, Toyota và các đầu giải trí CarPlay.",
+    "versionHistory": [{ "ver": "v2.8.0", "note": "Thêm giao diện kính mờ ban đêm." }],
+    "systemRequirements": "iOS 15.0+ / Android Auto",
+    "youtubeUrl": "",
+    "views": 22100,
+    "rating": "4.9",
+    "ratingDist": [88, 8, 2, 1, 1],
     "screenshots": [
-      "https://placehold.co/320x560/500724/f472b6?text=Jailbreak"
+      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=500&q=80",
+      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=500&q=80",
+      "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=500&q=80",
+      "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=500&q=80",
+      "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=500&q=80"
     ],
-    "content": "Hỗ trợ trình quản lý gói Sileo và Zebra mặc định ngay sau khi kích hoạt.",
-    "systemReq": "iOS 15.0 - iOS 16.6.1 (arm64 & arm64e).",
-    "rating": 5,
+    "content": "Nâng cấp trải nghiệm lái xe thông minh và an toàn hơn mỗi ngày.",
     "downloadLinks": [
-      {
-        "name": "Link 1 - IPA Chính thức",
-        "url": "#1"
-      },
-      {
-        "name": "Link 2 - Drive",
-        "url": "#2"
-      },
-      {
-        "name": "Link 3 - GitHub",
-        "url": "#3"
-      },
-      {
-        "name": "Link 4 - Mega",
-        "url": "#4"
-      },
-      {
-        "name": "Link 5 - OTA",
-        "url": "#5"
-      }
+      { "name": "Link 1: Server VIP", "url": "#1" },
+      { "name": "Link 2: Google Drive", "url": "#2" },
+      { "name": "Link 3: Mega", "url": "#3" },
+      { "name": "Link 4: MediaFire", "url": "#4" },
+      { "name": "Link 5: OTA", "url": "#5" }
     ]
   }
 ]
