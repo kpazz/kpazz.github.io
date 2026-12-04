@@ -56,11 +56,13 @@ html.dark {
 }
 
 html {
+  color-scheme: light dark;
   background-color: #e8f0fe;
   transition: background-color var(--theme-speed) ease, color var(--theme-speed) ease;
 }
 
 html.dark {
+  color-scheme: dark;
   background-color: #090d16;
 }
 
@@ -91,6 +93,10 @@ input, textarea, select {
   z-index: -2;
   background: var(--bg-page);
   transition: background var(--theme-speed) ease, opacity var(--theme-speed) ease;
+}
+html.dark .page-bg-layer {
+  background-color: #090d16;
+  background-image: var(--bg-page);
 }
 .page-bg-orb {
   position: fixed;
