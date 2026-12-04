@@ -56,14 +56,8 @@ html.dark {
 }
 
 html {
-  color-scheme: light dark;
-  background-color: #e8f0fe;
-  transition: background-color var(--theme-speed) ease, color var(--theme-speed) ease;
-}
-
-html.dark {
-  color-scheme: dark;
-  background-color: #090d16;
+  background-color: transparent;
+  transition: color var(--theme-speed) ease;
 }
 
 html, body {
@@ -73,8 +67,8 @@ html, body {
   color: var(--text-main);
   overflow-x: hidden;
   min-height: 100vh;
-  min-height: 100dvh;
-  background-color: transparent;
+  min-height: 100lvh;
+  background: transparent;
   transition: color var(--theme-speed) ease;
 }
 
@@ -83,20 +77,13 @@ input, textarea, select {
   touch-action: manipulation;
 }
 
-/* Nền trang Liquid Glass đa lớp chuyển đổi 4s mượt mà & phủ tràn vùng safe-area Safari */
+/* Nền trang Liquid Glass đa lớp chuyển đổi 4s mượt mà & hiển thị xuyên suốt vùng trên/dưới */
 .page-bg-layer {
   position: fixed;
-  top: calc(-1 * env(safe-area-inset-top, 0px) - 120px);
-  bottom: calc(-1 * env(safe-area-inset-bottom, 0px) - 120px);
-  left: calc(-1 * env(safe-area-inset-left, 0px) - 40px);
-  right: calc(-1 * env(safe-area-inset-right, 0px) - 40px);
+  inset: 0;
   z-index: -2;
   background: var(--bg-page);
   transition: background var(--theme-speed) ease, opacity var(--theme-speed) ease;
-}
-html.dark .page-bg-layer {
-  background-color: #090d16;
-  background-image: var(--bg-page);
 }
 .page-bg-orb {
   position: fixed;
@@ -2153,7 +2140,7 @@ document.addEventListener('touchend', function (e) {
 function syncSafariChromeThemeColor(isDark) {
   const metaTheme = document.getElementById('metaThemeColor');
   if (metaTheme) {
-    metaTheme.setAttribute('content', isDark ? '#090d16' : '#e8f0fe');
+    metaTheme.setAttribute('content', isDark ? '#111827' : '#e8f0fe');
   }
 }
 
