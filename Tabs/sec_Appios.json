@@ -1,5 +1,41 @@
 [
   {
+    "id": "item_1796346814667",
+    "isApp": true,
+    "title": "Facebook",
+    "description": "Facebook iOS là phiên bản ứng dụng mạng xã hội Facebook do Meta phát triển riêng cho hệ điều hành iOS (chạy trên iPhone và iPad)",
+    "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRi4vO2Y-AGLtKgHyDDkLZFFm20amIgrEs2sCVu4K7x3g&s=10",
+    "banner": "https://printgo.vn/uploads/media/792227/lich-su-dang-sau-cua-logo-facebook_1624591147.jpg",
+    "date": "2026-12-03",
+    "author": "KPazz Team",
+    "category": "Ứng Dụng",
+    "fileType": "IPA",
+    "fileSize": "554.6 MB",
+    "version": "589.0.0",
+    "changelog": "Giải quyết sự cố giúp ứng dụng chạy nhanh hơn",
+    "versionHistory": [
+      {
+        "ver": "589.0.0",
+        "note": "Giải quyết sự cố giúp ứng dụng chạy nhanh hơn"
+      }
+    ],
+    "youtubeId": "",
+    "screenshots": [
+      "https://www.pace.edu.vn/uploads/news/2024/12/1-ly-do-dang-anh-facebook-dung-kich-thuoc.jpg",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnTtP8pHcCaO6mtNlWfxczv3u6U16dWSltq9otjL3MFQ&s=10",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9ASUC102Fx8b85hE5dLo9cwU9bpef3BCJn4oh5d9Rcg&s=10"
+    ],
+    "content": "Facebook là một mạng xã hội trực tuyến lớn trên toàn cầu, thuộc sở hữu của tập đoàn Meta Platforms, cho phép người dùng kết nối, trò chuyện và chia sẻ nội dung trên Internet.\n\nÝ nghĩa tên gọi & Nguồn gốc\n\n• Tên gọi: Ghép từ face (khuôn mặt) và book (sách), lấy cảm hứng từ những cuốn sổ tay điểm danh in ảnh và thông tin sinh viên tại các trường đại học ở Mỹ.\n• Ra đời: Thành lập ngày 04/02/2004 dưới tên TheFacebook bởi Mark Zuckerberg cùng các cộng sự tại Đại học Harvard, sau đó rút gọn thành Facebook vào năm 2005.\n\nCông dụng phổ biến\n\n• Kết nối & trò chuyện: Nhắn tin, gọi video, tìm bạn bè và kết nối gia đình qua Messenger hoặc trang cá nhân.\n• Chia sẻ nội dung: Đăng bài viết, ảnh, video ngắn (Reels), Story và phát trực tiếp (Live).\n• Cộng đồng & kinh doanh: Tham gia nhóm sở thích chung, lập Fanpage và chạy quảng cáo tiếp cận khách hàng.",
+    "systemReq": "iOS 15.1 trở lên",
+    "rating": 4.9,
+    "downloadLinks": [
+      {
+        "name": "Tải Trên Appstore",
+        "url": "https://apps.apple.com/vn/app/facebook/id284882215?l=vi"
+      }
+    ]
+  },
+  {
     "id": "item_1796319502637",
     "isApp": true,
     "title": "Youtube",
