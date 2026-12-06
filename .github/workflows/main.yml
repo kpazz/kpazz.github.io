@@ -17,24 +17,31 @@ jobs:
   download:
     runs-on: ubuntu-latest
     steps:
+      - name: Dọn dẹp thư mục cũ an toàn
+        run: |
+          rm -rf output
+          mkdir -p output
+
       - name: Cài ffmpeg và yt-dlp
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg python3-pip
           sudo curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp
           sudo chmod a+rx /usr/local/bin/yt-dlp
-          mkdir -p output
 
       - name: Tải và chuyển đổi media
         run: |
           if [ "${{ inputs.mode }}" = "video" ]; then
-            yt-dlp -f "bestvideo[height<=1080]+bestaudio/best" --merge-output-format mp4 -o "output/%(title)s.%(ext)s" "${{ inputs.url }}"
+            yt-dlp --no-playlist -f "bestvideo[height<=1080]+bestaudio/best" --merge-output-format mp4 -o "output/%(title)s.%(ext)s" "${{ inputs.url }}"
           else
-            yt-dlp -x --audio-format mp3 --audio-quality 320K -o "output/%(title)s.%(ext)s" "${{ inputs.url }}"
+            yt-dlp --no-playlist -x --audio-format mp3 --audio-quality 320K -o "output/%(title)s.%(ext)s" "${{ inputs.url }}"
           fi
+          ls -la output
 
       - name: Đóng gói file tải về
         uses: actions/upload-artifact@v4
         with:
           name: downloaded-media
-          path: output/*
+          path: output/
+          if-no-files-found: error
+          
