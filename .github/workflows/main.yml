@@ -1,0 +1,40 @@
+name: YouTube Media Runner
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Link YouTube"
+        required: true
+        type: string
+      mode:
+        description: "audio hoặc video"
+        required: true
+        default: "audio"
+        type: string
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cài ffmpeg và yt-dlp
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-pip
+          sudo curl -L https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp -o /usr/local/bin/yt-dlp
+          sudo chmod a+rx /usr/local/bin/yt-dlp
+          mkdir -p output
+
+      - name: Tải và chuyển đổi media
+        run: |
+          if [ "${{ inputs.mode }}" = "video" ]; then
+            yt-dlp -f "bestvideo[height<=1080]+bestaudio/best" --merge-output-format mp4 -o "output/%(title)s.%(ext)s" "${{ inputs.url }}"
+          else
+            yt-dlp -x --audio-format mp3 --audio-quality 320K -o "output/%(title)s.%(ext)s" "${{ inputs.url }}"
+          fi
+
+      - name: Đóng gói file tải về
+        uses: actions/upload-artifact@v4
+        with:
+          name: downloaded-media
+          path: output/*
