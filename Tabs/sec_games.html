@@ -1,107 +1,138 @@
-<section id="section_sec_games" class="kp-sec-box-games liquid-glass">
+<section id="section-games-root" class="kp-section-block" style="margin-bottom:26px;">
   <style>
-    #section_sec_games {
-      border-radius: 24px;
-      padding: 16px;
-    }
-    .sec-games-header {
+    #section-games-root .sec-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       cursor: pointer;
+      padding: 6px 4px;
     }
-    .sec-games-track {
+    #section-games-root .sec-title-box {
       display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-    }
-    .sec-games-track::-webkit-scrollbar { display: none; }
-    .games-card-item {
-      min-width: 240px;
-      max-width: 240px;
-      border-radius: 20px;
-      overflow: hidden;
-      background: rgba(148, 163, 184, 0.12);
-      border: 1px solid var(--glass-border);
-      scroll-snap-align: start;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 0.25s ease;
-    }
-    .games-card-item:hover { transform: translateY(-3px); }
-    .games-cover-box {
-      position: relative;
-      height: 125px;
-      width: 100%;
-    }
-    .games-cover-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .games-card-body {
-      padding: 11px;
-      display: flex;
-      gap: 10px;
       align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    #section-games-root .sec-icon-pill {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    #section-games-root .games-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+    }
+    #section-games-root .games-track::-webkit-scrollbar { display: none; }
+    #section-games-root .games-track.dir-vertical {
+      flex-direction: column;
+      max-height: 340px;
+      overflow-y: auto;
+    }
+    #section-games-root .game-card-item {
+      flex: 0 0 275px;
+      max-width: 275px;
+      padding: 13px;
+      border-radius: 22px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    #section-games-root .game-card-item:active { transform: scale(0.97); }
+    @media (min-width: 960px) {
+      #section-games-root .game-card-item {
+        flex: 0 0 300px;
+        max-width: 300px;
+      }
     }
   </style>
 
-  <div class="sec-games-header" id="secGamesHeaderTrigger">
-    <div style="min-width:0; flex:1;">
-      <h2 id="secGamesTitle" style="margin:0 0 3px 0; font-size:17px; display:flex; align-items:center; gap:8px;"></h2>
-      <p id="secGamesDesc" class="clamp-1" style="margin:0; font-size:12.5px; color:var(--text-secondary);"></p>
+  <div class="sec-head" id="sec-games-header" onclick="KPazzApp.openSectionAllModal('sec_games')">
+    <div class="sec-title-box">
+      <div class="sec-icon-pill" id="sec-games-icon-slot"></div>
+      <div style="min-width:0;">
+        <h3 id="sec-games-title" class="line-clamp-1" style="margin:0;font-size:17px;font-weight:800;">Trò Chơi Nổi Bật</h3>
+        <p id="sec-games-desc" class="line-clamp-2" style="margin:2px 0 0 0;font-size:12.5px;color:var(--text-sub);"></p>
+      </div>
     </div>
-    <span style="font-size:12px; font-weight:700; color:var(--accent); white-space:nowrap;">
-      Tất cả <i class="fa-solid fa-chevron-right"></i>
-    </span>
+    <span style="font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap;margin-left:8px;">Tất cả ›</span>
   </div>
 
-  <div class="sec-games-track" id="secGamesTrack"></div>
+  <div class="games-track" id="sec-games-track"></div>
 
   <script>
-    (function initSecGames() {
-      const key = 'sec_games';
-      const meta = (KPazzApp.setup.sectionsMeta && KPazzApp.setup.sectionsMeta[key]) || {};
-      const items = KPazzApp.sectionsData[key] || [];
+    (() => {
+      function renderGamesSection(appState) {
+        const cfg = appState.setup?.sectionsConfig?.sec_games || {};
+        const items = appState.sectionsData?.sec_games || [];
+        document.getElementById('sec-games-title').textContent = cfg.title || 'Trò Chơi Nổi Bật';
+        document.getElementById('sec-games-desc').textContent = cfg.description || '';
 
-      document.getElementById('secGamesTitle').innerHTML = `${KPazzApp.renderIconHtml(meta.icon, meta.iconColor)} <span>${meta.title || 'Trò Chơi'}</span>`;
-      document.getElementById('secGamesDesc').textContent = meta.description || '';
-      document.getElementById('secGamesHeaderTrigger').onclick = () => KPazzApp.openSectionAllModal(key, meta.title, meta.description);
+        const iconSlot = document.getElementById('sec-games-icon-slot');
+        const iconVal = cfg.icon || 'gamepad';
+        if (iconVal.match(/\.(svg|png|jpg|jpeg|webp)$/i) || iconVal.startsWith('http')) {
+          iconSlot.innerHTML = `<img src="${iconVal}" style="width:22px;height:22px;object-fit:contain;" />`;
+        } else {
+          iconSlot.innerHTML = `<i data-lucide="${iconVal}" style="width:20px;height:20px;color:${cfg.iconColor || '#ff4757'};"></i>`;
+        }
 
-      const track = document.getElementById('secGamesTrack');
-      track.innerHTML = items.map(it => `
-        <article class="games-card-item" onclick="KPazzApp.openItemById('${it.id}')">
-          <div class="games-cover-box">
-            <img src="${it.banner || it.icon}" alt="${it.title}" />
-            <span class="time-badge" style="position:absolute; top:8px; left:8px; background:rgba(15,23,42,0.72); color:#fff;">
-              ${KPazzApp.formatRelativeDate(it.date)}
-            </span>
-          </div>
-          <div class="games-card-body">
-            <img src="${it.icon}" alt="" style="width:44px;height:44px;border-radius:11px;object-fit:cover;flex-shrink:0;" />
-            <div style="min-width:0;flex:1;">
-              <div class="clamp-2" style="font-size:13.5px;font-weight:700;line-height:1.25;">${it.title}</div>
-              <div class="clamp-2" style="font-size:11px;color:var(--text-secondary);margin-top:2px;">${it.description}</div>
+        const track = document.getElementById('sec-games-track');
+        if (cfg.direction === 'up' || cfg.direction === 'down') track.classList.add('dir-vertical');
+
+        track.innerHTML = items.map(it => `
+          <article class="game-card-item card-style-${cfg.cardStyle || 2}" data-item-id="${it.id}" onclick="KPazzApp.openDetailModal('${it.id}')">
+            <div style="display:flex;align-items:center;gap:11px;">
+              <img src="${it.icon}" style="width:54px;height:54px;border-radius:14px;object-fit:cover;flex-shrink:0;" alt="" />
+              <div style="min-width:0;flex:1;">
+                <div class="line-clamp-2" style="font-size:14.5px;font-weight:800;line-height:1.25;">${it.title}</div>
+                <div style="font-size:11.5px;color:var(--accent);font-weight:700;margin-top:3px;">${KPazzApp.formatRelativeDate(it.date)}</div>
+              </div>
             </div>
-          </div>
-        </article>
-      `).join('');
+            <p class="line-clamp-2" style="margin:0;font-size:12.5px;color:var(--text-sub);line-height:1.4;">${it.description}</p>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-top:6px;border-top:1px solid var(--glass-border);">
+              <span style="font-size:11.5px;color:var(--text-muted);">${it.fileType} • ${it.fileSize}</span>
+              ${it.isApp ? `
+                <button class="kp-btn primary" style="padding:6px 12px;font-size:12px;border-radius:99px;" onclick="event.stopPropagation();KPazzApp.openDownloadModal('${it.id}')">
+                  <i data-lucide="download" style="width:13px;height:13px;color:#fff;"></i> Tải
+                </button>
+              ` : ''}
+            </div>
+          </article>
+        `).join('');
 
-      if (meta.autoplay) {
-        let idx = 0;
-        setInterval(() => {
-          if (!items.length) return;
-          idx = (idx + 1) % items.length;
-          if (!meta.loop && idx === 0) return;
-          const card = track.children[idx];
-          if (card) track.scrollTo({ left: card.offsetLeft - 16, behavior: 'smooth' });
-        }, Number(meta.slideTime) || 4500);
+        if (cfg.autoplay) {
+          setInterval(() => {
+            const step = (cfg.direction === 'right' || cfg.direction === 'down') ? -285 : 285;
+            if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 10 && step > 0) {
+              if (cfg.loop !== false) track.scrollTo({ left: 0, behavior: 'smooth' });
+            } else {
+              track.scrollBy({ left: step, behavior: 'smooth' });
+            }
+          }, cfg.slideTime || 4500);
+        }
+        if (window.lucide) lucide.createIcons();
       }
+
+      if (window.KPazzApp?.state?.sectionsData?.sec_games) renderGamesSection(window.KPazzApp.state);
+      else window.addEventListener('KPazzDataReady', e => renderGamesSection(e.detail));
     })();
   </script>
 </section>

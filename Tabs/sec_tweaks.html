@@ -1,0 +1,90 @@
+<section id="section-tweaks-root" class="kp-section-block" style="margin-bottom:26px;">
+  <style>
+    #section-tweaks-root .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      cursor: pointer;
+      padding: 6px 4px;
+    }
+    #section-tweaks-root .news-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+    #section-tweaks-root .news-track::-webkit-scrollbar { display: none; }
+    #section-tweaks-root .news-card {
+      flex: 0 0 290px;
+      max-width: 290px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      cursor: pointer;
+    }
+  </style>
+
+  <div class="sec-head" onclick="KPazzApp.openSectionAllModal('sec_tweaks')">
+    <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+      <div id="sec-tweaks-icon-slot" style="width:38px;height:38px;border-radius:12px;background:var(--glass-bg-strong);border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;"></div>
+      <div style="min-width:0;">
+        <h3 id="sec-tweaks-title" class="line-clamp-1" style="margin:0;font-size:17px;font-weight:800;">Tin Tức & Thủ Thuật</h3>
+        <p id="sec-tweaks-desc" class="line-clamp-2" style="margin:2px 0 0 0;font-size:12.5px;color:var(--text-sub);"></p>
+      </div>
+    </div>
+    <span style="font-size:12.5px;font-weight:700;color:var(--accent);white-space:nowrap;margin-left:8px;">Tất cả ›</span>
+  </div>
+
+  <div class="news-track" id="sec-tweaks-track"></div>
+
+  <script>
+    (() => {
+      function renderTweaksSection(appState) {
+        const cfg = appState.setup?.sectionsConfig?.sec_tweaks || {};
+        const items = appState.sectionsData?.sec_tweaks || [];
+        document.getElementById('sec-tweaks-title').textContent = cfg.title || 'Tin Tức & Thủ Thuật';
+        document.getElementById('sec-tweaks-desc').textContent = cfg.description || '';
+
+        const iconSlot = document.getElementById('sec-tweaks-icon-slot');
+        const iconVal = cfg.icon || 'sparkles';
+        if (iconVal.match(/\.(svg|png|jpg|jpeg|webp)$/i) || iconVal.startsWith('http')) {
+          iconSlot.innerHTML = `<img src="${iconVal}" style="width:22px;height:22px;object-fit:contain;" />`;
+        } else {
+          iconSlot.innerHTML = `<i data-lucide="${iconVal}" style="width:20px;height:20px;color:${cfg.iconColor || '#ffa502'};"></i>`;
+        }
+
+        const track = document.getElementById('sec-tweaks-track');
+        track.innerHTML = items.map(it => `
+          <article class="news-card card-style-${cfg.cardStyle || 8}" data-item-id="${it.id}" onclick="KPazzApp.openDetailModal('${it.id}')">
+            <img src="${it.banner || it.icon}" style="width:100%;height:130px;object-fit:cover;display:block;" alt="" />
+            <div style="padding:13px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
+                <span style="font-size:11px;font-weight:700;color:var(--accent);">${it.category || 'Bài viết'}</span>
+                <span style="font-size:11px;color:var(--text-muted);">${KPazzApp.formatRelativeDate(it.date)}</span>
+              </div>
+              <div class="line-clamp-2" style="font-size:14.5px;font-weight:800;line-height:1.3;">${it.title}</div>
+              <p class="line-clamp-2" style="margin:5px 0 0 0;font-size:12.5px;color:var(--text-sub);">${it.description}</p>
+            </div>
+          </article>
+        `).join('');
+
+        if (cfg.autoplay) {
+          setInterval(() => {
+            if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 10) track.scrollTo({ left: 0, behavior: 'smooth' });
+            else track.scrollBy({ left: 300, behavior: 'smooth' });
+          }, cfg.slideTime || 5500);
+        }
+        if (window.lucide) lucide.createIcons();
+      }
+
+      if (window.KPazzApp?.state?.sectionsData?.sec_tweaks) renderTweaksSection(window.KPazzApp.state);
+      else window.addEventListener('KPazzDataReady', e => renderTweaksSection(e.detail));
+    })();
+  </script>
+</section>

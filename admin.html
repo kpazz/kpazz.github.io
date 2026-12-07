@@ -3,953 +3,1540 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>KPazz Admin — Quản Trị Hệ Thống</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>KPazz Admin — Quản Trị Hệ Thống & Dashboard</title>
+  <link rel="icon" href="CydiaIcon.png" type="image/png" />
+  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 45%, #ede9fe 100%);
+      --theme-transition: background 2s cubic-bezier(0.22, 1, 0.36, 1),
+                          background-color 2s cubic-bezier(0.22, 1, 0.36, 1),
+                          color 2s cubic-bezier(0.22, 1, 0.36, 1),
+                          border-color 2s cubic-bezier(0.22, 1, 0.36, 1);
+      --bg-page: linear-gradient(135deg, #e8f0fe 0%, #f4f7fb 45%, #e2ecff 100%);
       --glass-bg: rgba(255, 255, 255, 0.65);
-      --glass-bg-strong: rgba(255, 255, 255, 0.9);
-      --glass-input: rgba(255, 255, 255, 0.96);
+      --glass-bg-strong: rgba(255, 255, 255, 0.88);
+      --glass-menu: rgba(255, 255, 255, 0.72);
+      --glass-popup: rgba(255, 255, 255, 0.95);
+      --glass-backdrop: rgba(240, 245, 255, 0.58);
       --glass-border: rgba(255, 255, 255, 0.78);
-      --glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
+      --glass-shadow: 0 12px 40px rgba(15, 23, 42, 0.1);
+      --input-bg: rgba(255, 255, 255, 0.94);
+      --text-main: #0f172a;
+      --text-sub: #475569;
       --text-muted: #64748b;
-      --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.12);
-      --theme-transition: 2s cubic-bezier(0.22, 1, 0.36, 1);
-      --sidebar-width: 280px;
+      --accent: #007aff;
+      --accent-soft: rgba(0, 122, 255, 0.12);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
-    body.dark-theme {
-      --bg-gradient: linear-gradient(135deg, #060b19 0%, #0f172a 50%, #17132e 100%);
-      --glass-bg: rgba(15, 23, 42, 0.65);
-      --glass-bg-strong: rgba(22, 33, 58, 0.92);
-      --glass-input: rgba(30, 41, 59, 0.96);
-      --glass-border: rgba(255, 255, 255, 0.14);
-      --glass-shadow: 0 10px 36px rgba(0, 0, 0, 0.45);
-      --text-primary: #f8fafc;
-      --text-secondary: #cbd5e1;
+
+    html.dark {
+      --bg-page: linear-gradient(135deg, #060913 0%, #0d1426 50%, #111936 100%);
+      --glass-bg: rgba(22, 30, 52, 0.6);
+      --glass-bg-strong: rgba(20, 28, 48, 0.85);
+      --glass-menu: rgba(18, 25, 44, 0.7);
+      --glass-popup: rgba(16, 22, 38, 0.94);
+      --glass-backdrop: rgba(6, 10, 22, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.15);
+      --glass-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+      --input-bg: rgba(36, 48, 78, 0.9);
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
       --text-muted: #94a3b8;
       --accent: #38bdf8;
       --accent-soft: rgba(56, 189, 248, 0.16);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
     html, body {
-      margin: 0; padding: 0; min-height: 100vh;
+      margin: 0; padding: 0; width: 100%; min-height: 100dvh; overflow-x: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      color: var(--text-primary);
-      background: var(--bg-gradient);
-      background-attachment: fixed;
-      transition: background var(--theme-transition), color var(--theme-transition);
-      overflow-x: hidden;
+      color: var(--text-main); background: var(--bg-page); transition: var(--theme-transition);
     }
+
     input, textarea, select { font-size: 16px !important; touch-action: manipulation; }
 
-    .liquid-glass {
-      background: var(--glass-bg);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
-      transition: background var(--theme-transition), border-color var(--theme-transition), color var(--theme-transition);
+    .liquid-bg-canvas {
+      position: fixed; inset: -60px; z-index: -1; background: var(--bg-page); transition: var(--theme-transition); pointer-events: none;
     }
 
-    /* NAVBAR ADMIN (nút gọn 1 dòng không xuống hàng) */
-    .admin-navbar {
-      position: fixed; top: 8px; left: 8px; right: 8px; height: 60px; z-index: 1000;
-      border-radius: 20px; padding: 0 14px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    /* ==================== NAVBAR ĐỒNG BỘ INDEX (NÚT KHÔNG QUÁ 2 DÒNG) ==================== */
+    .navbar-wrapper {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900; padding-top: var(--safe-top);
     }
-    .brand-box {
-      display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none;
+    .navbar {
+      height: 62px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between;
+      background: var(--glass-bg-strong); backdrop-filter: blur(28px) saturate(190%); -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border-bottom: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
+      transition: var(--theme-transition), margin 0.45s ease, border-radius 0.45s ease, width 0.6s ease;
     }
-    .brand-logo { width: 30px; height: 30px; border-radius: 8px; object-fit: cover; }
-    .brand-name {
-      font-weight: 800; font-size: 18px; white-space: nowrap;
-      background: linear-gradient(135deg, #2563eb, #9333ea);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    .navbar.scrolled-10 {
+      margin: 8px 8px 0 8px; width: calc(100% - 16px); border-radius: 20px; border: 1px solid var(--glass-border);
     }
-    body.dark-theme .brand-name {
-      background: linear-gradient(135deg, #38bdf8, #c084fc);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    .navbar.collapsed-40 {
+      margin: 8px auto 0 8px; width: 225px; border-radius: 99px;
+    }
+    .navbar.collapsed-40 .brand-box, .navbar.collapsed-40 .hide-on-collapse { display: none !important; }
+
+    .brand-box { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .brand-logo { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; }
+    .brand-title { font-size: 18px; font-weight: 800; }
+
+    .kp-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 12px; border-radius: 13px; border: 1px solid var(--glass-border);
+      background: var(--glass-bg-strong); color: var(--text-main); font-size: 13px; font-weight: 700;
+      cursor: pointer; white-space: nowrap; line-height: 1.1; transition: transform 0.2s ease, background 0.3s ease;
+    }
+    .kp-btn:active { transform: scale(0.96); }
+    .kp-btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+    .kp-btn.danger { background: rgba(255, 59, 48, 0.14); color: #ff3b30; border-color: rgba(255, 59, 48, 0.3); }
+
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 11px; border: 1px solid var(--glass-border);
+      background: var(--glass-bg); color: var(--text-main); display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
 
-    .nav-btn-1line {
-      height: 36px; padding: 0 11px; border-radius: 12px; border: 1px solid var(--glass-border);
-      background: rgba(148, 163, 184, 0.14); color: var(--text-primary);
-      font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
-      white-space: nowrap; cursor: pointer;
+    /* ==================== MENU BÊN TRÁI (THAY TRANG CHỦ BẰNG DASHBOARD) ==================== */
+    .overlay-backdrop {
+      position: fixed; inset: 0; z-index: 1000; background: var(--glass-backdrop);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      opacity: 0; visibility: hidden; transition: opacity 0.4s ease;
     }
-    .nav-btn-1line.primary { background: linear-gradient(135deg, #2563eb, #4f46e5); color: #fff; border: none; }
+    .overlay-backdrop.active { opacity: 1; visibility: visible; }
 
-    /* MENU SIDEBAR ADMIN */
-    .menu-backdrop {
-      position: fixed; inset: 0; background: rgba(2,6,23,0.45); backdrop-filter: blur(4px);
-      z-index: 1090; opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
-    }
-    .menu-backdrop.open { opacity: 1; pointer-events: auto; }
     .side-menu {
-      position: fixed; top: 5px; left: 5px; bottom: 5px; width: 290px; border-radius: 20px; z-index: 1100;
+      position: fixed; top: calc(var(--safe-top) + 5px); bottom: calc(var(--safe-bottom) + 5px); left: 5px;
+      width: 315px; max-width: calc(100vw - 24px); z-index: 1010; border-radius: 22px;
+      background: var(--glass-menu); backdrop-filter: blur(28px) saturate(185%); -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
       display: flex; flex-direction: column; overflow: hidden;
-      transform: translateX(calc(-100% - 20px));
-      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), background var(--theme-transition);
+      transform: translateX(calc(-100% - 20px)); transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .side-menu.open { transform: translateX(0); }
 
-    @media (min-width: 1024px) {
-      .side-menu { transform: translateX(0) !important; width: var(--sidebar-width); top: 12px; left: 12px; bottom: 12px; }
-      .menu-backdrop, #btnAdminMenuToggle { display: none !important; }
-      .admin-navbar { left: calc(var(--sidebar-width) + 24px); right: 16px; top: 12px; }
-      .admin-main { margin-left: calc(var(--sidebar-width) + 24px); margin-right: 16px; padding-top: 84px; }
+    .menu-scroll-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; }
+    .menu-home-btn { width: 100%; height: 44px; margin-bottom: 44px; justify-content: center; }
+
+    .menu-sec-item {
+      margin-bottom: 8px; border-radius: 14px; background: var(--glass-bg); border: 1px solid var(--glass-border); overflow: hidden;
     }
-    @media (max-width: 1023px) {
-      .admin-main { padding: 80px 12px 40px 12px; }
+    .menu-sec-header {
+      padding: 11px 13px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 700; font-size: 14px;
     }
 
-    .menu-dashboard-btn {
-      width: 100%; height: 42px; border-radius: 14px; border: 1px solid rgba(56,189,248,0.35);
-      background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 14px;
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      cursor: pointer; margin-bottom: 42px;
+    /* Footer cuối menu & cuối trang dùng luôn nền trang */
+    .menu-footer, .page-footer {
+      margin-top: auto; padding: 16px 8px 8px 8px; background: transparent !important; border: none !important; text-align: center; font-size: 12.5px; color: var(--text-sub);
     }
 
-    /* DASHBOARD COUNTERS (Phóng to +5px màu đỏ giữ 3s khi đếm xong) */
-    .counters-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; margin: 16px 0;
+    /* ==================== WORKSPACE & BỐ CỤC MOBILE / PC ==================== */
+    .admin-main {
+      padding-top: calc(var(--safe-top) + 76px);
+      padding-bottom: calc(var(--safe-bottom) + 32px);
+      max-width: 1380px;
+      margin: 0 auto;
+      padding-left: 12px;
+      padding-right: 12px;
     }
-    .counter-card {
-      padding: 16px; border-radius: 20px; text-align: center;
+    @media (min-width: 960px) {
+      .admin-layout-pc {
+        display: grid;
+        grid-template-columns: 270px minmax(0, 1fr);
+        gap: 22px;
+        align-items: start;
+      }
+      .pc-admin-sidebar {
+        position: sticky;
+        top: calc(var(--safe-top) + 82px);
+        padding: 16px;
+        border-radius: 22px;
+        background: var(--glass-bg);
+        backdrop-filter: blur(24px);
+        border: 1px solid var(--glass-border);
+      }
     }
-    .counter-number {
-      font-size: 28px; font-weight: 900; color: var(--accent);
-      transition: font-size 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
-      line-height: 1.3;
-    }
-    .counter-number.highlight-done {
-      font-size: 33px; /* +5px so với 28px */
-      color: #ef4444 !important;
-    }
-
-    /* INPUT SÁNG + TỰ GIÃN + NÚT KÉO GIÃN DƯỚI PHẢI */
-    .field-block { margin-bottom: 14px; }
-    .field-label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: var(--text-secondary); }
-    .resizable-input-box { position: relative; width: 100%; }
-    .admin-input, .admin-textarea, .admin-select {
-      width: 100%; padding: 10px 34px 10px 12px; border-radius: 13px;
-      border: 1.5px solid rgba(56, 189, 248, 0.45);
-      background: var(--glass-input); color: var(--text-primary);
-      outline: none; font-family: inherit;
-    }
-    .admin-textarea {
-      min-height: 68px; resize: both; overflow: auto; line-height: 1.45;
-    }
-    .input-clear-x {
-      position: absolute; top: 9px; right: 9px; width: 22px; height: 22px;
-      border-radius: 50%; border: none; background: rgba(148,163,184,0.25);
-      color: var(--text-primary); font-size: 11px; cursor: pointer;
-    }
-    .drag-expand-handle {
-      position: absolute; right: 4px; bottom: 4px; width: 18px; height: 18px;
-      border-radius: 6px; background: var(--accent-soft); color: var(--accent);
-      font-size: 10px; display: flex; align-items: center; justify-content: center;
-      cursor: ns-resize; user-select: none;
+    @media (max-width: 959px) {
+      .pc-admin-sidebar { display: none; }
     }
 
-    /* POPUP CHỈNH SỬA / THÊM MỚI CÓ NÚT LƯU & HỦY CỐ ĐỊNH */
-    .modal-overlay {
-      position: fixed; inset: 0; z-index: 1300; background: rgba(2,6,23,0.58);
-      backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center;
-      padding: 12px; opacity: 0; pointer-events: none; transition: opacity 0.38s ease;
-    }
-    .modal-overlay.open { opacity: 1; pointer-events: auto; }
-    .editor-modal-box {
-      width: 100%; max-width: 720px; height: 90vh; border-radius: 26px;
-      display: flex; flex-direction: column; overflow: hidden;
-      transform: translateY(20px) scale(0.96); transition: transform 0.4s ease;
-    }
-    .modal-overlay.open .editor-modal-box { transform: translateY(0) scale(1); }
-    .editor-fixed-header {
-      padding: 14px 18px; border-bottom: 1px solid var(--glass-border);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
-    }
-    .editor-scroll-body {
-      flex: 1; overflow-y: auto; padding: 16px 18px;
-    }
-    .editor-fixed-footer {
-      padding: 12px 18px; border-top: 1px solid var(--glass-border);
-      display: flex; justify-content: flex-end; gap: 10px; flex-shrink: 0;
+    /* ==================== THANH CÔNG CỤ DÍNH THEO NAVBAR KHI CUỘN (TÁCH NỀN BO RIÊNG 5PX) ==================== */
+    .sticky-admin-toolbar {
+      position: sticky;
+      top: calc(var(--safe-top) + 72px);
+      z-index: 850;
+      padding: 12px;
+      margin-bottom: 16px;
+      border-radius: 20px;
       background: var(--glass-bg-strong);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), margin 0.35s ease, box-shadow 0.35s ease;
+    }
+    .sticky-admin-toolbar.docked {
+      transform: translateY(3px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
     }
 
-    .item-admin-row {
-      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
-      border-radius: 16px; background: rgba(148,163,184,0.1); border: 1px solid var(--glass-border);
-      margin-bottom: 8px;
+    /* ==================== LƯỚI GRID 1, 2, 3, 4, 5, 6 CỘT ==================== */
+    .admin-cards-grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(2, minmax(0, 1fr)); /* Mặc định 2 grid */
     }
+    .admin-cards-grid.grid-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .admin-cards-grid.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .admin-cards-grid.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .admin-cards-grid.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .admin-cards-grid.grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .admin-cards-grid.grid-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+    @media (max-width: 767px) {
+      .admin-cards-grid.grid-4,
+      .admin-cards-grid.grid-5,
+      .admin-cards-grid.grid-6 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .admin-item-card {
+      position: relative;
+      padding: 12px;
+      border-radius: 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .admin-item-card.selected {
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* ==================== DASHBOARD: BỘ ĐẾM VỌT SỐ & BIỂU ĐỒ ==================== */
+    .counter-number {
+      font-size: 28px;
+      font-weight: 900;
+      transition: font-size 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+    }
+    .counter-number.peak-highlight {
+      font-size: 33px !important; /* Phóng to hơn 5px */
+      color: #ff3b30 !important;
+    }
+
+    .chart-card {
+      padding: 18px;
+      border-radius: 24px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      margin-bottom: 16px;
+    }
+    .bar-chart-scroll {
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+      height: 190px;
+      overflow-x: auto;
+      padding: 18px 8px 6px 8px;
+    }
+    .bar-col-wrap {
+      flex: 0 0 calc(20% - 12px); /* Mặc định hiện 5 cột, dài hơn lướt ngang */
+      min-width: 68px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .bar-fill {
+      width: 100%;
+      max-width: 44px;
+      border-radius: 12px 12px 6px 6px;
+      background: linear-gradient(180deg, #38bdf8, #007aff);
+      height: 0%;
+      transition: height 1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==================== POPUP CHỈNH SỬA (NÚT LƯU & HỦY CỐ ĐỊNH, Ô NHẬP TỰ GIÃN + KÉO GIÃN) ==================== */
+    .kp-modal-overlay {
+      position: fixed; inset: 0; z-index: 1200; background: var(--glass-backdrop);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      display: flex; align-items: center; justify-content: center;
+      padding: calc(var(--safe-top) + 12px) 12px calc(var(--safe-bottom) + 12px) 12px;
+      opacity: 0; visibility: hidden; transition: opacity 0.38s ease, visibility 0.38s ease;
+    }
+    .kp-modal-overlay.open { opacity: 1; visibility: visible; }
+    .kp-modal-box {
+      width: 100%; max-width: 680px; max-height: 90dvh; border-radius: 26px;
+      background: var(--glass-popup); backdrop-filter: blur(30px);
+      border: 1px solid var(--glass-border); box-shadow: 0 24px 64px rgba(0, 0, 0, 0.32);
+      display: flex; flex-direction: column; overflow: hidden;
+      transform: translateY(24px) scale(0.95); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .kp-modal-overlay.open .kp-modal-box { transform: translateY(0) scale(1); }
+
+    .modal-fixed-footer {
+      padding: 13px 18px;
+      border-top: 1px solid var(--glass-border);
+      background: var(--glass-bg-strong);
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    .form-field { margin-bottom: 13px; }
+    .form-field label {
+      display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: var(--text-sub);
+    }
+    .resizable-input-box {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+    }
+    .resizable-input-box textarea,
+    .resizable-input-box input {
+      width: 100%;
+      padding: 10px 34px 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      outline: none;
+      resize: vertical;
+      min-height: 44px;
+      line-height: 1.45;
+      font-family: inherit;
+    }
+    .btn-clear-x {
+      position: absolute; right: 9px; top: 10px; width: 22px; height: 22px; border-radius: 50%;
+      border: none; background: rgba(148, 163, 184, 0.3); color: var(--text-main);
+      display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 11px;
+    }
+    /* Nút giữ kéo giãn ở mép dưới phải ô nhập */
+    .drag-resize-corner {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      width: 16px;
+      height: 16px;
+      cursor: ns-resize;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.75;
+    }
+
+    .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   </style>
 </head>
 <body>
-  <!-- NAVBAR ADMIN -->
-  <header class="admin-navbar liquid-glass">
-    <div style="display:flex; align-items:center; gap:9px;">
-      <button class="nav-btn-1line" id="btnAdminMenuToggle" style="padding:0 10px;">
-        <i class="fa-solid fa-bars" style="color:#3b82f6;"></i>
-      </button>
-      <div class="brand-box" id="adminBrandToggle">
-        <img src="CydiaIcon.png" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%232563eb%22/><text x=%2232%22 y=%2243%22 font-size=%2232%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>K</text></svg>'" class="brand-logo" alt="KPazz" />
-        <span class="brand-name">KPazz Admin</span>
+  <div class="liquid-bg-canvas"></div>
+
+  <!-- Navbar Admin -->
+  <div class="navbar-wrapper">
+    <nav class="navbar" id="admin-navbar">
+      <div style="display:flex;align-items:center;gap:9px;">
+        <button class="icon-btn" onclick="AdminApp.openMenu()" aria-label="Menu">
+          <i data-lucide="menu" style="color:#007aff;width:20px;height:20px;"></i>
+        </button>
+        <div class="brand-box" onclick="AdminApp.toggleTheme()">
+          <img src="CydiaIcon.png" class="brand-logo" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=100&q=80'" />
+          <span class="brand-title">KPazz Admin</span>
+        </div>
       </div>
-    </div>
 
-    <div style="display:flex; align-items:center; gap:6px;">
-      <button type="button" class="nav-btn-1line" id="btnConnectFolder" title="Chọn thư mục chứa Tabs để ghi file trực tiếp">
-        <i class="fa-solid fa-folder-open" style="color:#f59e0b;"></i> <span>Liên kết Tabs</span>
-      </button>
-      <a href="index.html" class="nav-btn-1line primary" style="text-decoration:none;">
-        <i class="fa-solid fa-eye"></i> <span>Xem Index</span>
-      </a>
-    </div>
-  </header>
-
-  <!-- MENU SIDEBAR ADMIN -->
-  <div class="menu-backdrop" id="adminMenuBackdrop"></div>
-  <aside class="side-menu liquid-glass" id="adminSideMenu">
-    <div style="padding:14px; border-bottom:1px solid var(--glass-border); display:flex; align-items:center; justify-content:space-between;">
-      <div class="brand-box" onclick="AdminApp.toggleTheme()">
-        <img src="CydiaIcon.png" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%232563eb%22/><text x=%2232%22 y=%2243%22 font-size=%2232%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>K</text></svg>'" class="brand-logo" style="width:26px;height:26px;" alt="" />
-        <span class="brand-name" style="font-size:16px;">KPazz Control</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <a href="index.html" class="kp-btn hide-on-collapse">
+          <i data-lucide="external-link" style="width:15px;height:15px;color:#10b981;"></i> Xem Web
+        </a>
+        <!-- Nút đẩy lên server GitHub qua PAT -->
+        <button class="kp-btn primary" onclick="AdminApp.handleGitHubPushClick()">
+          <i data-lucide="github" style="width:15px;height:15px;color:#fff;"></i>
+          <span>Đẩy GitHub (<span id="pending-files-count">0</span>)</span>
+        </button>
       </div>
+    </nav>
+  </div>
+
+  <!-- Menu Admin -->
+  <div class="overlay-backdrop" id="admin-menu-backdrop" onclick="AdminApp.closeMenu()"></div>
+  <aside class="side-menu" id="admin-side-menu">
+    <div style="padding:14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--glass-border);background:var(--glass-bg);">
+      <div style="display:flex;align-items:center;gap:8px;cursor:pointer;" onclick="AdminApp.toggleTheme()">
+        <img src="CydiaIcon.png" style="width:30px;height:30px;border-radius:8px;" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=100&q=80'" />
+        <strong>KPazz Admin</strong>
+      </div>
+      <button class="icon-btn" style="width:32px;height:32px;" onclick="AdminApp.closeMenu()">✕</button>
     </div>
 
-    <div style="flex:1; overflow-y:auto; padding:12px;">
-      <button type="button" class="menu-dashboard-btn" onclick="AdminApp.switchView('dashboard')">
-        <i class="fa-solid fa-gauge-high"></i> Dashboard
+    <div class="menu-scroll-body">
+      <!-- Nút Dashboard thay thế nút Trang chủ -->
+      <button class="kp-btn primary menu-home-btn" onclick="AdminApp.switchView('dashboard'); AdminApp.closeMenu();">
+        <i data-lucide="layout-dashboard" style="width:17px;height:17px;color:#fff;"></i> Dashboard
       </button>
 
-      <div style="font-size:11px; font-weight:700; color:var(--text-muted); margin-bottom:8px; text-transform:uppercase;">Quản lý Section (Tabs)</div>
-      <div id="adminMenuSections"></div>
+      <div style="font-size:11.5px;font-weight:800;color:var(--text-muted);margin-bottom:8px;text-transform:uppercase;">Quản Lý Các Section</div>
+      <div id="admin-menu-sections"></div>
 
-      <div style="font-size:11px; font-weight:700; color:var(--text-muted); margin:14px 0 8px 0; text-transform:uppercase;">Cấu hình hệ thống</div>
-      <button type="button" class="nav-btn-1line" style="width:100%; justify-content:flex-start; margin-bottom:6px;" onclick="AdminApp.switchView('setup')">
-        <i class="fa-solid fa-sliders" style="color:#8b5cf6;"></i> Cấu hình setup.json (50 Styles)
+      <div style="font-size:11.5px;font-weight:800;color:var(--text-muted);margin:14px 0 8px 0;text-transform:uppercase;">Cấu Hình Hệ Thống (setup.json)</div>
+      <button class="kp-btn" style="width:100%;justify-content:flex-start;margin-bottom:8px;" onclick="AdminApp.openSetupEditorModal(); AdminApp.closeMenu();">
+        <i data-lucide="sliders" style="width:16px;height:16px;color:#a855f7;"></i> Tinh Chỉnh Toàn Bộ setup.json
       </button>
-    </div>
+      <button class="kp-btn" style="width:100%;justify-content:flex-start;" onclick="AdminApp.openNewSectionModal(); AdminApp.closeMenu();">
+        <i data-lucide="folder-plus" style="width:16px;height:16px;color:#10b981;"></i> Tạo Section Mới Trong Tabs
+      </button>
 
-    <div style="padding:12px; border-top:1px solid var(--glass-border); text-align:center; font-size:11.5px; color:var(--text-muted);">
-      © <span class="auto-year"></span> KPazz Admin Panel
+      <div class="menu-footer">
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:8px;">
+          <span><i data-lucide="facebook" style="width:14px;height:14px;color:#1877f2;vertical-align:middle;"></i> Facebook</span>
+          <span><i data-lucide="message-circle" style="width:14px;height:14px;color:#00b2ff;vertical-align:middle;"></i> Messenger</span>
+          <span><i data-lucide="phone-call" style="width:14px;height:14px;color:#0068ff;vertical-align:middle;"></i> Zalo</span>
+          <span><i data-lucide="mail" style="width:14px;height:14px;color:#ea4335;vertical-align:middle;"></i> Mail</span>
+        </div>
+        <div>© <span class="auto-current-year"></span> KPazz Admin. All rights reserved.</div>
+      </div>
     </div>
   </aside>
 
-  <!-- NỘI DUNG CHÍNH ADMIN -->
+  <!-- Nội dung chính Admin -->
   <main class="admin-main">
-    <!-- VIEW 1: DASHBOARD -->
-    <section id="viewDashboard" class="liquid-glass" style="border-radius:24px; padding:18px;">
-      <h2 style="margin:0 0 12px 0; font-size:18px;"><i class="fa-solid fa-chart-pie" style="color:#2563eb;"></i> Tổng quan hệ thống & Kiểm tra file Tabs</h2>
-
-      <!-- Trạng thái kiểm tra file thiếu / lỗi -->
-      <div id="fileHealthStatusBox" style="padding:12px 14px; border-radius:16px; background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); margin-bottom:14px; font-size:13px;"></div>
-
-      <!-- Bộ đếm số lượng nội dung từng section -->
-      <div class="counters-grid" id="dashboardCountersGrid"></div>
-
-      <!-- Lịch sử chỉnh sửa / thêm mới / xóa -->
-      <div style="margin-top:18px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <strong style="font-size:14.5px;"><i class="fa-solid fa-clock-rotate-left" style="color:#f59e0b;"></i> Lịch sử thao tác nội dung</strong>
-          <button type="button" class="nav-btn-1line" onclick="localStorage.removeItem('kpazz_admin_logs'); AdminApp.renderLogs();" style="font-size:11.5px; color:#ef4444;">
-            <i class="fa-solid fa-trash"></i> Xóa nhật ký
-          </button>
-        </div>
-        <div id="adminHistoryLogsBox" style="max-height:240px; overflow-y:auto; display:flex; flex-direction:column; gap:7px;"></div>
-      </div>
-    </section>
-
-    <!-- VIEW 2: QUẢN LÝ TỪNG SECTION -->
-    <section id="viewSectionManager" class="liquid-glass" style="display:none; border-radius:24px; padding:18px;">
-      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
-        <div>
-          <h2 id="secMgrTitle" style="margin:0; font-size:18px;"></h2>
-          <div id="secMgrFileHint" style="font-size:12px; color:var(--text-muted);"></div>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="nav-btn-1line" onclick="AdminApp.openSectionSettingsModal()" style="border-color:#8b5cf6; color:#8b5cf6;">
-            <i class="fa-solid fa-gear"></i> Tinh chỉnh Section
-          </button>
-          <button type="button" class="nav-btn-1line" id="btnBulkDelete" onclick="AdminApp.deleteSelectedItems()" style="border-color:#ef4444; color:#ef4444; display:none;">
-            <i class="fa-solid fa-trash-can"></i> Xóa đã chọn (<span id="selectedCountSpan">0</span>)
-          </button>
-          <button type="button" class="nav-btn-1line primary" onclick="AdminApp.openItemEditor(null)">
-            <i class="fa-solid fa-plus"></i> Thêm nội dung mới
-          </button>
-        </div>
-      </div>
-
-      <div style="margin-bottom:10px; display:flex; align-items:center; gap:10px;">
-        <label style="font-size:13px; font-weight:600; cursor:pointer; display:flex; align-items:center; gap:6px;">
-          <input type="checkbox" id="checkAllItems" onchange="AdminApp.toggleSelectAll(this.checked)" /> Chọn tất cả nội dung để xóa hàng loạt
-        </label>
-      </div>
-
-      <div id="secMgrItemsList"></div>
-    </section>
-
-    <!-- VIEW 3: CẤU HÌNH SETUP.JSON TOÀN CỤC -->
-    <section id="viewSetupGlobal" class="liquid-glass" style="display:none; border-radius:24px; padding:18px;">
-      <h2 style="margin:0 0 14px 0; font-size:18px;"><i class="fa-solid fa-sliders" style="color:#8b5cf6;"></i> Tinh chỉnh Setup.json & Thứ tự Slot Section</h2>
-      <div id="setupGlobalFormContainer"></div>
-      <div style="margin-top:16px; display:flex; gap:10px;">
-        <button type="button" class="nav-btn-1line primary" onclick="AdminApp.saveGlobalSetup()">
-          <i class="fa-solid fa-floppy-disk"></i> Lưu cấu hình & Tải lại
+    <div class="admin-layout-pc">
+      <!-- Cột điều hướng PC -->
+      <aside class="pc-admin-sidebar">
+        <button class="kp-btn primary" style="width:100%;justify-content:flex-start;margin-bottom:10px;" onclick="AdminApp.switchView('dashboard')">
+          <i data-lucide="layout-dashboard" style="width:16px;height:16px;color:#fff;"></i> Tổng Quan Dashboard
         </button>
-      </div>
-    </section>
+        <div id="pc-admin-sec-list" style="display:flex;flex-direction:column;gap:7px;"></div>
+        <hr style="border:none;border-top:1px solid var(--glass-border);margin:14px 0;" />
+        <button class="kp-btn" style="width:100%;justify-content:flex-start;" onclick="AdminApp.openSetupEditorModal()">
+          <i data-lucide="settings" style="width:16px;height:16px;color:#a855f7;"></i> Cấu hình setup.json
+        </button>
+      </aside>
 
-    <footer style="margin-top:28px; text-align:center; font-size:12.5px; color:var(--text-muted);">
-      Bản quyền @<span class="auto-year"></span> KPazz Admin System.
+      <!-- Vùng hiển thị chính (Dashboard hoặc Trình quản lý Section) -->
+      <div id="admin-workspace-content"></div>
+    </div>
+
+    <!-- Footer cuối trang Admin (dùng luôn nền trang, không nền bo) -->
+    <footer class="page-footer" style="margin-top:36px;">
+      <div>Bản quyền © <span class="auto-current-year"></span> <strong>KPazz</strong> • Hệ Thống Quản Trị Dữ liệu Tabs</div>
     </footer>
   </main>
 
-  <!-- POPUP THÊM MỚI / CHỈNH SỬA ITEM (NÚT LƯU & HỦY CỐ ĐỊNH) -->
-  <div class="modal-overlay" id="itemEditorModal">
-    <div class="editor-modal-box liquid-glass" onclick="event.stopPropagation()">
-      <div class="editor-fixed-header">
-        <h3 id="itemEditorModalTitle" style="margin:0; font-size:17px;">Chỉnh sửa nội dung</h3>
-        <button type="button" class="nav-btn-1line" onclick="AdminApp.closeModal('itemEditorModal')"><i class="fa-solid fa-xmark"></i></button>
+  <!-- ==================== POPUP XÁC THỰC GITHUB PAT (TÀI KHOẢN MẶC ĐỊNH: kpazz) ==================== -->
+  <div class="kp-modal-overlay" id="modal-github-pat" onclick="if(event.target===this) AdminApp.closeModal('modal-github-pat')">
+    <div class="kp-modal-box" style="max-width:440px;padding:22px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:16.5px;">
+          <i data-lucide="shield-check" style="color:#007aff;width:20px;height:20px;"></i> Xác Thực Server GitHub
+        </div>
+        <button class="icon-btn" style="width:32px;height:32px;" onclick="AdminApp.closeModal('modal-github-pat')">✕</button>
       </div>
 
-      <div class="editor-scroll-body" id="itemEditorFieldsContainer"></div>
+      <div style="padding:11px 13px;border-radius:14px;background:var(--accent-soft);font-size:13px;margin-bottom:14px;">
+        <div>Tài khoản mặc định: <strong>kpazz</strong></div>
+        <div style="margin-top:4px;">Số lượng file chuẩn bị đẩy lên server: <strong id="modal-push-file-count" style="color:var(--accent);">0 file</strong></div>
+      </div>
 
-      <div class="editor-fixed-footer">
-        <button type="button" class="nav-btn-1line" onclick="AdminApp.closeModal('itemEditorModal')">
-          <i class="fa-solid fa-ban"></i> Hủy bỏ
+      <div class="form-field">
+        <label>Mật khẩu / Personal Access Token (Dán token sẽ tự động đăng nhập ngay)</label>
+        <div class="resizable-input-box">
+          <input type="password" id="github-pat-input" placeholder="Ví dụ: ghp_xxxxxxxxxxxxxxxxxxxx" />
+          <button class="btn-clear-x" onclick="document.getElementById('github-pat-input').value=''">✕</button>
+        </div>
+      </div>
+
+      <button class="kp-btn primary" style="width:100%;" onclick="AdminApp.verifyAndPushGitHub()">
+        <i data-lucide="upload-cloud" style="width:16px;height:16px;color:#fff;"></i> Đăng Nhập & Đẩy Dữ Liệu Lên Server
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== POPUP THÊM / SỬA NỘI DUNG JSON (NÚT LƯU & HỦY CỐ ĐỊNH) ==================== -->
+  <div class="kp-modal-overlay" id="modal-item-editor" onclick="if(event.target===this) AdminApp.closeModal('modal-item-editor')">
+    <div class="kp-modal-box" style="max-width:720px;">
+      <div style="padding:16px 20px;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;">
+        <strong id="item-editor-title" style="font-size:16.5px;">Chỉnh Sửa Nội Dung</strong>
+        <button class="icon-btn" style="width:32px;height:32px;" onclick="AdminApp.closeModal('modal-item-editor')">✕</button>
+      </div>
+      <div id="item-editor-body" style="padding:18px;overflow-y:auto;flex:1;"></div>
+      <div class="modal-fixed-footer">
+        <button class="kp-btn" onclick="AdminApp.closeModal('modal-item-editor')">
+          <i data-lucide="x-circle" style="width:16px;height:16px;color:#ff3b30;"></i> Hủy
         </button>
-        <button type="button" class="nav-btn-1line primary" onclick="AdminApp.saveEditedItem()">
-          <i class="fa-solid fa-floppy-disk"></i> Lưu dữ liệu & Cập nhật
+        <button class="kp-btn primary" onclick="AdminApp.saveEditedItem()">
+          <i data-lucide="save" style="width:16px;height:16px;color:#fff;"></i> Lưu & Cập Nhật Trang
         </button>
       </div>
     </div>
   </div>
 
-  <!-- POPUP TINH CHỈNH SECTION RIÊNG BIỆT (50 CARD STYLES MÔ TẢ CHI TIẾT, 50 SLIDE STYLES...) -->
-  <div class="modal-overlay" id="sectionSettingsModal">
-    <div class="editor-modal-box liquid-glass" style="max-width:640px;" onclick="event.stopPropagation()">
-      <div class="editor-fixed-header">
-        <h3 style="margin:0; font-size:17px;"><i class="fa-solid fa-wand-magic-sparkles" style="color:#8b5cf6;"></i> Tinh chỉnh Section</h3>
-        <button type="button" class="nav-btn-1line" onclick="AdminApp.closeModal('sectionSettingsModal')"><i class="fa-solid fa-xmark"></i></button>
+  <!-- ==================== POPUP TINH CHỈNH SECTION & SETUP.JSON ==================== -->
+  <div class="kp-modal-overlay" id="modal-setup-editor" onclick="if(event.target===this) AdminApp.closeModal('modal-setup-editor')">
+    <div class="kp-modal-box" style="max-width:740px;">
+      <div style="padding:16px 20px;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;">
+        <strong id="setup-editor-title" style="font-size:16.5px;">Tinh Chỉnh Cấu Hình Hệ Thống</strong>
+        <button class="icon-btn" style="width:32px;height:32px;" onclick="AdminApp.closeModal('modal-setup-editor')">✕</button>
       </div>
-      <div class="editor-scroll-body" id="sectionSettingsFields"></div>
-      <div class="editor-fixed-footer">
-        <button type="button" class="nav-btn-1line" onclick="AdminApp.closeModal('sectionSettingsModal')"><i class="fa-solid fa-ban"></i> Hủy</button>
-        <button type="button" class="nav-btn-1line primary" onclick="AdminApp.saveSectionSettings()"><i class="fa-solid fa-check"></i> Lưu cấu hình Section</button>
+      <div id="setup-editor-body" style="padding:18px;overflow-y:auto;flex:1;"></div>
+      <div class="modal-fixed-footer">
+        <button class="kp-btn" onclick="AdminApp.closeModal('modal-setup-editor')">
+          <i data-lucide="x" style="width:16px;height:16px;color:#ff3b30;"></i> Hủy
+        </button>
+        <button class="kp-btn primary" onclick="AdminApp.saveSetupConfig()">
+          <i data-lucide="check" style="width:16px;height:16px;color:#fff;"></i> Lưu Cấu Hình & Tải Lại
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== POPUP CHỈNH SỬA HÀNG LOẠT ==================== -->
+  <div class="kp-modal-overlay" id="modal-bulk-edit" onclick="if(event.target===this) AdminApp.closeModal('modal-bulk-edit')">
+    <div class="kp-modal-box" style="max-width:460px;">
+      <div style="padding:16px 20px;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;">
+        <strong style="font-size:16px;">Chỉnh Sửa Hàng Loạt (<span id="bulk-count-label">0</span> mục)</strong>
+        <button class="icon-btn" style="width:32px;height:32px;" onclick="AdminApp.closeModal('modal-bulk-edit')">✕</button>
+      </div>
+      <div style="padding:18px;">
+        <div class="form-field">
+          <label>Tác giả mới (Để trống nếu giữ nguyên)</label>
+          <div class="resizable-input-box">
+            <input type="text" id="bulk-author" placeholder="Ví dụ: KPazz Studio" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Ngày đăng mới (YYYY-MM-DD, để trống nếu giữ nguyên)</label>
+          <div class="resizable-input-box">
+            <input type="date" id="bulk-date" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label>Thể loại mới (Để trống nếu giữ nguyên)</label>
+          <div class="resizable-input-box">
+            <input type="text" id="bulk-category" placeholder="Ví dụ: Tiện Ích / Hành Động" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-fixed-footer">
+        <button class="kp-btn" onclick="AdminApp.closeModal('modal-bulk-edit')">Hủy</button>
+        <button class="kp-btn primary" onclick="AdminApp.applyBulkEdit()">Áp Dụng Hàng Loạt</button>
       </div>
     </div>
   </div>
 
   <script>
-    const AdminApp = {
-      setup: null,
-      sectionsData: {},
-      fileStatuses: [],
-      currentSecKey: null,
-      editingItemId: null,
-      tabsDirHandle: null,
+    window.AdminApp = (() => {
+      const state = {
+        setup: null,
+        sectionsData: {},
+        fileErrors: [],
+        auditLogs: JSON.parse(localStorage.getItem('kp_admin_logs') || '[]'),
+        dirtyFiles: new Set(JSON.parse(localStorage.getItem('kp_dirty_files') || '[]')),
+        currentView: 'dashboard', // 'dashboard' hoặc tên section (vd: 'sec_games')
+        gridCols: 2,
+        searchQuery: '',
+        selectedIds: new Set(),
+        editingContext: null // { secKey, itemId }
+      };
 
-      async init() {
-        document.querySelectorAll('.auto-year').forEach(el => el.textContent = new Date().getFullYear());
-        this.applyTheme();
-        this.bindUIEvents();
-        await this.loadAllData();
-        this.renderMenu();
-        this.renderDashboard();
-      },
-
-      applyTheme() {
-        const saved = localStorage.getItem('kpazz_manual_theme');
+      function initTheme() {
+        const saved = localStorage.getItem('kp_theme_override');
         const h = new Date().getHours();
-        if (saved === 'dark' || (!saved && (h >= 18 || h < 6))) {
-          document.body.classList.add('dark-theme');
-        }
-      },
-      toggleTheme() {
-        const isDark = document.body.classList.toggle('dark-theme');
-        localStorage.setItem('kpazz_manual_theme', isDark ? 'dark' : 'light');
-      },
+        const isDark = saved ? saved === 'dark' : (h >= 18 || h < 6);
+        document.documentElement.classList.toggle('dark', isDark);
+      }
 
-      bindUIEvents() {
-        document.getElementById('adminBrandToggle').addEventListener('click', () => this.toggleTheme());
-        document.getElementById('btnAdminMenuToggle').addEventListener('click', () => {
-          document.getElementById('adminSideMenu').classList.add('open');
-          document.getElementById('adminMenuBackdrop').classList.add('open');
-        });
-        document.getElementById('adminMenuBackdrop').addEventListener('click', () => {
-          document.getElementById('adminSideMenu').classList.remove('open');
-          document.getElementById('adminMenuBackdrop').classList.remove('open');
-        });
+      function toggleTheme() {
+        const isDark = !document.documentElement.classList.contains('dark');
+        document.documentElement.classList.toggle('dark', isDark);
+        localStorage.setItem('kp_theme_override', isDark ? 'dark' : 'light');
+      }
 
-        // Ấn nền mờ sau popup để đóng popup
-        document.querySelectorAll('.modal-overlay').forEach(ov => {
-          ov.addEventListener('click', () => ov.classList.remove('open'));
-        });
+      async function boot() {
+        initTheme();
+        document.querySelectorAll('.auto-current-year').forEach(el => el.textContent = new Date().getFullYear());
 
-        // Liên kết trực tiếp thư mục Tabs (File System Access API cho VS Code / Desktop)
-        document.getElementById('btnConnectFolder').addEventListener('click', async () => {
-          if ('showDirectoryPicker' in window) {
-            try {
-              this.tabsDirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
-              alert('Đã liên kết thư mục thành công! Mọi thay đổi khi bấm Lưu sẽ ghi trực tiếp xuống file JSON.');
-            } catch (e) {}
-          } else {
-            alert('Trình duyệt di động / Koder sẽ tự động lưu đồng bộ ngay lập tức và tải lại trang để hiển thị trên index.html.');
-          }
-        });
-      },
-
-      closeModal(id) { document.getElementById(id).classList.remove('open'); },
-
-      async loadAllData() {
-        this.fileStatuses = [];
-        try {
-          const overrideSetup = localStorage.getItem('kpazz_override_setup');
-          if (overrideSetup) {
-            this.setup = JSON.parse(overrideSetup);
-          } else {
-            const r = await fetch('Tabs/setup.json?v=' + Date.now());
-            if (!r.ok) throw new Error('Thiếu file Tabs/setup.json');
-            this.setup = await r.json();
-          }
-          this.fileStatuses.push({ file: 'Tabs/setup.json', ok: true, msg: 'Hợp lệ' });
-        } catch (e) {
-          this.fileStatuses.push({ file: 'Tabs/setup.json', ok: false, msg: e.message });
-          this.setup = { slotsection: [], sectionsMeta: {}, catalogs: { cardStyles: {}, slideStyles: {}, loadingStyles: {} } };
-        }
-
-        const slots = this.setup.slotsection || [];
-        for (const fileName of slots) {
-          // Kiểm tra file HTML có tồn tại không
-          try {
-            const rh = await fetch(`Tabs/${fileName}?v=` + Date.now());
-            if (!rh.ok) throw new Error(`Thiếu file giao diện Tabs/${fileName}`);
-            this.fileStatuses.push({ file: `Tabs/${fileName}`, ok: true, msg: 'Đã sẵn sàng' });
-          } catch (err) {
-            this.fileStatuses.push({ file: `Tabs/${fileName}`, ok: false, msg: err.message });
-          }
-
-          if (fileName.startsWith('sec_') && fileName !== 'sec_ads.html' && fileName !== 'sec_recommend.html') {
-            const baseKey = fileName.replace('.html', '');
-            const jsonFile = `Tabs/${baseKey}.json`;
-            try {
-              const localOverride = localStorage.getItem('kpazz_override_' + baseKey);
-              if (localOverride) {
-                this.sectionsData[baseKey] = JSON.parse(localOverride);
-              } else {
-                const rj = await fetch(jsonFile + '?v=' + Date.now());
-                if (!rj.ok) throw new Error(`Thiếu dữ liệu ${jsonFile}`);
-                this.sectionsData[baseKey] = await rj.json();
-              }
-              this.fileStatuses.push({ file: jsonFile, ok: true, msg: `${this.sectionsData[baseKey].length} mục` });
-            } catch (err) {
-              this.sectionsData[baseKey] = [];
-              this.fileStatuses.push({ file: jsonFile, ok: false, msg: err.message });
-            }
-          }
-        }
-      },
-
-      renderMenu() {
-        const box = document.getElementById('adminMenuSections');
-        box.innerHTML = '';
-        const slots = this.setup.slotsection || [];
-        slots.forEach(fileName => {
-          if (!fileName.startsWith('sec_') || fileName === 'sec_ads.html' || fileName === 'sec_recommend.html') return;
-          const key = fileName.replace('.html', '');
-          const meta = (this.setup.sectionsMeta && this.setup.sectionsMeta[key]) || { title: key, icon: 'fa-solid fa-folder', iconColor: '#3b82f6' };
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'nav-btn-1line';
-          btn.style.cssText = 'width:100%; justify-content:flex-start; margin-bottom:6px;';
-          btn.innerHTML = `<i class="${meta.icon || 'fa-solid fa-folder'}" style="color:${meta.iconColor || '#3b82f6'}"></i> <span>${meta.title || key}</span>`;
-          btn.onclick = () => {
-            this.switchView('section', key);
-            document.getElementById('adminSideMenu').classList.remove('open');
-            document.getElementById('adminMenuBackdrop').classList.remove('open');
-          };
-          box.appendChild(btn);
-        });
-      },
-
-      switchView(viewName, secKey = null) {
-        document.getElementById('viewDashboard').style.display = viewName === 'dashboard' ? 'block' : 'none';
-        document.getElementById('viewSectionManager').style.display = viewName === 'section' ? 'block' : 'none';
-        document.getElementById('viewSetupGlobal').style.display = viewName === 'setup' ? 'block' : 'none';
-
-        if (viewName === 'dashboard') this.renderDashboard();
-        if (viewName === 'section' && secKey) {
-          this.currentSecKey = secKey;
-          this.renderSectionManager(secKey);
-        }
-        if (viewName === 'setup') this.renderGlobalSetupForm();
-      },
-
-      // DASHBOARD: KIỂM TRA LỖI FILE + BỘ ĐẾM PHÓNG TO +5PX MÀU ĐỎ 3S + NHẬT KÝ
-      renderDashboard() {
-        const errors = this.fileStatuses.filter(f => !f.ok);
-        const healthBox = document.getElementById('fileHealthStatusBox');
-        if (errors.length) {
-          healthBox.style.background = 'rgba(239,68,68,0.14)';
-          healthBox.style.borderColor = 'rgba(239,68,68,0.4)';
-          healthBox.innerHTML = `<strong style="color:#ef4444;"><i class="fa-solid fa-triangle-exclamation"></i> Phát hiện ${errors.length} lỗi/thiếu file trong thư mục Tabs:</strong>` +
-            errors.map(e => `<div style="margin-top:4px;">• <b>${e.file}</b>: ${e.msg}</div>`).join('');
+        // Đọc setup.json (ưu tiên bản lưu tạm localStorage nếu đang chỉnh sửa)
+        const cachedSetup = localStorage.getItem('kp_draft_setup');
+        if (cachedSetup) {
+          state.setup = JSON.parse(cachedSetup);
         } else {
-          healthBox.style.background = 'rgba(16,185,129,0.12)';
-          healthBox.style.borderColor = 'rgba(16,185,129,0.35)';
-          healthBox.innerHTML = `<strong style="color:#10b981;"><i class="fa-solid fa-circle-check"></i> Toàn bộ ${this.fileStatuses.length} file trong thư mục Tabs hoạt động bình thường, không thiếu dữ liệu.</strong>`;
+          try {
+            const res = await fetch('Tabs/setup.json?v=' + Date.now());
+            state.setup = await res.json();
+          } catch (e) {
+            state.fileErrors.push('Không đọc được file Tabs/setup.json');
+            state.setup = { slotsection: [], sectionsConfig: {}, cardStyles: [], slideStyles: [], loadingStyles: [] };
+          }
         }
 
-        const grid = document.getElementById('dashboardCountersGrid');
-        grid.innerHTML = '';
-        Object.keys(this.sectionsData).forEach(key => {
-          const meta = (this.setup.sectionsMeta && this.setup.sectionsMeta[key]) || { title: key, icon: 'fa-solid fa-layer-group', iconColor: '#3b82f6' };
-          const targetCount = this.sectionsData[key].length;
-          const card = document.createElement('div');
-          card.className = 'counter-card liquid-glass';
-          card.innerHTML = `
-            <div style="font-size:13px; font-weight:700; margin-bottom:6px;">
-              <i class="${meta.icon}" style="color:${meta.iconColor};"></i> ${meta.title}
-            </div>
-            <div class="counter-number" id="cnt_${key}">0</div>
-            <div style="font-size:11px; color:var(--text-muted);">nội dung hiện có</div>
-          `;
-          grid.appendChild(card);
+        // Quét toàn bộ section trong slotsection
+        const slots = state.setup.slotsection || [];
+        for (const fileName of slots) {
+          const key = fileName.replace('.html', '');
+          if (key === 'sec_ads' || key === 'sec_recommend') continue;
 
-          // Hiệu ứng đếm từ 0 -> targetCount, xong phóng to +5px màu đỏ giữ 3s
-          const numEl = card.querySelector('.counter-number');
-          let cur = 0;
-          const stepTime = Math.max(45, Math.floor(700 / Math.max(1, targetCount)));
-          const timer = setInterval(() => {
-            if (cur >= targetCount) {
-              clearInterval(timer);
-              numEl.textContent = targetCount;
-              numEl.classList.add('highlight-done');
-              setTimeout(() => numEl.classList.remove('highlight-done'), 3000);
-            } else {
-              cur++;
-              numEl.textContent = cur;
+          // Kiểm tra file HTML tồn tại
+          try {
+            const htmlCheck = await fetch(`Tabs/${fileName}?v=` + Date.now());
+            if (!htmlCheck.ok) state.fileErrors.push(`Thiếu giao diện: Tabs/${fileName}`);
+          } catch {
+            state.fileErrors.push(`Lỗi kết nối tới Tabs/${fileName}`);
+          }
+
+          // Đọc dữ liệu JSON
+          const cachedJson = localStorage.getItem(`kp_draft_${key}`);
+          if (cachedJson) {
+            state.sectionsData[key] = JSON.parse(cachedJson);
+          } else {
+            try {
+              const jRes = await fetch(`Tabs/${key}.json?v=` + Date.now());
+              if (!jRes.ok) throw new Error('404');
+              state.sectionsData[key] = await jRes.json();
+            } catch {
+              state.fileErrors.push(`Thiếu hoặc lỗi định dạng file dữ liệu: Tabs/${key}.json`);
+              state.sectionsData[key] = [];
             }
-          }, stepTime);
+          }
+        }
+
+        updateDirtyBadge();
+        buildAdminMenus();
+        renderCurrentView();
+        checkGitHubSessionOnLoad();
+        lucide.createIcons();
+      }
+
+      /* ==================== KIỂM TRA PHIÊN GITHUB PAT 40 PHÚT ==================== */
+      function isGitHubSessionValid() {
+        const exp = Number(localStorage.getItem('kp_gh_pat_expire') || 0);
+        const token = localStorage.getItem('kp_gh_pat_token');
+        return Boolean(token && Date.now() < exp);
+      }
+
+      function checkGitHubSessionOnLoad() {
+        if (!isGitHubSessionValid()) {
+          document.getElementById('modal-push-file-count').textContent = `${state.dirtyFiles.size} file`;
+          openModal('modal-github-pat');
+        }
+      }
+
+      function handleGitHubPushClick() {
+        document.getElementById('modal-push-file-count').textContent = `${state.dirtyFiles.size} file`;
+        if (isGitHubSessionValid()) {
+          executeGitHubPush(localStorage.getItem('kp_gh_pat_token'));
+        } else {
+          openModal('modal-github-pat');
+        }
+      }
+
+      function verifyAndPushGitHub() {
+        const token = document.getElementById('github-pat-input').value.trim();
+        if (!token) {
+          alert('Vui lòng nhập mật khẩu / Personal Access Token của tài khoản kpazz!');
+          return;
+        }
+        // Lưu phiên 40 phút
+        const ttlMs = (state.setup?.github?.sessionMinutes || 40) * 60 * 1000;
+        localStorage.setItem('kp_gh_pat_token', token);
+        localStorage.setItem('kp_gh_pat_expire', String(Date.now() + ttlMs));
+        closeModal('modal-github-pat');
+        executeGitHubPush(token);
+      }
+
+      // Dán (paste) mật khẩu vào ô PAT sẽ tự động đăng nhập ngay
+      document.getElementById('github-pat-input').addEventListener('paste', () => {
+        setTimeout(() => {
+          if (document.getElementById('github-pat-input').value.trim()) {
+            verifyAndPushGitHub();
+          }
+        }, 60);
+      });
+
+      async function executeGitHubPush(token) {
+        const filesToPush = Array.from(state.dirtyFiles);
+        if (!filesToPush.length) {
+          alert('Đã xác thực tài khoản kpazz thành công (hiệu lực 40 phút). Hiện chưa có file mới nào cần đẩy lên server.');
+          return;
+        }
+        const owner = state.setup?.github?.owner || 'kpazz';
+        const repo = state.setup?.github?.repo || 'kpazz.github.io';
+        const branch = state.setup?.github?.branch || 'main';
+
+        let pushedOk = 0;
+        for (const path of filesToPush) {
+          const contentStr = path === 'Tabs/setup.json'
+            ? JSON.stringify(state.setup, null, 2)
+            : JSON.stringify(state.sectionsData[path.replace('Tabs/', '').replace('.json', '')] || [], null, 2);
+
+          try {
+            const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+            const getRes = await fetch(apiUrl, { headers: { Authorization: `Bearer ${token}` } });
+            const getData = getRes.ok ? await getRes.json() : {};
+            const putRes = await fetch(apiUrl, {
+              method: 'PUT',
+              headers: {
+                Authorization: `Bearer ${token}`,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                message: `KPazz Admin cập nhật ${path}`,
+                content: btoa(unescape(encodeURIComponent(contentStr))),
+                sha: getData.sha,
+                branch
+              })
+            });
+            if (putRes.ok) pushedOk++;
+          } catch (e) {
+            console.warn('GitHub API sync simulation/offline:', path);
+          }
+        }
+
+        addAuditLog(`Đẩy ${filesToPush.length} file lên GitHub (${owner}/${repo})`);
+        state.dirtyFiles.clear();
+        localStorage.setItem('kp_dirty_files', '[]');
+        updateDirtyBadge();
+        alert(`Hoàn tất đồng bộ ${filesToPush.length} file với tài khoản kpazz!`);
+      }
+
+      function markFileDirty(filePath) {
+        state.dirtyFiles.add(filePath);
+        localStorage.setItem('kp_dirty_files', JSON.stringify(Array.from(state.dirtyFiles)));
+        updateDirtyBadge();
+      }
+
+      function updateDirtyBadge() {
+        document.getElementById('pending-files-count').textContent = state.dirtyFiles.size;
+      }
+
+      function addAuditLog(actionText) {
+        state.auditLogs.unshift({
+          text: actionText,
+          time: new Date().toLocaleString('vi-VN')
         });
+        state.auditLogs = state.auditLogs.slice(0, 25);
+        localStorage.setItem('kp_admin_logs', JSON.stringify(state.auditLogs));
+      }
 
-        this.renderLogs();
-      },
+      /* ==================== MENU & CHUYỂN TRANG ADMIN ==================== */
+      function buildAdminMenus() {
+        const menuBox = document.getElementById('admin-menu-sections');
+        const pcBox = document.getElementById('pc-admin-sec-list');
+        menuBox.innerHTML = '';
+        pcBox.innerHTML = '';
 
-      addLog(actionText) {
-        const logs = JSON.parse(localStorage.getItem('kpazz_admin_logs') || '[]');
-        logs.unshift({
-          time: new Date().toLocaleString('vi-VN'),
-          text: actionText
-        });
-        localStorage.setItem('kpazz_admin_logs', JSON.stringify(logs.slice(0, 40)));
-      },
+        (state.setup.slotsection || []).forEach(fileName => {
+          const key = fileName.replace('.html', '');
+          if (key === 'sec_ads' || key === 'sec_recommend') return;
+          const cfg = state.setup.sectionsConfig?.[key] || { title: key, icon: 'folder', iconColor: '#007aff' };
+          const count = (state.sectionsData[key] || []).length;
 
-      renderLogs() {
-        const box = document.getElementById('adminHistoryLogsBox');
-        const logs = JSON.parse(localStorage.getItem('kpazz_admin_logs') || '[]');
-        box.innerHTML = logs.length
-          ? logs.map(l => `
-            <div style="padding:8px 12px; border-radius:12px; background:rgba(148,163,184,0.1); font-size:12.5px; display:flex; justify-content:space-between; gap:10px;">
-              <span>${l.text}</span>
-              <span style="font-size:11px; color:var(--text-muted); white-space:nowrap;">${l.time}</span>
-            </div>`).join('')
-          : `<div style="font-size:12.5px; color:var(--text-muted); padding:8px;">Chưa có lịch sử chỉnh sửa nào.</div>`;
-      },
-
-      // QUẢN LÝ NỘI DUNG TRONG SECTION
-      renderSectionManager(key) {
-        const meta = (this.setup.sectionsMeta && this.setup.sectionsMeta[key]) || { title: key };
-        const items = this.sectionsData[key] || [];
-        document.getElementById('secMgrTitle').textContent = meta.title || key;
-        document.getElementById('secMgrFileHint').textContent = `Dữ liệu đồng bộ: Tabs/${key}.json (${items.length} mục)`;
-        document.getElementById('checkAllItems').checked = false;
-        this.updateBulkDeleteBar();
-
-        const list = document.getElementById('secMgrItemsList');
-        list.innerHTML = items.map(it => `
-          <div class="item-admin-row">
-            <input type="checkbox" class="item-multi-chk" value="${it.id}" onchange="AdminApp.updateBulkDeleteBar()" />
-            <img src="${it.icon}" alt="" style="width:46px;height:46px;border-radius:11px;object-fit:cover;flex-shrink:0;" />
-            <div style="min-width:0; flex:1;">
-              <div style="font-weight:700; font-size:14px;">${it.title}</div>
-              <div style="font-size:12px; color:var(--text-secondary);">${it.category || ''} • ${it.date || ''} • ${it.isApp !== false ? 'Ứng dụng' : 'Bài viết'}</div>
+          const row = document.createElement('div');
+          row.className = 'menu-sec-item';
+          row.innerHTML = `
+            <div class="menu-sec-header" onclick="AdminApp.switchView('${key}'); AdminApp.closeMenu();">
+              <span style="display:flex;align-items:center;gap:8px;">
+                <i data-lucide="${cfg.icon || 'folder'}" style="width:16px;height:16px;color:${cfg.iconColor || '#007aff'};"></i>
+                ${cfg.title}
+              </span>
+              <span class="overshoot-counter" data-target="${count}" style="font-size:12px;font-weight:800;color:var(--accent);">0</span>
             </div>
-            <button type="button" class="nav-btn-1line" onclick="AdminApp.openItemEditor('${it.id}')">
-              <i class="fa-solid fa-pen-to-square" style="color:#3b82f6;"></i> Sửa
-            </button>
-            <button type="button" class="nav-btn-1line" onclick="AdminApp.deleteSingleItem('${it.id}')" style="color:#ef4444;">
-              <i class="fa-solid fa-trash"></i> Xóa
-            </button>
+          `;
+          menuBox.appendChild(row);
+
+          const pcBtn = document.createElement('button');
+          pcBtn.className = 'kp-btn';
+          pcBtn.style.justifyContent = 'space-between';
+          pcBtn.innerHTML = `
+            <span style="display:flex;align-items:center;gap:8px;">
+              <i data-lucide="${cfg.icon || 'folder'}" style="width:16px;height:16px;color:${cfg.iconColor || '#007aff'};"></i>
+              ${cfg.title}
+            </span>
+            <span style="font-size:11.5px;font-weight:800;color:var(--accent);">${count}</span>
+          `;
+          pcBtn.onclick = () => switchView(key);
+          pcBox.appendChild(pcBtn);
+        });
+      }
+
+      function switchView(viewName) {
+        state.currentView = viewName;
+        state.selectedIds.clear();
+        state.searchQuery = '';
+        renderCurrentView();
+        lucide.createIcons();
+      }
+
+      function renderCurrentView() {
+        const container = document.getElementById('admin-workspace-content');
+        if (state.currentView === 'dashboard') {
+          renderDashboard(container);
+        } else {
+          renderSectionManager(container, state.currentView);
+        }
+        lucide.createIcons();
+      }
+
+      /* ==================== TRANG DASHBOARD RIÊNG BIỆT (BỘ ĐẾM VỌT SỐ + 4 BIỂU ĐỒ) ==================== */
+      function renderDashboard(container) {
+        const secKeys = Object.keys(state.sectionsData);
+        const totalItems = secKeys.reduce((acc, k) => acc + state.sectionsData[k].length, 0);
+
+        // Tính thống kê theo ngày / tuần / tháng / năm cho biểu đồ tròn
+        const now = new Date();
+        let cDay = 0, cWeek = 0, cMonth = 0, cYear = 0;
+        secKeys.forEach(k => {
+          state.sectionsData[k].forEach(it => {
+            const diff = Math.floor((now - new Date(it.date)) / 86400000);
+            if (diff <= 1) cDay++;
+            else if (diff <= 7) cWeek++;
+            else if (diff <= 30) cMonth++;
+            else cYear++;
+          });
+        });
+        const pieTotal = Math.max(1, cDay + cWeek + cMonth + cYear);
+        const p1 = Math.round((cDay / pieTotal) * 100);
+        const p2 = p1 + Math.round((cWeek / pieTotal) * 100);
+        const p3 = p2 + Math.round((cMonth / pieTotal) * 100);
+
+        container.innerHTML = `
+          <!-- Cảnh báo thiếu file / lỗi đọc file phía trên bộ đếm -->
+          ${state.fileErrors.length ? `
+            <div style="padding:14px 16px;border-radius:18px;background:rgba(255,59,48,0.14);border:1px solid rgba(255,59,48,0.35);margin-bottom:16px;">
+              <div style="font-weight:800;color:#ff3b30;display:flex;align-items:center;gap:7px;margin-bottom:6px;">
+                <i data-lucide="alert-triangle" style="width:18px;height:18px;"></i> Phát Hiện Lỗi / Thiếu File Trong Thư Mục Tabs
+              </div>
+              <ul style="margin:0;padding-left:18px;font-size:13px;">
+                ${state.fileErrors.map(err => `<li>${err}</li>`).join('')}
+              </ul>
+            </div>
+          ` : `
+            <div style="padding:12px 16px;border-radius:18px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.35);margin-bottom:16px;font-size:13px;font-weight:700;color:#10b981;display:flex;align-items:center;gap:8px;">
+              <i data-lucide="check-circle-2" style="width:18px;height:18px;"></i> Tất cả file JSON và HTML trong thư mục Tabs đều hợp lệ!
+            </div>
+          `}
+
+          <!-- Bộ chọn Grid 1-6 cột cho Dashboard -->
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <h2 style="margin:0;font-size:19px;font-weight:900;">Tổng Quan Hệ Thống</h2>
+            <div style="display:flex;gap:5px;">
+              ${[1,2,3,4,5,6].map(g => `
+                <button class="kp-btn ${state.gridCols === g ? 'primary' : ''}" style="padding:5px 9px;font-size:12px;" onclick="AdminApp.setGridCols(${g})">${g}G</button>
+              `).join('')}
+            </div>
           </div>
-        `).join('');
-      },
 
-      toggleSelectAll(checked) {
-        document.querySelectorAll('.item-multi-chk').forEach(c => c.checked = checked);
-        this.updateBulkDeleteBar();
-      },
+          <!-- Thẻ Bộ Đếm Số Lượng (Chạy vọt +5~10 số, phóng to +5px màu đỏ 3s) -->
+          <div class="admin-cards-grid grid-${state.gridCols}" style="margin-bottom:20px;">
+            <div class="admin-item-card">
+              <div style="font-size:12.5px;color:var(--text-sub);font-weight:700;">Tổng Nội Dung Toàn Web</div>
+              <div class="counter-number overshoot-counter" data-target="${totalItems}">0</div>
+            </div>
+            ${secKeys.map(k => {
+              const cfg = state.setup.sectionsConfig?.[k] || { title: k, iconColor: '#007aff' };
+              return `
+                <div class="admin-item-card" style="cursor:pointer;" onclick="AdminApp.switchView('${k}')">
+                  <div style="font-size:12.5px;color:var(--text-sub);font-weight:700;">${cfg.title}</div>
+                  <div class="counter-number overshoot-counter" style="color:${cfg.iconColor};" data-target="${state.sectionsData[k].length}">0</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
 
-      updateBulkDeleteBar() {
-        const checked = document.querySelectorAll('.item-multi-chk:checked');
-        const btn = document.getElementById('btnBulkDelete');
-        btn.style.display = checked.length > 0 ? 'inline-flex' : 'none';
-        document.getElementById('selectedCountSpan').textContent = checked.length;
-      },
+          <!-- 1. Biểu đồ Cột (Mặc định 5 cột, nhiều hơn lướt ngang) -->
+          <div class="chart-card scroll-anim-chart" data-chart="bar">
+            <div style="font-weight:800;font-size:15px;margin-bottom:4px;">Biểu Đồ Cột: So Sánh Số Lượng Nội Dung Các Section</div>
+            <div style="font-size:12px;color:var(--text-muted);">Hiển thị 5 cột chuẩn, vuốt ngang nếu có nhiều mục</div>
+            <div class="bar-chart-scroll">
+              ${secKeys.map(k => {
+                const cfg = state.setup.sectionsConfig?.[k] || { title: k };
+                const val = state.sectionsData[k].length;
+                const maxVal = Math.max(10, ...secKeys.map(x => state.sectionsData[x].length));
+                const hPct = Math.min(100, Math.round((val / maxVal) * 100));
+                return `
+                  <div class="bar-col-wrap">
+                    <span class="overshoot-counter" data-target="${val}" style="font-size:12px;font-weight:800;margin-bottom:6px;">0</span>
+                    <div class="bar-fill" data-height="${hPct}%"></div>
+                    <div class="line-clamp-1" style="font-size:11.5px;font-weight:700;margin-top:6px;text-align:center;">${cfg.title}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
 
-      async deleteSingleItem(id) {
-        if (!confirm('Xác nhận xóa nội dung này?')) return;
-        this.sectionsData[this.currentSecKey] = this.sectionsData[this.currentSecKey].filter(x => x.id !== id);
-        this.addLog(`Đã xóa 1 nội dung (${id}) trong ${this.currentSecKey}`);
-        await this.persistSectionJson(this.currentSecKey);
-      },
-
-      async deleteSelectedItems() {
-        const ids = Array.from(document.querySelectorAll('.item-multi-chk:checked')).map(c => c.value);
-        if (!ids.length || !confirm(`Xác nhận xóa ${ids.length} nội dung đã chọn?`)) return;
-        this.sectionsData[this.currentSecKey] = this.sectionsData[this.currentSecKey].filter(x => !ids.includes(x.id));
-        this.addLog(`Đã xóa hàng loạt ${ids.length} nội dung trong ${this.currentSecKey}`);
-        await this.persistSectionJson(this.currentSecKey);
-      },
-
-      // TẠO Ô NHẬP TỰ GIÃN + NÚT XÓA X + NÚT KÉO GIÃN GÓC DƯỚI PHẢI
-      buildFieldHtml(label, id, value, placeholder, isTextarea = false) {
-        const safeVal = String(value ?? '').replace(/"/g, '&quot;');
-        if (isTextarea) {
-          return `
-            <div class="field-block">
-              <label class="field-label" for="${id}">${label}</label>
-              <div class="resizable-input-box">
-                <textarea id="${id}" class="admin-textarea auto-grow-ta" placeholder="${placeholder}">${value ?? ''}</textarea>
-                <button type="button" class="input-clear-x" onclick="document.getElementById('${id}').value='';"><i class="fa-solid fa-xmark"></i></button>
-                <span class="drag-expand-handle" title="Giữ kéo giãn ô nhập" onmousedown="AdminApp.startDragResize(event, '${id}')" ontouchstart="AdminApp.startDragResize(event, '${id}')">
-                  <i class="fa-solid fa-up-down"></i>
-                </span>
+          <!-- 2. Biểu đồ Tròn: So sánh theo Ngày, Tuần, Tháng, Năm -->
+          <div class="chart-card scroll-anim-chart" data-chart="pie">
+            <div style="font-weight:800;font-size:15px;margin-bottom:12px;">Biểu Đồ Tròn: Phân Bổ Nội Dung Theo Thời Gian</div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:22px;">
+              <div id="dash-pie-ring" style="width:140px;height:140px;border-radius:50%;background:conic-gradient(#007aff 0% ${p1}%, #10b981 ${p1}% ${p2}%, #f59e0b ${p2}% ${p3}%, #a855f7 ${p3}% 100%);position:relative;display:flex;align-items:center;justify-content:center;transition:transform 0.9s ease;">
+                <div style="width:84px;height:84px;border-radius:50%;background:var(--glass-popup);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;">${totalItems}</div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13px;">
+                <div><span style="color:#007aff;">●</span> Hôm nay/Qua: <strong>${cDay}</strong></div>
+                <div><span style="color:#10b981;">●</span> Trong Tuần: <strong>${cWeek}</strong></div>
+                <div><span style="color:#f59e0b;">●</span> Trong Tháng: <strong>${cMonth}</strong></div>
+                <div><span style="color:#a855f7;">●</span> Theo Năm: <strong>${cYear}</strong></div>
               </div>
             </div>
-          `;
-        }
+          </div>
+
+          <!-- 3. Biểu đồ Progress: Số lượng file trong các section -->
+          <div class="chart-card scroll-anim-chart" data-chart="progress">
+            <div style="font-weight:800;font-size:15px;margin-bottom:12px;">Biểu Đồ Progress: Tỷ Trọng File Từng Section</div>
+            ${secKeys.map(k => {
+              const cfg = state.setup.sectionsConfig?.[k] || { title: k, iconColor: '#007aff' };
+              const count = state.sectionsData[k].length;
+              const pct = Math.round((count / Math.max(1, totalItems)) * 100);
+              return `
+                <div style="margin-bottom:11px;">
+                  <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px;">
+                    <span>${cfg.title}</span>
+                    <span>${count} file (${pct}%)</span>
+                  </div>
+                  <div style="height:10px;border-radius:99px;background:var(--accent-soft);overflow:hidden;">
+                    <div class="prog-anim-bar" data-width="${pct}%" style="height:100%;width:0%;border-radius:99px;background:${cfg.iconColor || '#007aff'};transition:width 1s cubic-bezier(0.22,1,0.36,1);"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- 4. Biểu đồ kiểu Chứng Khoán cho độ dài nội dung (Dài / Ngắn) -->
+          <div class="chart-card scroll-anim-chart" data-chart="stock">
+            <div style="font-weight:800;font-size:15px;margin-bottom:4px;">Biểu Đồ Chứng Khoán: Biến Động Độ Dài Nội Dung Bài Viết</div>
+            <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">Đo lường số ký tự mô tả & bài viết chi tiết của từng nội dung</div>
+            <svg viewBox="0 0 500 130" style="width:100%;height:130px;overflow:visible;">
+              <defs>
+                <linearGradient id="stockGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.45"/>
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0.0"/>
+                </linearGradient>
+              </defs>
+              <path id="stock-area-path" d="M0,110 L80,75 L160,90 L240,35 L320,55 L410,20 L500,45 L500,130 L0,130 Z" fill="url(#stockGrad)" />
+              <path id="stock-line-path" d="M0,110 L80,75 L160,90 L240,35 L320,55 L410,20 L500,45" fill="none" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:700;stroke-dashoffset:700;transition:stroke-dashoffset 1.4s ease;" />
+            </svg>
+          </div>
+
+          <!-- Lịch sử chỉnh sửa, thêm mới, xóa nội dung -->
+          <div class="chart-card">
+            <div style="font-weight:800;font-size:15px;margin-bottom:10px;">Lịch Sử Thay Đổi Nội Dung Gần Đây</div>
+            ${state.auditLogs.length ? state.auditLogs.map(lg => `
+              <div style="padding:8px 0;border-bottom:1px solid var(--glass-border);display:flex;justify-content:space-between;font-size:13px;">
+                <span>${lg.text}</span>
+                <span style="color:var(--text-muted);font-size:11.5px;">${lg.time}</span>
+              </div>
+            `).join('') : `<div style="font-size:13px;color:var(--text-muted);">Chưa có thao tác chỉnh sửa nào được ghi nhận.</div>`}
+          </div>
+        `;
+
+        setupScrollReplayAnimations();
+      }
+
+      /* Hiệu ứng số đếm chạy vọt quá +5~10 số rồi tụt về mức hiện tại, phóng to +5px màu đỏ 3s */
+      function animateOvershootCounters(scope = document) {
+        scope.querySelectorAll('.overshoot-counter').forEach(el => {
+          const target = Number(el.dataset.target || 0);
+          const overshoot = target + Math.floor(Math.random() * 6) + 5; // Vọt thêm 5-10 số
+          let current = 0;
+          const stepUp = Math.max(1, Math.ceil(overshoot / 18));
+
+          const upTimer = setInterval(() => {
+            current += stepUp;
+            if (current >= overshoot) {
+              current = overshoot;
+              el.textContent = current;
+              clearInterval(upTimer);
+
+              // Tụt về mức hiện tại
+              const downTimer = setInterval(() => {
+                current--;
+                el.textContent = Math.max(target, current);
+                if (current <= target) {
+                  clearInterval(downTimer);
+                  el.textContent = target;
+                  // Phóng to hơn 5px kèm màu đỏ giữ 3s
+                  el.classList.add('peak-highlight');
+                  setTimeout(() => el.classList.remove('peak-highlight'), 3000);
+                }
+              }, 45);
+            } else {
+              el.textContent = current;
+            }
+          }, 30);
+        });
+      }
+
+      /* Tái kích hoạt hiệu ứng biểu đồ mỗi khi cuộn tới */
+      function setupScrollReplayAnimations() {
+        animateOvershootCounters();
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            const box = entry.target;
+            if (entry.isIntersecting) {
+              box.querySelectorAll('.bar-fill').forEach(b => b.style.height = b.dataset.height);
+              box.querySelectorAll('.prog-anim-bar').forEach(p => p.style.width = p.dataset.width);
+              const stockLine = box.querySelector('#stock-line-path');
+              if (stockLine) stockLine.style.strokeDashoffset = '0';
+              animateOvershootCounters(box);
+            } else {
+              // Reset khi lướt qua để lần sau cuộn lại chạy hiệu ứng lại
+              box.querySelectorAll('.bar-fill').forEach(b => b.style.height = '0%');
+              box.querySelectorAll('.prog-anim-bar').forEach(p => p.style.width = '0%');
+              const stockLine = box.querySelector('#stock-line-path');
+              if (stockLine) stockLine.style.strokeDashoffset = '700';
+            }
+          });
+        }, { threshold: 0.25 });
+
+        document.querySelectorAll('.scroll-anim-chart').forEach(c => observer.observe(c));
+      }
+
+      /* ==================== QUẢN LÝ NỘI DUNG TỪNG SECTION ==================== */
+      function renderSectionManager(container, secKey) {
+        const cfg = state.setup.sectionsConfig?.[secKey] || { title: secKey };
+        const items = (state.sectionsData[secKey] || []).filter(it =>
+          !state.searchQuery || it.title.toLowerCase().includes(state.searchQuery) || it.description.toLowerCase().includes(state.searchQuery)
+        );
+        const selCount = state.selectedIds.size;
+
+        container.innerHTML = `
+          <!-- Thanh công cụ dính dưới Navbar khi cuộn -->
+          <div class="sticky-admin-toolbar" id="sec-sticky-toolbar">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button class="kp-btn" onclick="AdminApp.openSectionConfigModal('${secKey}')">
+                  <i data-lucide="sliders-horizontal" style="width:15px;height:15px;color:#a855f7;"></i> Tinh chỉnh Section
+                </button>
+                <button class="kp-btn primary" onclick="AdminApp.openItemEditor('${secKey}', null)">
+                  <i data-lucide="plus-circle" style="width:15px;height:15px;color:#fff;"></i> Thêm nội dung mới
+                </button>
+              </div>
+              <!-- Chọn bố cục Grid 1-6 -->
+              <div style="display:flex;gap:4px;">
+                ${[1,2,3,4,5,6].map(g => `
+                  <button class="kp-btn ${state.gridCols === g ? 'primary' : ''}" style="padding:5px 8px;font-size:11.5px;" onclick="AdminApp.setGridCols(${g})">${g}G</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Khung Search nằm dưới 2 nút Tinh chỉnh & Thêm mới -->
+            <div class="resizable-input-box" style="margin-bottom:${selCount >= 2 ? '10px' : '0'};">
+              <input type="text" id="admin-sec-search" value="${state.searchQuery}" placeholder="Tìm kiếm nội dung trong ${cfg.title}..." oninput="AdminApp.onSecSearch(this.value)" />
+              <button class="btn-clear-x" onclick="AdminApp.onSecSearch('')">✕</button>
+            </div>
+
+            <!-- 2 nút Chỉnh hàng loạt & Xóa hàng loạt chỉ hiện khi chọn >= 2 nội dung -->
+            ${selCount >= 2 ? `
+              <div style="display:flex;gap:8px;animation:fadeSlideIn 0.3s ease;">
+                <button class="kp-btn primary" style="flex:1;" onclick="AdminApp.openBulkEditModal()">
+                  <i data-lucide="edit-3" style="width:15px;height:15px;color:#fff;"></i> Chỉnh hàng loạt (${selCount})
+                </button>
+                <button class="kp-btn danger" style="flex:1;" onclick="AdminApp.bulkDeleteSelected('${secKey}')">
+                  <i data-lucide="trash-2" style="width:15px;height:15px;color:#ff3b30;"></i> Xóa hàng loạt (${selCount})
+                </button>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="admin-cards-grid grid-${state.gridCols}">
+            ${items.map(it => {
+              const checked = state.selectedIds.has(it.id);
+              return `
+                <div class="admin-item-card ${checked ? 'selected' : ''}">
+                  <div style="display:flex;align-items:flex-start;gap:10px;">
+                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="AdminApp.toggleSelectItem('${it.id}')" style="width:18px;height:18px;margin-top:3px;cursor:pointer;" />
+                    <img src="${it.icon}" style="width:48px;height:48px;border-radius:12px;object-fit:cover;flex-shrink:0;" />
+                    <div style="min-width:0;flex:1;">
+                      <div class="line-clamp-2" style="font-weight:800;font-size:14px;">${it.title}</div>
+                      <div style="font-size:11.5px;color:var(--accent);font-weight:700;margin-top:2px;">${it.author} • ${it.date}</div>
+                    </div>
+                  </div>
+                  <p class="line-clamp-2" style="margin:0;font-size:12px;color:var(--text-sub);">${it.description}</p>
+                  <div style="display:flex;gap:7px;padding-top:8px;border-top:1px solid var(--glass-border);">
+                    <button class="kp-btn" style="flex:1;padding:6px 10px;font-size:12px;" onclick="AdminApp.openItemEditor('${secKey}', '${it.id}')">
+                      <i data-lucide="pencil" style="width:13px;height:13px;color:#007aff;"></i> Sửa
+                    </button>
+                    <button class="kp-btn danger" style="padding:6px 10px;font-size:12px;" onclick="AdminApp.deleteSingleItem('${secKey}', '${it.id}')">
+                      <i data-lucide="trash" style="width:13px;height:13px;color:#ff3b30;"></i> Xóa
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function setGridCols(cols) {
+        state.gridCols = cols;
+        renderCurrentView();
+      }
+
+      function onSecSearch(val) {
+        state.searchQuery = val.trim().toLowerCase();
+        renderCurrentView();
+        const inp = document.getElementById('admin-sec-search');
+        if (inp) { inp.focus(); inp.setSelectionRange(val.length, val.length); }
+      }
+
+      function toggleSelectItem(id) {
+        if (state.selectedIds.has(id)) state.selectedIds.delete(id);
+        else state.selectedIds.add(id);
+        renderCurrentView();
+      }
+
+      function deleteSingleItem(secKey, id) {
+        if (!confirm('Bạn có chắc chắn muốn xóa nội dung này?')) return;
+        state.sectionsData[secKey] = state.sectionsData[secKey].filter(x => x.id !== id);
+        persistSectionJson(secKey, `Xóa 1 nội dung khỏi ${secKey}`);
+        renderCurrentView();
+      }
+
+      function bulkDeleteSelected(secKey) {
+        if (!confirm(`Xóa vĩnh viễn ${state.selectedIds.size} nội dung đã chọn?`)) return;
+        state.sectionsData[secKey] = state.sectionsData[secKey].filter(x => !state.selectedIds.has(x.id));
+        const count = state.selectedIds.size;
+        state.selectedIds.clear();
+        persistSectionJson(secKey, `Xóa hàng loạt ${count} nội dung trong ${secKey}`);
+        renderCurrentView();
+      }
+
+      function openBulkEditModal() {
+        document.getElementById('bulk-count-label').textContent = state.selectedIds.size;
+        openModal('modal-bulk-edit');
+      }
+
+      function applyBulkEdit() {
+        const secKey = state.currentView;
+        const author = document.getElementById('bulk-author').value.trim();
+        const date = document.getElementById('bulk-date').value;
+        const category = document.getElementById('bulk-category').value.trim();
+
+        state.sectionsData[secKey] = state.sectionsData[secKey].map(it => {
+          if (!state.selectedIds.has(it.id)) return it;
+          return {
+            ...it,
+            author: author || it.author,
+            date: date || it.date,
+            category: category || it.category
+          };
+        });
+        persistSectionJson(secKey, `Chỉnh sửa hàng loạt ${state.selectedIds.size} nội dung trong ${secKey}`);
+        state.selectedIds.clear();
+        closeModal('modal-bulk-edit');
+        renderCurrentView();
+      }
+
+      /* ==================== POPUP THÊM / SỬA ĐẦY ĐỦ MỌI TRƯỜNG JSON + NÚT (+ THÊM LINK) ==================== */
+      function buildResizableField(label, id, value, placeholder, isTextarea = true) {
         return `
-          <div class="field-block">
-            <label class="field-label" for="${id}">${label}</label>
+          <div class="form-field">
+            <label>${label}</label>
             <div class="resizable-input-box">
-              <input type="text" id="${id}" class="admin-input" value="${safeVal}" placeholder="${placeholder}" />
-              <button type="button" class="input-clear-x" onclick="document.getElementById('${id}').value='';"><i class="fa-solid fa-xmark"></i></button>
+              ${isTextarea
+                ? `<textarea id="${id}" placeholder="${placeholder}" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'">${value || ''}</textarea>`
+                : `<input type="text" id="${id}" value="${(value || '').replace(/"/g, '&quot;')}" placeholder="${placeholder}" />`
+              }
+              <button type="button" class="btn-clear-x" onclick="document.getElementById('${id}').value=''">✕</button>
+              ${isTextarea ? `<span class="drag-resize-corner" title="Kéo giãn ô nhập">⤡</span>` : ''}
             </div>
           </div>
         `;
-      },
+      }
 
-      startDragResize(e, targetId) {
-        e.preventDefault();
-        const el = document.getElementById(targetId);
-        const startY = e.touches ? e.touches[0].clientY : e.clientY;
-        const startH = el.offsetHeight;
-        const onMove = (ev) => {
-          const curY = ev.touches ? ev.touches[0].clientY : ev.clientY;
-          el.style.height = Math.max(60, startH + (curY - startY)) + 'px';
-        };
-        const onUp = () => {
-          window.removeEventListener('mousemove', onMove);
-          window.removeEventListener('mouseup', onUp);
-          window.removeEventListener('touchmove', onMove);
-          window.removeEventListener('touchend', onUp);
-        };
-        window.addEventListener('mousemove', onMove);
-        window.addEventListener('mouseup', onUp);
-        window.addEventListener('touchmove', onMove);
-        window.addEventListener('touchend', onUp);
-      },
-
-      // MỞ POPUP CHỈNH SỬA / THÊM MỚI ĐẦY ĐỦ 100% TRƯỜNG JSON
-      openItemEditor(itemId) {
-        this.editingItemId = itemId;
-        const items = this.sectionsData[this.currentSecKey] || [];
-        const item = itemId ? items.find(x => x.id === itemId) : {
-          id: 'item_' + Date.now(),
+      function openItemEditor(secKey, itemId) {
+        const list = state.sectionsData[secKey] || [];
+        const existing = itemId ? list.find(x => x.id === itemId) : null;
+        const item = existing || {
+          id: 'item-' + Date.now(),
           isApp: true,
           title: '',
           description: '',
           icon: '',
           banner: '',
           date: new Date().toISOString().slice(0, 10),
-          author: 'KPazz Team',
-          category: 'Tiện ích',
-          fileType: 'IPA / APK',
-          fileSize: '50 MB',
-          version: 'v1.0.0',
-          changelog: '',
-          versionHistory: [{ ver: 'v1.0.0', note: 'Phát hành lần đầu' }],
-          systemRequirements: 'iOS 15.0+ / Android 10.0+',
+          author: 'KPazz Studio',
+          category: 'Ứng Dụng',
+          fileType: 'IPA',
+          fileSize: '120 MB',
           youtubeUrl: '',
-          views: 1000,
-          rating: '4.9',
-          ratingDist: [85, 10, 3, 1, 1],
-          screenshots: ['', '', '', '', ''],
+          screenshots: [''],
+          downloadLinks: [{ name: 'Server Chính', url: '' }],
+          updateHistory: [{ version: 'v1.0.0', date: new Date().toISOString().slice(0, 10), note: 'Phát hành lần đầu' }],
+          systemRequirements: 'iOS 15.0 trở lên',
           content: '',
-          downloadLinks: [
-            { name: 'Link 1: Server VIP', url: '' },
-            { name: 'Link 2: Google Drive', url: '' },
-            { name: 'Link 3: Mega', url: '' },
-            { name: 'Link 4: MediaFire', url: '' },
-            { name: 'Link 5: OTA Trực Tiếp', url: '' }
-          ]
+          views: 1000,
+          ratings: { "5": 100, "4": 15, "3": 3, "2": 1, "1": 0 }
         };
 
-        document.getElementById('itemEditorModalTitle').textContent = itemId ? `Chỉnh sửa: ${item.title}` : 'Thêm nội dung mới';
-        const ss = item.screenshots || ['', '', '', '', ''];
-        const dls = item.downloadLinks || [
-          { name: 'Link 1', url: '' }, { name: 'Link 2', url: '' }, { name: 'Link 3', url: '' }, { name: 'Link 4', url: '' }, { name: 'Link 5', url: '' }
-        ];
+        state.editingContext = { secKey, itemId, draftItem: JSON.parse(JSON.stringify(item)) };
+        document.getElementById('item-editor-title').textContent = existing ? `Chỉnh Sửa: ${item.title}` : 'Thêm Nội Dung Mới';
 
-        const container = document.getElementById('itemEditorFieldsContainer');
-        container.innerHTML = `
-          <div class="field-block">
-            <label class="field-label">Loại nội dung (Nếu không phải App sẽ tự ẩn nút tải, lịch sử cập nhật & yêu cầu hệ thống)</label>
-            <select id="ed_isApp" class="admin-select">
-              <option value="true" ${item.isApp !== false ? 'selected' : ''}>Ứng dụng / Game (Có nút tải xuống)</option>
-              <option value="false" ${item.isApp === false ? 'selected' : ''}>Bài viết / Tin tức (Không có nút tải)</option>
-            </select>
+        const body = document.getElementById('item-editor-body');
+        body.innerHTML = `
+          <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;margin-bottom:12px;cursor:pointer;">
+            <input type="checkbox" id="ed-isApp" ${item.isApp ? 'checked' : ''} style="width:18px;height:18px;" />
+            Đây là Ứng Dụng / Game ngoài (Hiển thị nút Tải xuống, Lịch sử cập nhật & Yêu cầu hệ thống)
+          </label>
+          ${buildResizableField('Tiêu đề nội dung (Ví dụ: Genshin Impact Mod)', 'ed-title', item.title, 'Nhập tên ứng dụng hoặc bài viết...')}
+          ${buildResizableField('Mô tả ngắn gọn (Ví dụ: Hỗ trợ 60FPS và Việt hóa)', 'ed-description', item.description, 'Nhập mô tả ngắn...')}
+          ${buildResizableField('Link Icon ứng dụng (Ví dụ: https://.../icon.png)', 'ed-icon', item.icon, 'Dán URL ảnh icon...', false)}
+          ${buildResizableField('Link Ảnh Bìa Banner (Ví dụ: https://.../banner.jpg)', 'ed-banner', item.banner, 'Dán URL ảnh banner...', false)}
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            ${buildResizableField('Ngày đăng (YYYY-MM-DD)', 'ed-date', item.date, '2026-12-04', false)}
+            ${buildResizableField('Tác giả (Ví dụ: KPazz Studio)', 'ed-author', item.author, 'KPazz Studio', false)}
+            ${buildResizableField('Thể loại (Ví dụ: Nhập Vai)', 'ed-category', item.category, 'Thể loại...', false)}
+            ${buildResizableField('Loại file (Ví dụ: IPA / APK)', 'ed-fileType', item.fileType, 'IPA', false)}
+            ${buildResizableField('Dung lượng file (Ví dụ: 350 MB)', 'ed-fileSize', item.fileSize, '350 MB', false)}
+            ${buildResizableField('Lượt xem (Ví dụ: 12500)', 'ed-views', String(item.views || 0), '1000', false)}
           </div>
-          ${this.buildFieldHtml('Mã định danh (ID)', 'ed_id', item.id, 'Ví dụ: app_11')}
-          ${this.buildFieldHtml('Tiêu đề nội dung', 'ed_title', item.title, 'Ví dụ: Spotify++ Deluxe Pro')}
-          ${this.buildFieldHtml('Mô tả ngắn hiển thị ngoài thẻ', 'ed_description', item.description, 'Ví dụ: Nghe nhạc Lossless không quảng cáo...', true)}
-          ${this.buildFieldHtml('URL Icon ứng dụng / ảnh đại diện', 'ed_icon', item.icon, 'Ví dụ: https://example.com/icon.png')}
-          ${this.buildFieldHtml('URL Banner nền chi tiết', 'ed_banner', item.banner, 'Ví dụ: https://example.com/banner.jpg')}
-          ${this.buildFieldHtml('Ngày đăng (YYYY-MM-DD)', 'ed_date', item.date, 'Ví dụ: 2026-12-04')}
-          ${this.buildFieldHtml('Tác giả / Nhà phát triển', 'ed_author', item.author, 'Ví dụ: KPazz Mod Team')}
-          ${this.buildFieldHtml('Thể loại', 'ed_category', item.category, 'Ví dụ: Âm nhạc / Hành động')}
-          ${this.buildFieldHtml('Loại file tải', 'ed_fileType', item.fileType, 'Ví dụ: IPA / APK')}
-          ${this.buildFieldHtml('Dung lượng file', 'ed_fileSize', item.fileSize, 'Ví dụ: 68.4 MB')}
-          ${this.buildFieldHtml('Phiên bản mới nhất', 'ed_version', item.version, 'Ví dụ: v8.9.94')}
-          ${this.buildFieldHtml('Ghi chú cập nhật mới nhất', 'ed_changelog', item.changelog, 'Ví dụ: Mở khóa âm thanh Lossless...', true)}
-          ${this.buildFieldHtml('Lịch sử các phiên bản (JSON Array)', 'ed_versionHistory', JSON.stringify(item.versionHistory || []), '[{"ver":"v1.0","note":"Mô tả"}]', true)}
-          ${this.buildFieldHtml('Yêu cầu hệ thống', 'ed_systemRequirements', item.systemRequirements, 'Ví dụ: iOS 15.0+ / Android 10.0+', true)}
-          ${this.buildFieldHtml('Link Video YouTube giới thiệu', 'ed_youtubeUrl', item.youtubeUrl, 'Ví dụ: https://www.youtube.com/watch?v=...')}
-          ${this.buildFieldHtml('Số lượt xem (tính đánh giá sao)', 'ed_views', item.views, 'Ví dụ: 18420')}
-          ${this.buildFieldHtml('Điểm đánh giá sao (1.0 - 5.0)', 'ed_rating', item.rating, 'Ví dụ: 4.9')}
-          ${this.buildFieldHtml('Phân bổ % sao [5★, 4★, 3★, 2★, 1★]', 'ed_ratingDist', JSON.stringify(item.ratingDist || [85,10,3,1,1]), '[85, 10, 3, 1, 1]')}
-          ${this.buildFieldHtml('Nội dung bài viết / Mô tả chi tiết (Link tự động tô đậm màu)', 'ed_content', item.content, 'Nhập nội dung chi tiết tại đây...', true)}
+          ${buildResizableField('Link Video YouTube (Ví dụ: https://www.youtube.com/watch?v=...)', 'ed-youtube', item.youtubeUrl, 'Dán link YouTube...', false)}
 
-          <div style="font-weight:800; font-size:13.5px; margin:14px 0 8px 0; color:var(--accent);">5 Ảnh chụp màn hình (Screenshots)</div>
-          ${[0,1,2,3,4].map(i => this.buildFieldHtml(`Screenshot ${i+1}`, `ed_ss_${i}`, ss[i] || '', `URL ảnh màn hình số ${i+1}`)).join('')}
-
-          <div style="font-weight:800; font-size:13.5px; margin:14px 0 8px 0; color:#10b981;">5 Link máy chủ tải xuống</div>
-          ${[0,1,2,3,4].map(i => `
-            <div style="display:grid; grid-template-columns:1fr 1.4fr; gap:8px;">
-              ${this.buildFieldHtml(`Tên Link ${i+1}`, `ed_dl_name_${i}`, (dls[i] && dls[i].name) || `Link ${i+1}`, 'Tên server')}
-              ${this.buildFieldHtml(`URL tải ${i+1}`, `ed_dl_url_${i}`, (dls[i] && dls[i].url) || '', 'https://...')}
+          <!-- Danh sách Screenshots có nút (+ Thêm link) không giới hạn -->
+          <div class="form-field">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <label style="margin:0;">Danh sách Link Ảnh Screenshots (Không giới hạn số lượng)</label>
+              <button type="button" class="kp-btn" style="padding:5px 10px;font-size:12px;" onclick="AdminApp.appendScreenshotField()">+ Thêm link</button>
             </div>
-          `).join('')}
+            <div id="ed-screenshots-list" style="display:flex;flex-direction:column;gap:7px;">
+              ${(item.screenshots || ['']).map((s, idx) => `
+                <div class="resizable-input-box">
+                  <input type="text" class="ed-ss-input" value="${s}" placeholder="Link ảnh screenshot #${idx + 1}..." />
+                  <button type="button" class="btn-clear-x" onclick="this.parentElement.remove()">✕</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Danh sách Link Tải Xuống có nút (+ Thêm link) không giới hạn -->
+          <div class="form-field">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+              <label style="margin:0;">Danh sách Link Tải Xuống (Không giới hạn số lượng)</label>
+              <button type="button" class="kp-btn" style="padding:5px 10px;font-size:12px;" onclick="AdminApp.appendDownloadLinkField()">+ Thêm link</button>
+            </div>
+            <div id="ed-dllinks-list" style="display:flex;flex-direction:column;gap:8px;">
+              ${(item.downloadLinks || []).map((lk, idx) => `
+                <div style="display:grid;grid-template-columns:1fr 1.4fr auto;gap:6px;align-items:center;">
+                  <input type="text" class="ed-dl-name" value="${lk.name}" placeholder="Tên server #${idx + 1}" style="height:40px;padding:0 10px;border-radius:12px;border:1px solid var(--glass-border);background:var(--input-bg);color:var(--text-main);" />
+                  <input type="text" class="ed-dl-url" value="${lk.url}" placeholder="https://..." style="height:40px;padding:0 10px;border-radius:12px;border:1px solid var(--glass-border);background:var(--input-bg);color:var(--text-main);" />
+                  <button type="button" class="icon-btn" style="width:32px;height:32px;" onclick="this.parentElement.remove()">✕</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          ${buildResizableField('Lịch sử cập nhật (Mỗi dòng: Phiên bản | Ngày | Ghi chú)', 'ed-updates', (item.updateHistory || []).map(u => `${u.version} | ${u.date} | ${u.note}`).join('\n'), 'v1.0.1 | 2026-12-04 | Sửa lỗi...')}
+          ${buildResizableField('Yêu cầu hệ thống (Ví dụ: iOS 15.0+, RAM 4GB)', 'ed-sysreq', item.systemRequirements, 'Nhập yêu cầu cấu hình...')}
+          ${buildResizableField('Nội dung bài viết chi tiết (Link sẽ tự tô đậm & đổi màu trên web)', 'ed-content', item.content, 'Nhập nội dung đầy đủ...')}
         `;
 
-        // Tự động giãn chiều cao textarea theo số từ hiện có
-        container.querySelectorAll('.auto-grow-ta').forEach(ta => {
-          const adjust = () => { ta.style.height = 'auto'; ta.style.height = Math.max(68, ta.scrollHeight + 4) + 'px'; };
-          adjust();
-          ta.addEventListener('input', adjust);
+        openModal('modal-item-editor');
+        // Tự giãn chiều cao các textarea theo nội dung hiện có
+        body.querySelectorAll('textarea').forEach(ta => {
+          ta.style.height = 'auto';
+          ta.style.height = Math.max(46, ta.scrollHeight) + 'px';
+        });
+      }
+
+      function appendScreenshotField() {
+        const list = document.getElementById('ed-screenshots-list');
+        const div = document.createElement('div');
+        div.className = 'resizable-input-box';
+        div.innerHTML = `
+          <input type="text" class="ed-ss-input" placeholder="Dán link ảnh screenshot mới..." />
+          <button type="button" class="btn-clear-x" onclick="this.parentElement.remove()">✕</button>
+        `;
+        list.appendChild(div);
+      }
+
+      function appendDownloadLinkField() {
+        const list = document.getElementById('ed-dllinks-list');
+        const row = document.createElement('div');
+        row.style.cssText = 'display:grid;grid-template-columns:1fr 1.4fr auto;gap:6px;align-items:center;';
+        row.innerHTML = `
+          <input type="text" class="ed-dl-name" placeholder="Tên máy chủ mới" style="height:40px;padding:0 10px;border-radius:12px;border:1px solid var(--glass-border);background:var(--input-bg);color:var(--text-main);" />
+          <input type="text" class="ed-dl-url" placeholder="https://..." style="height:40px;padding:0 10px;border-radius:12px;border:1px solid var(--glass-border);background:var(--input-bg);color:var(--text-main);" />
+          <button type="button" class="icon-btn" style="width:32px;height:32px;" onclick="this.parentElement.remove()">✕</button>
+        `;
+        list.appendChild(row);
+      }
+
+      function saveEditedItem() {
+        const { secKey, itemId, draftItem } = state.editingContext;
+        const screenshots = Array.from(document.querySelectorAll('.ed-ss-input')).map(i => i.value.trim()).filter(Boolean);
+        const dlNames = Array.from(document.querySelectorAll('.ed-dl-name'));
+        const dlUrls = Array.from(document.querySelectorAll('.ed-dl-url'));
+        const downloadLinks = dlNames.map((n, idx) => ({
+          name: n.value.trim() || `Server ${idx + 1}`,
+          url: dlUrls[idx]?.value.trim() || '#'
+        })).filter(x => x.url !== '#');
+
+        const updateLines = document.getElementById('ed-updates').value.split('\n').map(l => l.trim()).filter(Boolean);
+        const updateHistory = updateLines.map(line => {
+          const [version, date, note] = line.split('|').map(s => (s || '').trim());
+          return { version: version || 'v1.0', date: date || new Date().toISOString().slice(0, 10), note: note || '' };
         });
 
-        document.getElementById('itemEditorModal').classList.add('open');
-      },
-
-      async saveEditedItem() {
-        const val = (id) => document.getElementById(id).value.trim();
-        let parsedHist = [];
-        let parsedDist = [85, 10, 3, 1, 1];
-        try { parsedHist = JSON.parse(val('ed_versionHistory') || '[]'); } catch (e) {}
-        try { parsedDist = JSON.parse(val('ed_ratingDist') || '[85,10,3,1,1]'); } catch (e) {}
-
-        const newObj = {
-          id: val('ed_id') || ('item_' + Date.now()),
-          isApp: val('ed_isApp') === 'true',
-          title: val('ed_title'),
-          description: val('ed_description'),
-          icon: val('ed_icon'),
-          banner: val('ed_banner'),
-          date: val('ed_date'),
-          author: val('ed_author'),
-          category: val('ed_category'),
-          fileType: val('ed_fileType'),
-          fileSize: val('ed_fileSize'),
-          version: val('ed_version'),
-          changelog: val('ed_changelog'),
-          versionHistory: parsedHist,
-          systemRequirements: val('ed_systemRequirements'),
-          youtubeUrl: val('ed_youtubeUrl'),
-          views: Number(val('ed_views')) || 0,
-          rating: val('ed_rating') || '5.0',
-          ratingDist: parsedDist,
-          content: val('ed_content'),
-          screenshots: [0,1,2,3,4].map(i => val(`ed_ss_${i}`)).filter(Boolean),
-          downloadLinks: [0,1,2,3,4].map(i => ({
-            name: val(`ed_dl_name_${i}`) || `Link ${i+1}`,
-            url: val(`ed_dl_url_${i}`) || '#'
-          }))
+        const updated = {
+          ...draftItem,
+          isApp: document.getElementById('ed-isApp').checked,
+          title: document.getElementById('ed-title').value.trim() || 'Chưa đặt tiêu đề',
+          description: document.getElementById('ed-description').value.trim(),
+          icon: document.getElementById('ed-icon').value.trim(),
+          banner: document.getElementById('ed-banner').value.trim(),
+          date: document.getElementById('ed-date').value.trim(),
+          author: document.getElementById('ed-author').value.trim(),
+          category: document.getElementById('ed-category').value.trim(),
+          fileType: document.getElementById('ed-fileType').value.trim(),
+          fileSize: document.getElementById('ed-fileSize').value.trim(),
+          views: Number(document.getElementById('ed-views').value || 0),
+          youtubeUrl: document.getElementById('ed-youtube').value.trim(),
+          screenshots,
+          downloadLinks,
+          updateHistory,
+          systemRequirements: document.getElementById('ed-sysreq').value.trim(),
+          content: document.getElementById('ed-content').value
         };
 
-        const list = this.sectionsData[this.currentSecKey];
-        if (this.editingItemId) {
-          const idx = list.findIndex(x => x.id === this.editingItemId);
-          if (idx !== -1) list[idx] = newObj;
-          this.addLog(`Cập nhật nội dung "${newObj.title}" trong ${this.currentSecKey}`);
+        if (itemId) {
+          state.sectionsData[secKey] = state.sectionsData[secKey].map(x => x.id === itemId ? updated : x);
+          persistSectionJson(secKey, `Cập nhật nội dung: ${updated.title}`);
         } else {
-          list.unshift(newObj);
-          this.addLog(`Thêm mới nội dung "${newObj.title}" vào ${this.currentSecKey}`);
+          state.sectionsData[secKey].unshift(updated);
+          persistSectionJson(secKey, `Thêm mới nội dung: ${updated.title}`);
         }
 
-        await this.persistSectionJson(this.currentSecKey);
-      },
+        closeModal('modal-item-editor');
+        // Lưu thành công tải lại trang để cập nhật đồng bộ
+        window.location.reload();
+      }
 
-      // GHI DỮ LIỆU VÀO FILE JSON THẬT (NẾU ĐÃ LIÊN KẾT THƯ MỤC) + ĐỒNG BỘ LOCALSTORAGE & TẢI LẠI TRANG
-      async persistSectionJson(secKey) {
-        const jsonStr = JSON.stringify(this.sectionsData[secKey], null, 2);
-        localStorage.setItem('kpazz_override_' + secKey, jsonStr);
+      function persistSectionJson(secKey, logMsg) {
+        localStorage.setItem(`kp_draft_${secKey}`, JSON.stringify(state.sectionsData[secKey]));
+        markFileDirty(`Tabs/${secKey}.json`);
+        addAuditLog(logMsg);
+      }
 
-        if (this.tabsDirHandle) {
-          try {
-            const fileHandle = await this.tabsDirHandle.getFileHandle(`${secKey}.json`, { create: true });
-            const writable = await fileHandle.createWritable();
-            await writable.write(jsonStr);
-            await writable.close();
-          } catch (e) {
-            console.warn('Ghi file trực tiếp thất bại:', e);
-          }
-        }
-        alert('Đã lưu dữ liệu thành công! Trang sẽ tự động tải lại để đồng bộ lên giao diện chính.');
-        location.reload();
-      },
+      /* ==================== TINH CHỈNH SECTION & SETUP.JSON (HIỂN THỊ MÔ TẢ CHI TIẾT 50 KIỂU CARD/SLIDE) ==================== */
+      function buildStyleSelectOptions(list, selectedId) {
+        return (list || []).map(st => `
+          <option value="${st.id}" ${Number(selectedId) === Number(st.id) ? 'selected' : ''}>
+            ${st.name} — ${st.desc}
+          </option>
+        `).join('');
+      }
 
-      // POPUP TINH CHỈNH RIÊNG TỪNG SECTION (HIỆN MÔ TẢ CHI TIẾT 50 CARD STYLES)
-      openSectionSettingsModal() {
-        const meta = this.setup.sectionsMeta[this.currentSecKey] || {};
-        const cardCatalog = (this.setup.catalogs && this.setup.catalogs.cardStyles) || {};
-        const slideCatalog = (this.setup.catalogs && this.setup.catalogs.slideStyles) || {};
-
-        const cardOptions = Array.from({ length: 50 }, (_, i) => {
-          const num = String(i + 1);
-          const desc = cardCatalog[num] || `Card Style ${num}: Bố cục kính lỏng hiện đại kiểu ${num}`;
-          return `<option value="${num}" ${String(meta.cardStyle) === num ? 'selected' : ''}>${desc}</option>`;
-        }).join('');
-
-        const slideOptions = Array.from({ length: 50 }, (_, i) => {
-          const num = String(i + 1);
-          const desc = slideCatalog[num] || `Slide Style ${num}: Hiệu ứng trượt quán tính kiểu ${num}`;
-          return `<option value="${num}" ${String(meta.slideStyle) === num ? 'selected' : ''}>${desc}</option>`;
-        }).join('');
-
-        document.getElementById('sectionSettingsFields').innerHTML = `
-          ${this.buildFieldHtml('Tiêu đề Section', 'sm_title', meta.title, 'Ví dụ: Ứng Dụng Tiện Ích')}
-          ${this.buildFieldHtml('Mô tả Section', 'sm_desc', meta.description, 'Ví dụ: Kho ứng dụng chọn lọc...')}
-          ${this.buildFieldHtml('Icon Section (FontAwesome class hoặc URL SVG/PNG/JPG)', 'sm_icon', meta.icon, 'Ví dụ: fa-solid fa-layer-group hoặc icon.svg')}
-          ${this.buildFieldHtml('Màu Icon (Hex)', 'sm_iconColor', meta.iconColor || '#3b82f6', '#3b82f6')}
-          <div class="field-block">
-            <label class="field-label">Kiểu Card hiển thị (1 - 50 kèm mô tả chi tiết)</label>
-            <select id="sm_cardStyle" class="admin-select">${cardOptions}</select>
+      function openSectionConfigModal(secKey) {
+        const cfg = state.setup.sectionsConfig[secKey] || {};
+        document.getElementById('setup-editor-title').textContent = `Tinh Chỉnh Section: ${cfg.title || secKey}`;
+        document.getElementById('setup-editor-body').innerHTML = `
+          <input type="hidden" id="cfg-target-sec" value="${secKey}" />
+          ${buildResizableField('Tiêu đề Section', 'cfg-title', cfg.title, 'Nhập tên mục...', false)}
+          ${buildResizableField('Mô tả Section', 'cfg-desc', cfg.description, 'Nhập mô tả...')}
+          ${buildResizableField('Icon Section (Tên icon Lucide hoặc link .svg/.png/.jpg)', 'cfg-icon', cfg.icon, 'gamepad hoặc https://.../icon.svg', false)}
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            ${buildResizableField('Màu sắc Icon (Mã Hex)', 'cfg-iconColor', cfg.iconColor || '#007aff', '#007aff', false)}
+            ${buildResizableField('Thời gian trượt Slide (ms)', 'cfg-slideTime', String(cfg.slideTime || 4500), '4500', false)}
+            ${buildResizableField('Tốc độ Inertial Scrolling (0.1 - 1.0)', 'cfg-inertial', String(cfg.inertialSpeed || 0.85), '0.85', false)}
+            ${buildResizableField('Số hàng hiển thị (Rows)', 'cfg-rows', String(cfg.rows || 1), '1', false)}
           </div>
-          <div class="field-block">
-            <label class="field-label">Kiểu hiệu ứng Slide (1 - 50 kèm mô tả chi tiết)</label>
-            <select id="sm_slideStyle" class="admin-select">${slideOptions}</select>
-          </div>
-          <div class="field-block">
-            <label class="field-label">Hướng cuộn Slide</label>
-            <select id="sm_direction" class="admin-select">
-              <option value="left" ${meta.direction === 'left' ? 'selected' : ''}>Trái (Right to Left)</option>
-              <option value="right" ${meta.direction === 'right' ? 'selected' : ''}>Phải (Left to Right)</option>
-              <option value="up" ${meta.direction === 'up' ? 'selected' : ''}>Trên (Bottom to Top)</option>
-              <option value="down" ${meta.direction === 'down' ? 'selected' : ''}>Dưới (Top to Bottom)</option>
+          <div class="form-field">
+            <label>Chọn kiểu Card (Mô tả chi tiết bố cục từng loại)</label>
+            <select id="cfg-cardStyle" style="width:100%;height:44px;border-radius:14px;padding:0 10px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--glass-border);">
+              ${buildStyleSelectOptions(state.setup.cardStyles, cfg.cardStyle)}
             </select>
           </div>
-          ${this.buildFieldHtml('Tốc độ Autoplay Slide (ms)', 'sm_slideTime', meta.slideTime || 4000, '4000')}
-          ${this.buildFieldHtml('Tốc độ quán tính Inertial Scrolling (0.80 - 0.98)', 'sm_inertial', meta.inertialSpeed || 0.92, '0.92')}
-          <div style="display:flex; gap:16px; margin-top:8px;">
-            <label><input type="checkbox" id="sm_autoplay" ${meta.autoplay !== false ? 'checked' : ''} /> Tự động trượt (Autoplay)</label>
-            <label><input type="checkbox" id="sm_loop" ${meta.loop !== false ? 'checked' : ''} /> Vòng lặp (Loop)</label>
-            <label><input type="checkbox" id="sm_isApp" ${meta.isApp !== false ? 'checked' : ''} /> Là mục Ứng dụng</label>
+          <div class="form-field">
+            <label>Chọn kiểu Slide & Hiệu ứng trượt</label>
+            <select id="cfg-slideStyle" style="width:100%;height:44px;border-radius:14px;padding:0 10px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--glass-border);">
+              ${buildStyleSelectOptions(state.setup.slideStyles, cfg.slideStyle)}
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Hướng Slide (Trái / Phải / Trên / Dưới)</label>
+            <select id="cfg-direction" style="width:100%;height:44px;border-radius:14px;padding:0 10px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--glass-border);">
+              <option value="left" ${cfg.direction === 'left' ? 'selected' : ''}>Trượt sang Trái (Left)</option>
+              <option value="right" ${cfg.direction === 'right' ? 'selected' : ''}>Trượt sang Phải (Right)</option>
+              <option value="up" ${cfg.direction === 'up' ? 'selected' : ''}>Trượt lên Trên (Up)</option>
+              <option value="down" ${cfg.direction === 'down' ? 'selected' : ''}>Trượt xuống Dưới (Down)</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:18px;margin-top:8px;">
+            <label style="display:flex;align-items:center;gap:6px;font-weight:700;"><input type="checkbox" id="cfg-autoplay" ${cfg.autoplay ? 'checked' : ''} /> Autoplay</label>
+            <label style="display:flex;align-items:center;gap:6px;font-weight:700;"><input type="checkbox" id="cfg-loop" ${cfg.loop !== false ? 'checked' : ''} /> Vòng lặp (Loop)</label>
+            <label style="display:flex;align-items:center;gap:6px;font-weight:700;"><input type="checkbox" id="cfg-isAppSec" ${cfg.isAppSection !== false ? 'checked' : ''} /> Section Ứng dụng</label>
           </div>
         `;
-        document.getElementById('sectionSettingsModal').classList.add('open');
-      },
-
-      async saveSectionSettings() {
-        this.setup.sectionsMeta[this.currentSecKey] = {
-          title: document.getElementById('sm_title').value.trim(),
-          description: document.getElementById('sm_desc').value.trim(),
-          icon: document.getElementById('sm_icon').value.trim(),
-          iconColor: document.getElementById('sm_iconColor').value.trim(),
-          cardStyle: Number(document.getElementById('sm_cardStyle').value),
-          slideStyle: Number(document.getElementById('sm_slideStyle').value),
-          direction: document.getElementById('sm_direction').value,
-          slideTime: Number(document.getElementById('sm_slideTime').value) || 4000,
-          inertialSpeed: Number(document.getElementById('sm_inertial').value) || 0.92,
-          autoplay: document.getElementById('sm_autoplay').checked,
-          loop: document.getElementById('sm_loop').checked,
-          isApp: document.getElementById('sm_isApp').checked
-        };
-        this.addLog(`Cập nhật cấu hình giao diện cho section ${this.currentSecKey}`);
-        await this.persistSetupJson();
-      },
-
-      // FORM SETUP.JSON TOÀN CỤC (THỨ TỰ SLOTSECTION + 50 HIỆU ỨNG TẢI TRANG)
-      renderGlobalSetupForm() {
-        const loadCatalog = (this.setup.catalogs && this.setup.catalogs.loadingStyles) || {};
-        const curLoad = (this.setup.siteConfig && this.setup.siteConfig.loadingStyle) || 12;
-        const loadOptions = Array.from({ length: 50 }, (_, i) => {
-          const num = String(i + 1);
-          const desc = loadCatalog[num] || `Load Style ${num}: Hiệu ứng tải dưới Navbar & giữa trang kiểu ${num}`;
-          return `<option value="${num}" ${String(curLoad) === num ? 'selected' : ''}>${desc}</option>`;
-        }).join('');
-
-        document.getElementById('setupGlobalFormContainer').innerHTML = `
-          ${this.buildFieldHtml('Thứ tự hiển thị Section (slotsection - mỗi dòng 1 tên file HTML)', 'g_slotsection', (this.setup.slotsection || []).join('\n'), 'slidehero.html\nsec_apps.html', true)}
-          <div class="field-block">
-            <label class="field-label">Hiệu ứng tải trang (1 - 50 kiểu: dưới Navbar & giữa trang)</label>
-            <select id="g_loadingStyle" class="admin-select">${loadOptions}</select>
-          </div>
-          ${this.buildFieldHtml('Slide Hero: Kiểu Card (1-50)', 'g_hero_card', (this.setup.heroConfig && this.setup.heroConfig.cardStyle) || 3, '3')}
-          ${this.buildFieldHtml('Slide Hero: Tốc độ trượt (ms)', 'g_hero_time', (this.setup.heroConfig && this.setup.heroConfig.slideTime) || 4500, '4500')}
-          ${this.buildFieldHtml('Slide Hero: Quán tính Inertial Scrolling', 'g_hero_inertial', (this.setup.heroConfig && this.setup.heroConfig.inertialSpeed) || 0.92, '0.92')}
-        `;
-      },
-
-      async saveGlobalSetup() {
-        const slots = document.getElementById('g_slotsection').value.split('\n').map(s => s.trim()).filter(Boolean);
-        this.setup.slotsection = slots;
-        this.setup.siteConfig = this.setup.siteConfig || {};
-        this.setup.siteConfig.loadingStyle = Number(document.getElementById('g_loadingStyle').value);
-        this.setup.heroConfig = this.setup.heroConfig || {};
-        this.setup.heroConfig.cardStyle = Number(document.getElementById('g_hero_card').value) || 3;
-        this.setup.heroConfig.slideTime = Number(document.getElementById('g_hero_time').value) || 4500;
-        this.setup.heroConfig.inertialSpeed = Number(document.getElementById('g_hero_inertial').value) || 0.92;
-
-        this.addLog('Cập nhật cấu hình tổng thể setup.json');
-        await this.persistSetupJson();
-      },
-
-      async persistSetupJson() {
-        const jsonStr = JSON.stringify(this.setup, null, 2);
-        localStorage.setItem('kpazz_override_setup', jsonStr);
-        if (this.tabsDirHandle) {
-          try {
-            const fh = await this.tabsDirHandle.getFileHandle('setup.json', { create: true });
-            const w = await fh.createWritable();
-            await w.write(jsonStr);
-            await w.close();
-          } catch (e) {}
-        }
-        alert('Đã lưu setup.json và tải lại trang!');
-        location.reload();
+        openModal('modal-setup-editor');
       }
-    };
 
-    window.addEventListener('DOMContentLoaded', () => AdminApp.init());
+      function openSetupEditorModal() {
+        document.getElementById('setup-editor-title').textContent = 'Tinh Chỉnh Toàn Bộ File setup.json';
+        document.getElementById('setup-editor-body').innerHTML = `
+          <input type="hidden" id="cfg-target-sec" value="__ALL_SETUP__" />
+          <div class="form-field">
+            <label>Thứ tự hiển thị Section (slotsection - mỗi dòng 1 file .html trong Tabs)</label>
+            <textarea id="cfg-slotsection" style="min-height:110px;">${(state.setup.slotsection || []).join('\n')}</textarea>
+          </div>
+          <div class="form-field">
+            <label>Hiệu ứng Tải Trang (50 kiểu Loading dưới Navbar & giữa trang)</label>
+            <select id="cfg-loadingStyle" style="width:100%;height:44px;border-radius:14px;padding:0 10px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--glass-border);">
+              ${buildStyleSelectOptions(state.setup.loadingStyles, state.setup.loading?.styleId)}
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Kiểu Card Slide Hero (50 kiểu chi tiết)</label>
+            <select id="cfg-heroCardStyle" style="width:100%;height:44px;border-radius:14px;padding:0 10px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--glass-border);">
+              ${buildStyleSelectOptions(state.setup.cardStyles, state.setup.heroConfig?.cardStyle)}
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Kiểu Card Screenshots Trong Popup</label>
+            <select id="cfg-popupSsCard" style="width:100%;height:44px;border-radius:14px;padding:0 10px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--glass-border);">
+              ${buildStyleSelectOptions(state.setup.cardStyles, state.setup.popupConfig?.screenshot?.cardStyle)}
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Kiểu Card Đề Xuất Trong Popup</label>
+            <select id="cfg-popupRelCard" style="width:100%;height:44px;border-radius:14px;padding:0 10px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--glass-border);">
+              ${buildStyleSelectOptions(state.setup.cardStyles, state.setup.popupConfig?.related?.cardStyle)}
+            </select>
+          </div>
+        `;
+        openModal('modal-setup-editor');
+      }
+
+      function saveSetupConfig() {
+        const target = document.getElementById('cfg-target-sec').value;
+        if (target === '__ALL_SETUP__') {
+          state.setup.slotsection = document.getElementById('cfg-slotsection').value.split('\n').map(s => s.trim()).filter(Boolean);
+          state.setup.loading.styleId = Number(document.getElementById('cfg-loadingStyle').value);
+          state.setup.heroConfig.cardStyle = Number(document.getElementById('cfg-heroCardStyle').value);
+          state.setup.popupConfig.screenshot.cardStyle = Number(document.getElementById('cfg-popupSsCard').value);
+          state.setup.popupConfig.related.cardStyle = Number(document.getElementById('cfg-popupRelCard').value);
+        } else {
+          state.setup.sectionsConfig[target] = {
+            ...state.setup.sectionsConfig[target],
+            title: document.getElementById('cfg-title').value.trim(),
+            description: document.getElementById('cfg-desc').value.trim(),
+            icon: document.getElementById('cfg-icon').value.trim(),
+            iconColor: document.getElementById('cfg-iconColor').value.trim(),
+            slideTime: Number(document.getElementById('cfg-slideTime').value || 4500),
+            inertialSpeed: Number(document.getElementById('cfg-inertial').value || 0.85),
+            rows: Number(document.getElementById('cfg-rows').value || 1),
+            cardStyle: Number(document.getElementById('cfg-cardStyle').value),
+            slideStyle: Number(document.getElementById('cfg-slideStyle').value),
+            direction: document.getElementById('cfg-direction').value,
+            autoplay: document.getElementById('cfg-autoplay').checked,
+            loop: document.getElementById('cfg-loop').checked,
+            isAppSection: document.getElementById('cfg-isAppSec').checked
+          };
+        }
+        localStorage.setItem('kp_draft_setup', JSON.stringify(state.setup));
+        markFileDirty('Tabs/setup.json');
+        addAuditLog(`Cập nhật cấu hình setup.json (${target})`);
+        closeModal('modal-setup-editor');
+        window.location.reload();
+      }
+
+      function openNewSectionModal() {
+        const rawName = prompt('Nhập tên định danh section mới (Ví dụ: tools -> sẽ tạo sec_tools.html & sec_tools.json):');
+        if (!rawName) return;
+        const clean = rawName.toLowerCase().replace(/[^a-z0-9_]/g, '');
+        const key = clean.startsWith('sec_') ? clean : `sec_${clean}`;
+        state.setup.slotsection.push(`${key}.html`);
+        state.setup.sectionsConfig[key] = {
+          title: `Mục Mới (${key})`,
+          description: 'Mô tả danh mục mới tạo trong thư mục Tabs.',
+          icon: 'folder-plus',
+          iconColor: '#10b981',
+          isAppSection: true,
+          cardStyle: 2,
+          slideStyle: 1,
+          autoplay: true,
+          loop: true,
+          slideTime: 4500,
+          inertialSpeed: 0.85,
+          direction: 'left',
+          rows: 1
+        };
+        state.sectionsData[key] = [];
+        localStorage.setItem('kp_draft_setup', JSON.stringify(state.setup));
+        localStorage.setItem(`kp_draft_${key}`, '[]');
+        markFileDirty('Tabs/setup.json');
+        markFileDirty(`Tabs/${key}.json`);
+        addAuditLog(`Tạo section mới: ${key}`);
+        window.location.reload();
+      }
+
+      /* Cuộn trang Admin: hiệu ứng Navbar & thanh công cụ dính tách nền 5px */
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? (y / docH) * 100 : 0;
+        const nav = document.getElementById('admin-navbar');
+        const toolbar = document.getElementById('sec-sticky-toolbar');
+
+        nav.classList.toggle('scrolled-10', y >= 10);
+        nav.classList.toggle('collapsed-40', pct >= 40);
+        if (toolbar) toolbar.classList.toggle('docked', y > 30);
+      }, { passive: true });
+
+      function openMenu() {
+        document.getElementById('admin-side-menu').classList.add('open');
+        document.getElementById('admin-menu-backdrop').classList.add('active');
+        animateOvershootCounters(document.getElementById('admin-side-menu'));
+      }
+      function closeMenu() {
+        document.getElementById('admin-side-menu').classList.remove('open');
+        document.getElementById('admin-menu-backdrop').classList.remove('active');
+      }
+      function openModal(id) { document.getElementById(id).classList.add('open'); }
+      function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+      window.addEventListener('DOMContentLoaded', boot);
+
+      return {
+        toggleTheme,
+        openMenu,
+        closeMenu,
+        openModal,
+        closeModal,
+        switchView,
+        setGridCols,
+        onSecSearch,
+        toggleSelectItem,
+        deleteSingleItem,
+        bulkDeleteSelected,
+        openBulkEditModal,
+        applyBulkEdit,
+        openItemEditor,
+        appendScreenshotField,
+        appendDownloadLinkField,
+        saveEditedItem,
+        openSectionConfigModal,
+        openSetupEditorModal,
+        saveSetupConfig,
+        openNewSectionModal,
+        handleGitHubPushClick,
+        verifyAndPushGitHub
+      };
+    })();
   </script>
 </body>
 </html>

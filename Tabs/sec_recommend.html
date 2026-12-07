@@ -1,124 +1,99 @@
-<section id="section_sec_recommend" class="kp-sec-recommend liquid-glass">
+<section id="section-recommend-root" style="margin-bottom:26px;">
   <style>
-    #section_sec_recommend {
-      border-radius: 24px;
-      padding: 16px;
-    }
-    .rec-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      cursor: pointer;
-    }
-    .rec-pages-track {
+    #section-recommend-root .rec-slider-track {
       display: flex;
       gap: 14px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
       scrollbar-width: none;
     }
-    .rec-pages-track::-webkit-scrollbar { display: none; }
-    .rec-vertical-col {
-      min-width: 100%;
+    #section-recommend-root .rec-slider-track::-webkit-scrollbar { display: none; }
+    #section-recommend-root .rec-page-col {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
       display: flex;
       flex-direction: column;
       gap: 9px;
-      scroll-snap-align: start;
-      flex-shrink: 0;
     }
-    @media (min-width: 900px) {
-      .rec-vertical-col { min-width: calc(50% - 7px); }
+    @media (min-width: 960px) {
+      #section-recommend-root .rec-page-col {
+        flex: 0 0 calc(50% - 7px);
+      }
     }
-    .rec-row-card {
+    #section-recommend-root .rec-vertical-card {
       display: flex;
       align-items: center;
       gap: 11px;
-      padding: 8px 10px;
-      border-radius: 15px;
-      background: rgba(148, 163, 184, 0.09);
+      padding: 10px 13px;
+      border-radius: 18px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
       cursor: pointer;
-      transition: background 0.2s ease;
-    }
-    .rec-row-card:hover { background: var(--accent-soft); }
-    .rec-row-card img {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      object-fit: cover;
-      flex-shrink: 0;
     }
   </style>
 
-  <div class="rec-header-row" id="secRecHeaderTrigger">
-    <div style="min-width:0; flex:1;">
-      <h2 id="secRecDynamicTitle" class="clamp-1" style="margin:0 0 3px 0; font-size:16.5px; display:flex; align-items:center; gap:8px;">
-        <i class="fa-solid fa-wand-magic-sparkles" style="color:#10b981;"></i> <span>Ứng dụng khuyến nghị</span>
-      </h2>
-      <p id="secRecDynamicDesc" class="clamp-1" style="margin:0; font-size:12px; color:var(--text-secondary);"></p>
+  <div style="margin-bottom:12px;padding:4px;">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <i data-lucide="sparkles" style="width:19px;height:19px;color:#ec4899;flex-shrink:0;"></i>
+      <h3 id="sec-rec-title" class="line-clamp-1" style="margin:0;font-size:17px;font-weight:800;">Đề Xuất Cho Bạn</h3>
     </div>
-    <span style="font-size:11.5px; color:var(--accent); font-weight:700; white-space:nowrap;">Vuốt xem thêm <i class="fa-solid fa-arrows-left-right"></i></span>
+    <p id="sec-rec-desc" class="line-clamp-2" style="margin:3px 0 0 0;font-size:12.5px;color:var(--text-sub);"></p>
   </div>
 
-  <div class="rec-pages-track" id="secRecTrack"></div>
+  <div class="rec-slider-track" id="sec-rec-track"></div>
 
   <script>
-    (function initSecRecommend() {
-      const cfg = (KPazzApp.setup && KPazzApp.setup.recommendConfig) || {};
-      const maxItems = cfg.maxItems || 15;
-      const rowsPerCol = cfg.rows || 5;
+    (() => {
+      function renderRecommendSection(appState) {
+        const cfg = appState.setup?.sectionsConfig?.sec_recommend || {};
+        // Chỉ lấy các nội dung có isApp === true, tối đa 15 card
+        const appOnly = (appState.allItems || []).filter(it => it.isApp === true).slice(0, 15);
+        if (!appOnly.length) return;
 
-      // Chỉ lấy các mục là App (isApp !== false)
-      const appOnlyPool = KPazzApp.allItems.filter(it => it.isApp !== false).slice(0, maxItems);
-      const track = document.getElementById('secRecTrack');
-      if (!appOnlyPool.length) return;
+        const lead = appOnly[Math.floor(Math.random() * appOnly.length)];
+        document.getElementById('sec-rec-title').textContent = lead.title;
+        document.getElementById('sec-rec-desc').textContent = lead.description;
 
-      const updateHeaderFromItem = (it) => {
-        document.getElementById('secRecDynamicTitle').innerHTML =
-          `<i class="fa-solid fa-award" style="color:#10b981;"></i> <span class="clamp-1">${it.title}</span>`;
-        document.getElementById('secRecDynamicDesc').textContent = it.description;
-      };
-      updateHeaderFromItem(appOnlyPool[0]);
-      document.getElementById('secRecHeaderTrigger').onclick = () => KPazzApp.openItemById(appOnlyPool[0].id);
+        // Chia thành các cột dọc, mỗi cột 5 card hàng dọc (tối đa 3 cột = 15 card)
+        const chunks = [];
+        for (let i = 0; i < appOnly.length; i += 5) {
+          chunks.push(appOnly.slice(i, i + 5));
+        }
 
-      // Chia thành các cột, mỗi cột 5 card hàng dọc (tối đa 15 card = 3 cột)
-      const chunks = [];
-      for (let i = 0; i < appOnlyPool.length; i += rowsPerCol) {
-        chunks.push(appOnlyPool.slice(i, i + rowsPerCol));
-      }
-
-      track.innerHTML = chunks.map((colItems, cIdx) => `
-        <div class="rec-vertical-col" data-col="${cIdx}">
-          ${colItems.map((it, rIdx) => `
-            <div class="rec-row-card" onclick="KPazzApp.openItemById('${it.id}')">
-              <span style="font-weight:800; font-size:13px; color:var(--text-muted); width:18px; text-align:center;">${cIdx * rowsPerCol + rIdx + 1}</span>
-              <img src="${it.icon}" alt="" />
-              <div style="min-width:0; flex:1;">
-                <div class="clamp-1" style="font-size:13.5px; font-weight:700;">${it.title}</div>
-                <div class="clamp-1" style="font-size:11.5px; color:var(--text-secondary);">${it.description}</div>
+        const track = document.getElementById('sec-rec-track');
+        track.innerHTML = chunks.map(group => `
+          <div class="rec-page-col">
+            ${group.map(it => `
+              <div class="rec-vertical-card card-style-${cfg.cardStyle || 3}" data-item-id="${it.id}" onclick="KPazzApp.openDetailModal('${it.id}')">
+                <img src="${it.icon}" style="width:48px;height:48px;border-radius:13px;object-fit:cover;flex-shrink:0;" alt="" />
+                <div style="min-width:0;flex:1;">
+                  <div class="line-clamp-1" style="font-size:14px;font-weight:800;">${it.title}</div>
+                  <div class="line-clamp-1" style="font-size:12px;color:var(--text-sub);margin-top:2px;">${it.description}</div>
+                  <div style="font-size:11px;color:var(--accent);font-weight:700;margin-top:2px;">${KPazzApp.formatRelativeDate(it.date)} • ${it.fileSize}</div>
+                </div>
+                <button class="kp-btn primary" style="padding:6px 12px;font-size:12px;border-radius:99px;flex-shrink:0;" onclick="event.stopPropagation();KPazzApp.openDownloadModal('${it.id}')">
+                  <i data-lucide="download" style="width:13px;height:13px;color:#fff;"></i> Tải
+                </button>
               </div>
-              <span class="btn-pill" style="padding:5px 10px; font-size:11.5px; color:var(--accent); flex-shrink:0;">
-                <i class="fa-solid fa-download"></i> Tải
-              </span>
-            </div>
-          `).join('')}
-        </div>
-      `).join('');
+            `).join('')}
+          </div>
+        `).join('');
 
-      let colIdx = 0;
-      if (cfg.autoplay !== false && chunks.length > 1) {
-        setInterval(() => {
-          colIdx = (colIdx + 1) % chunks.length;
-          if (!cfg.loop && colIdx === 0) return;
-          const colEl = track.children[colIdx];
-          if (colEl) {
-            track.scrollTo({ left: colEl.offsetLeft - 16, behavior: 'smooth' });
-            updateHeaderFromItem(chunks[colIdx][0]);
-          }
-        }, Number(cfg.slideTime) || 4000);
+        if (cfg.autoplay !== false && chunks.length > 1) {
+          setInterval(() => {
+            if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 10) track.scrollTo({ left: 0, behavior: 'smooth' });
+            else track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
+          }, cfg.slideTime || 4800);
+        }
+        if (window.lucide) lucide.createIcons();
       }
+
+      if (window.KPazzApp?.state?.allItems?.length) renderRecommendSection(window.KPazzApp.state);
+      else window.addEventListener('KPazzDataReady', e => renderRecommendSection(e.detail));
     })();
   </script>
 </section>

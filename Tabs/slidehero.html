@@ -1,156 +1,193 @@
-<section id="kpSlideHeroSection" class="kp-hero-wrapper">
+<section id="kp-slidehero-module" style="margin-bottom:24px;">
   <style>
-    #kpSlideHeroSection {
+    #kp-slidehero-module .hero-viewport {
       position: relative;
       width: 100%;
-      border-radius: 26px;
       overflow: hidden;
+      border-radius: 26px;
     }
-    .kp-hero-track {
+    #kp-slidehero-module .hero-track {
       display: flex;
       gap: 14px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
       scrollbar-width: none;
-      padding: 4px 2px;
+      -ms-overflow-style: none;
     }
-    .kp-hero-track::-webkit-scrollbar { display: none; }
-    .kp-hero-track.dir-vertical {
+    #kp-slidehero-module .hero-track::-webkit-scrollbar { display: none; }
+    #kp-slidehero-module .hero-track.dir-vertical {
       flex-direction: column;
       max-height: 280px;
       overflow-y: auto;
       scroll-snap-type: y mandatory;
     }
-    .kp-hero-card {
+
+    #kp-slidehero-module .hero-card {
       position: relative;
-      min-width: 100%;
-      height: 245px;
-      border-radius: 24px;
+      flex: 0 0 100%;
+      height: 255px;
+      border-radius: 26px;
       overflow: hidden;
       scroll-snap-align: start;
-      cursor: pointer;
       border: 1px solid var(--glass-border);
       box-shadow: var(--glass-shadow);
-      flex-shrink: 0;
-      transition: transform 0.35s ease;
+      cursor: pointer;
     }
-    @media (min-width: 768px) {
-      .kp-hero-card { min-width: calc(50% - 7px); height: 265px; }
+    @media (min-width: 960px) {
+      #kp-slidehero-module .hero-card {
+        flex: 0 0 calc(50% - 7px);
+        height: 285px;
+      }
     }
-    .kp-hero-card img.hero-bg {
+
+    #kp-slidehero-module .hero-card img.hero-cover {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.6s ease;
     }
-    .kp-hero-overlay {
+    #kp-slidehero-module .hero-card:hover img.hero-cover {
+      transform: scale(1.04);
+    }
+
+    #kp-slidehero-module .hero-glass-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(2, 6, 23, 0.88) 0%, rgba(2, 6, 23, 0.25) 55%, transparent 100%);
+      background: linear-gradient(to top, rgba(8, 12, 24, 0.88) 0%, rgba(8, 12, 24, 0.25) 55%, transparent 100%);
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
-      padding: 18px;
-      color: #fff;
+      justify-content: space-between;
+      padding: 16px;
     }
-    .kp-hero-card.style-2 .kp-hero-overlay {
-      background: rgba(15, 23, 42, 0.55);
+
+    #kp-slidehero-module .hero-top-badge {
+      align-self: flex-start;
+      padding: 5px 11px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(14px);
-      top: auto;
-      height: 46%;
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
-    .kp-hero-card.style-3 .hero-app-row {
+
+    #kp-slidehero-module .hero-bottom-info {
       display: flex;
       align-items: center;
       gap: 12px;
     }
-    .kp-hero-dots {
+    #kp-slidehero-module .hero-app-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      flex-shrink: 0;
+    }
+    #kp-slidehero-module .hero-dots {
       display: flex;
       justify-content: center;
-      gap: 6px;
-      margin-top: 10px;
+      gap: 7px;
+      margin-top: 11px;
     }
-    .kp-hero-dot {
+    #kp-slidehero-module .hero-dot {
       width: 7px;
       height: 7px;
       border-radius: 99px;
-      background: rgba(148, 163, 184, 0.45);
-      transition: width 0.3s ease, background 0.3s ease;
+      background: var(--text-muted);
+      opacity: 0.4;
+      transition: all 0.35s ease;
+      cursor: pointer;
     }
-    .kp-hero-dot.active {
+    #kp-slidehero-module .hero-dot.active {
       width: 22px;
+      opacity: 1;
       background: var(--accent);
     }
   </style>
 
-  <div class="kp-hero-track" id="kpHeroTrack"></div>
-  <div class="kp-hero-dots" id="kpHeroDots"></div>
+  <div class="hero-viewport">
+    <div class="hero-track" id="kp-hero-track"></div>
+  </div>
+  <!-- Chỉ duy nhất Slide Hero được hiển thị Dot theo yêu cầu -->
+  <div class="hero-dots" id="kp-hero-dots"></div>
 
   <script>
-    (function initHeroModule() {
-      const cfg = (KPazzApp.setup && KPazzApp.setup.heroConfig) || {};
-      const maxItems = cfg.maxItems || 6;
-      const latest6 = [...KPazzApp.allItems]
-        .sort((a, b) => new Date(b.date) - new Date(a.date))
-        .slice(0, maxItems);
+    (() => {
+      function renderSlideHero(appState) {
+        const cfg = appState.setup?.heroConfig || {};
+        const items = (appState.allItems || []).slice(0, 6);
+        const track = document.getElementById('kp-hero-track');
+        const dotsBox = document.getElementById('kp-hero-dots');
+        if (!track || !items.length) return;
 
-      const track = document.getElementById('kpHeroTrack');
-      const dots = document.getElementById('kpHeroDots');
-      if (!track || !latest6.length) return;
+        if (cfg.direction === 'up' || cfg.direction === 'down') {
+          track.classList.add('dir-vertical');
+        }
 
-      if (cfg.direction === 'up' || cfg.direction === 'down') {
-        track.classList.add('dir-vertical');
-      }
-
-      const cardStyleClass = 'style-' + (cfg.cardStyle || 3);
-
-      track.innerHTML = latest6.map((item, idx) => `
-        <article class="kp-hero-card ${cardStyleClass}" data-idx="${idx}" onclick="KPazzApp.openItemById('${item.id}')">
-          <img src="${item.banner || item.icon}" alt="${item.title}" class="hero-bg" />
-          <div class="kp-hero-overlay">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <span class="time-badge" style="background:rgba(56,189,248,0.28); color:#fff;">
-                <i class="fa-solid fa-bolt"></i> ${KPazzApp.formatRelativeDate(item.date)}
-              </span>
-              <span style="font-size:11px; background:rgba(255,255,255,0.2); padding:3px 9px; border-radius:99px;">
-                ${item.category || 'Nổi bật'}
-              </span>
-            </div>
-            <div class="hero-app-row" style="display:flex; align-items:center; gap:12px;">
-              <img src="${item.icon}" alt="" style="width:48px; height:48px; border-radius:13px; object-fit:cover; border:1px solid rgba(255,255,255,0.4); flex-shrink:0;" />
-              <div style="min-width:0; flex:1;">
-                <h3 class="clamp-2" style="margin:0 0 3px 0; font-size:16.5px; font-weight:800; line-height:1.25;">${item.title}</h3>
-                <p class="clamp-2" style="margin:0; font-size:12.5px; opacity:0.86; line-height:1.35;">${item.description}</p>
+        track.innerHTML = items.map((it, idx) => `
+          <div class="hero-card card-style-${cfg.cardStyle || 1}" data-item-id="${it.id}" onclick="KPazzApp.openDetailModal('${it.id}')">
+            <img src="${it.banner || it.icon}" class="hero-cover" alt="${it.title}" />
+            <div class="hero-glass-overlay">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="hero-top-badge">
+                  <i data-lucide="flame" style="width:13px;height:13px;color:#ff9500;"></i> Mới Nhất #${idx + 1}
+                </span>
+                <span class="hero-top-badge">${KPazzApp.formatRelativeDate(it.date)}</span>
+              </div>
+              <div class="hero-bottom-info">
+                <img src="${it.icon}" class="hero-app-icon" alt="" />
+                <div style="min-width:0;flex:1;color:#fff;">
+                  <div class="line-clamp-2" style="font-size:16.5px;font-weight:800;line-height:1.25;">${it.title}</div>
+                  <div class="line-clamp-2" style="font-size:12.5px;opacity:0.86;margin-top:3px;">${it.description}</div>
+                </div>
               </div>
             </div>
           </div>
-        </article>
-      `).join('');
+        `).join('');
 
-      dots.innerHTML = latest6.map((_, i) => `<span class="kp-hero-dot ${i === 0 ? 'active' : ''}"></span>`).join('');
+        dotsBox.innerHTML = items.map((_, i) => `
+          <span class="hero-dot ${i === 0 ? 'active' : ''}" data-idx="${i}"></span>
+        `).join('');
 
-      let currentIdx = 0;
-      const updateDots = (i) => {
-        dots.querySelectorAll('.kp-hero-dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
-      };
-
-      if (cfg.autoplay !== false) {
-        const interval = Number(cfg.slideTime) || 4500;
-        setInterval(() => {
-          currentIdx = (currentIdx + 1) % latest6.length;
-          if (!cfg.loop && currentIdx === 0) return;
-          const targetCard = track.children[currentIdx];
-          if (targetCard) {
-            if (cfg.direction === 'up' || cfg.direction === 'down') {
-              track.scrollTo({ top: targetCard.offsetTop, behavior: 'smooth' });
-            } else {
-              track.scrollTo({ left: targetCard.offsetLeft, behavior: 'smooth' });
-            }
-            updateDots(currentIdx);
+        let currentIdx = 0;
+        const dots = dotsBox.querySelectorAll('.hero-dot');
+        const goToSlide = (idx) => {
+          currentIdx = (idx + items.length) % items.length;
+          const cardEl = track.children[currentIdx];
+          if (cardEl) {
+            track.scrollTo({
+              left: cardEl.offsetLeft,
+              top: cardEl.offsetTop,
+              behavior: 'smooth'
+            });
           }
-        }, interval);
+          dots.forEach((d, i) => d.classList.toggle('active', i === currentIdx));
+        };
+
+        dots.forEach(d => {
+          d.onclick = () => goToSlide(Number(d.dataset.idx));
+        });
+
+        if (cfg.autoplay !== false) {
+          setInterval(() => {
+            const step = (cfg.direction === 'right' || cfg.direction === 'down') ? -1 : 1;
+            goToSlide(currentIdx + step);
+          }, cfg.slideTime || 4000);
+        }
+
+        if (window.lucide) lucide.createIcons();
       }
+
+      if (window.KPazzApp?.state?.allItems?.length) renderSlideHero(window.KPazzApp.state);
+      else window.addEventListener('KPazzDataReady', e => renderSlideHero(e.detail));
     })();
   </script>
 </section>
