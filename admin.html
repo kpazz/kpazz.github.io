@@ -340,6 +340,44 @@
       opacity: 0.75;
     }
 
+    /* ==================== TIẾN TRÌNH ĐẨY GITHUB ==================== */
+    .gh-progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      overflow: hidden;
+      margin: 10px 0 14px 0;
+    }
+    .gh-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #007aff, #10b981);
+      transition: width 0.35s ease;
+    }
+    .gh-file-log-list {
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.5px;
+    }
+    .gh-file-row {
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .gh-status-ok { color: #10b981; font-weight: 700; }
+    .gh-status-err { color: #ff3b30; font-weight: 700; }
+    .gh-status-run { color: var(--accent); font-weight: 700; }
+
     .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
     .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   </style>
@@ -467,6 +505,34 @@
     </div>
   </div>
 
+  <!-- ==================== POPUP TIẾN TRÌNH ĐẨY LÊN GITHUB ==================== -->
+  <div class="kp-modal-overlay" id="modal-github-progress" onclick="if(event.target===this) AdminApp.closeModal('modal-github-progress')">
+    <div class="kp-modal-box" style="max-width:540px;padding:22px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:16.5px;">
+          <i data-lucide="upload-cloud" style="color:#007aff;width:20px;height:20px;"></i> Tiến Trình Đẩy Lên GitHub
+        </div>
+        <button class="icon-btn" style="width:32px;height:32px;" onclick="AdminApp.closeModal('modal-github-progress')">✕</button>
+      </div>
+
+      <div style="font-size:12.5px;color:var(--text-sub);margin-bottom:6px;">
+        Repo đích: <strong id="gh-progress-repo">kpazz/kpazz.github.io</strong> • Tiến độ: <strong id="gh-progress-percent">0%</strong>
+      </div>
+      <div id="gh-progress-summary" style="font-size:13px;font-weight:700;color:var(--accent);">Đang chuẩn bị...</div>
+
+      <div class="gh-progress-track">
+        <div class="gh-progress-fill" id="gh-progress-bar"></div>
+      </div>
+
+      <div class="gh-file-log-list" id="gh-progress-log"></div>
+
+      <div class="modal-fixed-footer" style="padding:12px 0 0 0;margin-top:14px;background:transparent;">
+        <button id="gh-reauth-btn" class="kp-btn danger" style="display:none;" onclick="AdminApp.openReauthModal()">Nhập Lại Token</button>
+        <button class="kp-btn primary" onclick="AdminApp.closeModal('modal-github-progress')">Đóng</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== POPUP THÊM / SỬA NỘI DUNG JSON (NÚT LƯU & HỦY CỐ ĐỊNH) ==================== -->
   <div class="kp-modal-overlay" id="modal-item-editor" onclick="if(event.target===this) AdminApp.closeModal('modal-item-editor')">
     <div class="kp-modal-box" style="max-width:720px;">
@@ -480,7 +546,7 @@
           <i data-lucide="x-circle" style="width:16px;height:16px;color:#ff3b30;"></i> Hủy
         </button>
         <button class="kp-btn primary" onclick="AdminApp.saveEditedItem()">
-          <i data-lucide="save" style="width:16px;height:16px;color:#fff;"></i> Lưu & Cập Nhật Trang
+          <i data-lucide="save" style="width:16px;height:16px;color:#fff;"></i> Lưu Tạm (Cookie)
         </button>
       </div>
     </div>
@@ -499,7 +565,7 @@
           <i data-lucide="x" style="width:16px;height:16px;color:#ff3b30;"></i> Hủy
         </button>
         <button class="kp-btn primary" onclick="AdminApp.saveSetupConfig()">
-          <i data-lucide="check" style="width:16px;height:16px;color:#fff;"></i> Lưu Cấu Hình & Tải Lại
+          <i data-lucide="check" style="width:16px;height:16px;color:#fff;"></i> Lưu Tạm (Cookie) & Tải Lại
         </button>
       </div>
     </div>
@@ -534,19 +600,73 @@
       </div>
       <div class="modal-fixed-footer">
         <button class="kp-btn" onclick="AdminApp.closeModal('modal-bulk-edit')">Hủy</button>
-        <button class="kp-btn primary" onclick="AdminApp.applyBulkEdit()">Áp Dụng Hàng Loạt</button>
+        <button class="kp-btn primary" onclick="AdminApp.applyBulkEdit()">Lưu Tạm Hàng Loạt (Cookie)</button>
       </div>
     </div>
   </div>
 
   <script>
     window.AdminApp = (() => {
+      /* ==================== TIỆN ÍCH LƯU TẠM QUA COOKIE (HỖ TRỢ CHIA CHUNK) ==================== */
+      const CookieStore = {
+        set(name, value, maxAgeSec = 60 * 60 * 24 * 7) {
+          const encoded = encodeURIComponent(String(value));
+          const chunkSize = 3500;
+          this.remove(name);
+          if (encoded.length <= chunkSize) {
+            document.cookie = `${name}=${encoded}; max-age=${maxAgeSec}; path=/; SameSite=Lax`;
+            return;
+          }
+          const total = Math.ceil(encoded.length / chunkSize);
+          document.cookie = `${name}_chunks=${total}; max-age=${maxAgeSec}; path=/; SameSite=Lax`;
+          for (let i = 0; i < total; i++) {
+            const part = encoded.slice(i * chunkSize, (i + 1) * chunkSize);
+            document.cookie = `${name}_c${i}=${part}; max-age=${maxAgeSec}; path=/; SameSite=Lax`;
+          }
+        },
+        get(name) {
+          const map = this._parseAll();
+          if (name in map) {
+            try { return decodeURIComponent(map[name]); } catch { return map[name]; }
+          }
+          const total = Number(map[`${name}_chunks`] || 0);
+          if (!total) return null;
+          let combined = '';
+          for (let i = 0; i < total; i++) {
+            if (!(`${name}_c${i}` in map)) return null;
+            combined += map[`${name}_c${i}`];
+          }
+          try { return decodeURIComponent(combined); } catch { return combined; }
+        },
+        remove(name) {
+          const map = this._parseAll();
+          const total = Number(map[`${name}_chunks`] || 0);
+          document.cookie = `${name}=; max-age=0; path=/; SameSite=Lax`;
+          document.cookie = `${name}_chunks=; max-age=0; path=/; SameSite=Lax`;
+          for (let i = 0; i < total; i++) {
+            document.cookie = `${name}_c${i}=; max-age=0; path=/; SameSite=Lax`;
+          }
+        },
+        _parseAll() {
+          const out = {};
+          if (!document.cookie) return out;
+          document.cookie.split(';').forEach(pair => {
+            const idx = pair.indexOf('=');
+            if (idx === -1) return;
+            const k = pair.slice(0, idx).trim();
+            const v = pair.slice(idx + 1).trim();
+            if (k) out[k] = v;
+          });
+          return out;
+        }
+      };
+
       const state = {
         setup: null,
         sectionsData: {},
         fileErrors: [],
-        auditLogs: JSON.parse(localStorage.getItem('kp_admin_logs') || '[]'),
-        dirtyFiles: new Set(JSON.parse(localStorage.getItem('kp_dirty_files') || '[]')),
+        auditLogs: JSON.parse(CookieStore.get('kp_admin_logs') || '[]'),
+        dirtyFiles: new Set(JSON.parse(CookieStore.get('kp_dirty_files') || '[]')),
         currentView: 'dashboard', // 'dashboard' hoặc tên section (vd: 'sec_games')
         gridCols: 2,
         searchQuery: '',
@@ -555,7 +675,7 @@
       };
 
       function initTheme() {
-        const saved = localStorage.getItem('kp_theme_override');
+        const saved = CookieStore.get('kp_theme_override');
         const h = new Date().getHours();
         const isDark = saved ? saved === 'dark' : (h >= 18 || h < 6);
         document.documentElement.classList.toggle('dark', isDark);
@@ -564,15 +684,15 @@
       function toggleTheme() {
         const isDark = !document.documentElement.classList.contains('dark');
         document.documentElement.classList.toggle('dark', isDark);
-        localStorage.setItem('kp_theme_override', isDark ? 'dark' : 'light');
+        CookieStore.set('kp_theme_override', isDark ? 'dark' : 'light');
       }
 
       async function boot() {
         initTheme();
         document.querySelectorAll('.auto-current-year').forEach(el => el.textContent = new Date().getFullYear());
 
-        // Đọc setup.json (ưu tiên bản lưu tạm localStorage nếu đang chỉnh sửa)
-        const cachedSetup = localStorage.getItem('kp_draft_setup');
+        // Đọc setup.json (ưu tiên bản lưu tạm cookie nếu đang chỉnh sửa)
+        const cachedSetup = CookieStore.get('kp_draft_setup');
         if (cachedSetup) {
           state.setup = JSON.parse(cachedSetup);
         } else {
@@ -600,7 +720,7 @@
           }
 
           // Đọc dữ liệu JSON
-          const cachedJson = localStorage.getItem(`kp_draft_${key}`);
+          const cachedJson = CookieStore.get(`kp_draft_${key}`);
           if (cachedJson) {
             state.sectionsData[key] = JSON.parse(cachedJson);
           } else {
@@ -623,9 +743,27 @@
       }
 
       /* ==================== KIỂM TRA PHIÊN GITHUB PAT 40 PHÚT ==================== */
+      function sanitizeToken(raw) {
+        return String(raw || '').replace(/[\r\n\s]+/g, '').trim();
+      }
+
+      function clearGitHubSession() {
+        CookieStore.remove('kp_gh_pat_token');
+        CookieStore.remove('kp_gh_pat_expire');
+      }
+
+      function openReauthModal() {
+        closeModal('modal-github-progress');
+        const patInput = document.getElementById('github-pat-input');
+        patInput.value = '';
+        document.getElementById('modal-push-file-count').textContent = `${state.dirtyFiles.size} file`;
+        openModal('modal-github-pat');
+        setTimeout(() => patInput.focus(), 100);
+      }
+
       function isGitHubSessionValid() {
-        const exp = Number(localStorage.getItem('kp_gh_pat_expire') || 0);
-        const token = localStorage.getItem('kp_gh_pat_token');
+        const exp = Number(CookieStore.get('kp_gh_pat_expire') || 0);
+        const token = sanitizeToken(CookieStore.get('kp_gh_pat_token'));
         return Boolean(token && Date.now() < exp);
       }
 
@@ -639,22 +777,23 @@
       function handleGitHubPushClick() {
         document.getElementById('modal-push-file-count').textContent = `${state.dirtyFiles.size} file`;
         if (isGitHubSessionValid()) {
-          executeGitHubPush(localStorage.getItem('kp_gh_pat_token'));
+          executeGitHubPush(sanitizeToken(CookieStore.get('kp_gh_pat_token')));
         } else {
           openModal('modal-github-pat');
         }
       }
 
       function verifyAndPushGitHub() {
-        const token = document.getElementById('github-pat-input').value.trim();
+        const token = sanitizeToken(document.getElementById('github-pat-input').value);
+        document.getElementById('github-pat-input').value = token;
         if (!token) {
           alert('Vui lòng nhập mật khẩu / Personal Access Token của tài khoản kpazz!');
           return;
         }
-        // Lưu phiên 40 phút
-        const ttlMs = (state.setup?.github?.sessionMinutes || 40) * 60 * 1000;
-        localStorage.setItem('kp_gh_pat_token', token);
-        localStorage.setItem('kp_gh_pat_expire', String(Date.now() + ttlMs));
+        // Lưu phiên 40 phút qua cookie
+        const ttlMin = state.setup?.github?.sessionMinutes || 40;
+        CookieStore.set('kp_gh_pat_token', token, ttlMin * 60);
+        CookieStore.set('kp_gh_pat_expire', String(Date.now() + ttlMin * 60 * 1000), ttlMin * 60);
         closeModal('modal-github-pat');
         executeGitHubPush(token);
       }
@@ -662,61 +801,200 @@
       // Dán (paste) mật khẩu vào ô PAT sẽ tự động đăng nhập ngay
       document.getElementById('github-pat-input').addEventListener('paste', () => {
         setTimeout(() => {
-          if (document.getElementById('github-pat-input').value.trim()) {
+          const clean = sanitizeToken(document.getElementById('github-pat-input').value);
+          document.getElementById('github-pat-input').value = clean;
+          if (clean) {
             verifyAndPushGitHub();
           }
         }, 60);
       });
 
-      async function executeGitHubPush(token) {
-        const filesToPush = Array.from(state.dirtyFiles);
-        if (!filesToPush.length) {
-          alert('Đã xác thực tài khoản kpazz thành công (hiệu lực 40 phút). Hiện chưa có file mới nào cần đẩy lên server.');
-          return;
+      function toBase64Utf8(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+
+      function setPushProgressUI({ repo, percent, summary, rowsHtml, showReauth = false }) {
+        document.getElementById('gh-progress-repo').textContent = repo;
+        document.getElementById('gh-progress-percent').textContent = `${percent}%`;
+        document.getElementById('gh-progress-bar').style.width = `${percent}%`;
+        document.getElementById('gh-progress-summary').textContent = summary;
+        document.getElementById('gh-reauth-btn').style.display = showReauth ? 'inline-flex' : 'none';
+        if (typeof rowsHtml === 'string') {
+          document.getElementById('gh-progress-log').innerHTML = rowsHtml;
         }
+      }
+
+      async function executeGitHubPush(rawToken) {
+        const token = sanitizeToken(rawToken);
+        const filesToPush = Array.from(state.dirtyFiles);
         const owner = state.setup?.github?.owner || 'kpazz';
         const repo = state.setup?.github?.repo || 'kpazz.github.io';
         const branch = state.setup?.github?.branch || 'main';
+        const repoLabel = `${owner}/${repo} (${branch})`;
 
-        let pushedOk = 0;
-        for (const path of filesToPush) {
+        openModal('modal-github-progress');
+
+        if (!token) {
+          clearGitHubSession();
+          setPushProgressUI({
+            repo: repoLabel,
+            percent: 0,
+            summary: 'Lỗi: Bad credentials (Token trống hoặc không hợp lệ). Vui lòng nhập lại token.',
+            rowsHtml: `<div class="gh-file-row"><span>Xác thực GitHub</span><span class="gh-status-err">Lỗi: Bad credentials</span></div>`,
+            showReauth: true
+          });
+          return;
+        }
+
+        if (!filesToPush.length) {
+          setPushProgressUI({
+            repo: repoLabel,
+            percent: 100,
+            summary: 'Không có file thay đổi nào trong hàng đợi đẩy GitHub.',
+            rowsHtml: `<div class="gh-file-row"><span>Trạng thái</span><span class="gh-status-ok">Đã đồng bộ / Trống</span></div>`,
+            showReauth: false
+          });
+          return;
+        }
+
+        const fileStates = filesToPush.map(path => ({
+          path,
+          statusText: 'Đang chờ...',
+          statusClass: 'gh-status-run'
+        }));
+
+        const renderRows = () => fileStates.map(f => `
+          <div class="gh-file-row">
+            <span style="font-weight:700;word-break:break-all;">${f.path}</span>
+            <span class="${f.statusClass}">${f.statusText}</span>
+          </div>
+        `).join('');
+
+        setPushProgressUI({
+          repo: repoLabel,
+          percent: 0,
+          summary: `Bắt đầu đẩy ${filesToPush.length} file lên GitHub...`,
+          rowsHtml: renderRows(),
+          showReauth: false
+        });
+
+        const succeededPaths = [];
+        let failedCount = 0;
+        let authFailed = false;
+
+        for (let i = 0; i < filesToPush.length; i++) {
+          const path = filesToPush[i];
+          const st = fileStates[i];
+          st.statusText = 'Đang lấy thông tin file...';
+          st.statusClass = 'gh-status-run';
+          setPushProgressUI({
+            repo: repoLabel,
+            percent: Math.round((i / filesToPush.length) * 100),
+            summary: `Đang xử lý (${i + 1}/${filesToPush.length}): ${path}`,
+            rowsHtml: renderRows(),
+            showReauth: false
+          });
+
           const contentStr = path === 'Tabs/setup.json'
             ? JSON.stringify(state.setup, null, 2)
             : JSON.stringify(state.sectionsData[path.replace('Tabs/', '').replace('.json', '')] || [], null, 2);
 
           try {
-            const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
-            const getRes = await fetch(apiUrl, { headers: { Authorization: `Bearer ${token}` } });
-            const getData = getRes.ok ? await getRes.json() : {};
+            const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${encodeURIComponent(path).replace(/%2F/g, '/')}`;
+            const headers = {
+              Authorization: `token ${token}`,
+              Accept: 'application/vnd.github+json'
+            };
+
+            const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers });
+            let sha;
+            if (getRes.ok) {
+              const getData = await getRes.json();
+              sha = getData.sha;
+            } else if (getRes.status !== 404) {
+              const errJson = await getRes.json().catch(() => ({}));
+              throw new Error(errJson.message || `GET HTTP ${getRes.status}`);
+            }
+
+            st.statusText = 'Đang tải lên...';
+            setPushProgressUI({
+              repo: repoLabel,
+              percent: Math.round(((i + 0.5) / filesToPush.length) * 100),
+              summary: `Đang tải lên (${i + 1}/${filesToPush.length}): ${path}`,
+              rowsHtml: renderRows(),
+              showReauth: false
+            });
+
+            const bodyPayload = {
+              message: `KPazz Admin cập nhật ${path}`,
+              content: toBase64Utf8(contentStr),
+              branch
+            };
+            if (sha) bodyPayload.sha = sha;
+
             const putRes = await fetch(apiUrl, {
               method: 'PUT',
               headers: {
-                Authorization: `Bearer ${token}`,
+                ...headers,
                 'Content-Type': 'application/json'
               },
-              body: JSON.stringify({
-                message: `KPazz Admin cập nhật ${path}`,
-                content: btoa(unescape(encodeURIComponent(contentStr))),
-                sha: getData.sha,
-                branch
-              })
+              body: JSON.stringify(bodyPayload)
             });
-            if (putRes.ok) pushedOk++;
+
+            if (!putRes.ok) {
+              const putErr = await putRes.json().catch(() => ({}));
+              throw new Error(putErr.message || `PUT HTTP ${putRes.status}`);
+            }
+
+            st.statusText = 'Thành công';
+            st.statusClass = 'gh-status-ok';
+            succeededPaths.push(path);
           } catch (e) {
-            console.warn('GitHub API sync simulation/offline:', path);
+            const msg = e.message || 'Không thể đẩy';
+            if (/bad credentials/i.test(msg)) {
+              authFailed = true;
+              clearGitHubSession();
+            }
+            failedCount++;
+            st.statusText = `Lỗi: ${msg}`;
+            st.statusClass = 'gh-status-err';
           }
+
+          setPushProgressUI({
+            repo: repoLabel,
+            percent: Math.round(((i + 1) / filesToPush.length) * 100),
+            summary: `Đã xử lý ${i + 1}/${filesToPush.length} file`,
+            rowsHtml: renderRows(),
+            showReauth: authFailed
+          });
         }
 
-        addAuditLog(`Đẩy ${filesToPush.length} file lên GitHub (${owner}/${repo})`);
-        state.dirtyFiles.clear();
-        localStorage.setItem('kp_dirty_files', '[]');
-        updateDirtyBadge();
-        alert(`Hoàn tất đồng bộ ${filesToPush.length} file với tài khoản kpazz!`);
+        if (succeededPaths.length > 0) {
+          succeededPaths.forEach(p => state.dirtyFiles.delete(p));
+          CookieStore.set('kp_dirty_files', JSON.stringify(Array.from(state.dirtyFiles)));
+          updateDirtyBadge();
+          addAuditLog(`Đẩy thành công ${succeededPaths.length}/${filesToPush.length} file lên GitHub (${owner}/${repo})`);
+        }
+
+        setPushProgressUI({
+          repo: repoLabel,
+          percent: 100,
+          summary: authFailed
+            ? 'Lỗi: Bad credentials — Token GitHub không hợp lệ hoặc đã hết hạn. Hãy bấm "Nhập Lại Token".'
+            : (failedCount === 0
+                ? `Hoàn tất! Đã đẩy thành công ${succeededPaths.length} file lên GitHub.`
+                : `Hoàn tất với cảnh báo: ${succeededPaths.length} file thành công, ${failedCount} file lỗi.`),
+          rowsHtml: renderRows(),
+          showReauth: authFailed
+        });
       }
 
       function markFileDirty(filePath) {
         state.dirtyFiles.add(filePath);
-        localStorage.setItem('kp_dirty_files', JSON.stringify(Array.from(state.dirtyFiles)));
+        CookieStore.set('kp_dirty_files', JSON.stringify(Array.from(state.dirtyFiles)));
         updateDirtyBadge();
       }
 
@@ -730,7 +1008,7 @@
           time: new Date().toLocaleString('vi-VN')
         });
         state.auditLogs = state.auditLogs.slice(0, 25);
-        localStorage.setItem('kp_admin_logs', JSON.stringify(state.auditLogs));
+        CookieStore.set('kp_admin_logs', JSON.stringify(state.auditLogs));
       }
 
       /* ==================== MENU & CHUYỂN TRANG ADMIN ==================== */
@@ -1322,12 +1600,12 @@
         }
 
         closeModal('modal-item-editor');
-        // Lưu thành công tải lại trang để cập nhật đồng bộ
+        // Lưu tạm qua cookie và tải lại trang để cập nhật đồng bộ
         window.location.reload();
       }
 
       function persistSectionJson(secKey, logMsg) {
-        localStorage.setItem(`kp_draft_${secKey}`, JSON.stringify(state.sectionsData[secKey]));
+        CookieStore.set(`kp_draft_${secKey}`, JSON.stringify(state.sectionsData[secKey]));
         markFileDirty(`Tabs/${secKey}.json`);
         addAuditLog(logMsg);
       }
@@ -1447,7 +1725,7 @@
             isAppSection: document.getElementById('cfg-isAppSec').checked
           };
         }
-        localStorage.setItem('kp_draft_setup', JSON.stringify(state.setup));
+        CookieStore.set('kp_draft_setup', JSON.stringify(state.setup));
         markFileDirty('Tabs/setup.json');
         addAuditLog(`Cập nhật cấu hình setup.json (${target})`);
         closeModal('modal-setup-editor');
@@ -1476,8 +1754,8 @@
           rows: 1
         };
         state.sectionsData[key] = [];
-        localStorage.setItem('kp_draft_setup', JSON.stringify(state.setup));
-        localStorage.setItem(`kp_draft_${key}`, '[]');
+        CookieStore.set('kp_draft_setup', JSON.stringify(state.setup));
+        CookieStore.set(`kp_draft_${key}`, '[]');
         markFileDirty('Tabs/setup.json');
         markFileDirty(`Tabs/${key}.json`);
         addAuditLog(`Tạo section mới: ${key}`);
@@ -1517,6 +1795,7 @@
         closeMenu,
         openModal,
         closeModal,
+        openReauthModal,
         switchView,
         setGridCols,
         onSecSearch,
