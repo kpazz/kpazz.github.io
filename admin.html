@@ -14,12 +14,12 @@
                           background-color 2s cubic-bezier(0.22, 1, 0.36, 1),
                           color 2s cubic-bezier(0.22, 1, 0.36, 1),
                           border-color 2s cubic-bezier(0.22, 1, 0.36, 1);
-      --bg-page: linear-gradient(rgba(232, 240, 254, 0.35), rgba(226, 236, 255, 0.35)), url('background.jpg') center / cover no-repeat fixed;
+      --bg-page: url('background.jpg') center / cover no-repeat fixed;
       --glass-bg: rgba(255, 255, 255, 0.65);
       --glass-bg-strong: rgba(255, 255, 255, 0.88);
       --glass-menu: rgba(255, 255, 255, 0.72);
       --glass-popup: rgba(255, 255, 255, 0.95);
-      --glass-backdrop: rgba(240, 245, 255, 0.58);
+      --glass-backdrop: rgba(240, 245, 255, 0.42);
       --glass-border: rgba(255, 255, 255, 0.78);
       --glass-shadow: 0 12px 40px rgba(15, 23, 42, 0.1);
       --input-bg: rgba(255, 255, 255, 0.94);
@@ -33,12 +33,12 @@
     }
 
     html.dark {
-      --bg-page: linear-gradient(rgba(6, 9, 19, 0.45), rgba(17, 25, 54, 0.45)), url('background.jpg') center / cover no-repeat fixed;
+      --bg-page: url('background.jpg') center / cover no-repeat fixed;
       --glass-bg: rgba(22, 30, 52, 0.6);
       --glass-bg-strong: rgba(20, 28, 48, 0.85);
       --glass-menu: rgba(18, 25, 44, 0.7);
       --glass-popup: rgba(16, 22, 38, 0.94);
-      --glass-backdrop: rgba(6, 10, 22, 0.65);
+      --glass-backdrop: rgba(6, 10, 22, 0.45);
       --glass-border: rgba(255, 255, 255, 0.15);
       --glass-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
       --input-bg: rgba(36, 48, 78, 0.9);
@@ -85,6 +85,13 @@
     .brand-logo { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; }
     .brand-title { font-size: 18px; font-weight: 800; }
 
+    .mobile-brand-session { display: none; }
+    @media (max-width: 959px) {
+      .brand-title { display: none; }
+      .mobile-brand-session { display: inline-flex; }
+      .navbar-right-group .session-pill { display: none; }
+    }
+
     .kp-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       padding: 8px 12px; border-radius: 13px; border: 1px solid var(--glass-border);
@@ -98,6 +105,15 @@
     .icon-btn {
       width: 36px; height: 36px; border-radius: 11px; border: 1px solid var(--glass-border);
       background: var(--glass-bg); color: var(--text-main); display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+
+    .session-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 10px; border-radius: 11px;
+      border: 1px solid var(--glass-border);
+      background: var(--accent-soft);
+      color: var(--text-main);
+      font-size: 12px; font-weight: 800; white-space: nowrap;
     }
 
     /* ==================== MENU BÊN TRÁI (THAY TRANG CHỦ BẰNG DASHBOARD) ==================== */
@@ -204,6 +220,33 @@
       }
     }
 
+    @keyframes ios6AppOpen {
+      0% {
+        opacity: 0;
+        transform: scale(0.32);
+        border-radius: 36px;
+        filter: brightness(1.18);
+      }
+      65% {
+        opacity: 1;
+        transform: scale(1.03);
+        border-radius: 18px;
+        filter: brightness(1.03);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+        border-radius: 20px;
+        filter: brightness(1);
+      }
+    }
+    @media (min-width: 960px) {
+      .admin-cards-grid.ios6-open .admin-item-card {
+        transform-origin: center center;
+        animation: ios6AppOpen 0.52s cubic-bezier(0.18, 0.89, 0.32, 1.15) both;
+      }
+    }
+
     .admin-item-card {
       position: relative;
       padding: 12px;
@@ -289,26 +332,40 @@
 
     #modal-item-editor.kp-modal-overlay {
       padding: 8px 0;
-      background: rgba(15, 23, 42, 0.28);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
     html.dark #modal-item-editor.kp-modal-overlay {
-      background: rgba(4, 8, 18, 0.36);
+      background: rgba(6, 10, 22, 0.18);
     }
     #modal-item-editor .kp-modal-box {
       width: 100vw;
       max-width: 100vw;
       max-height: calc(100dvh - 16px);
       border-radius: 20px;
-      background: rgba(255, 255, 255, 0.58);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      background: rgba(255, 255, 255, 0.36);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
     }
     html.dark #modal-item-editor .kp-modal-box {
-      background: rgba(16, 22, 38, 0.62);
-      backdrop-filter: blur(22px) saturate(160%);
-      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      background: rgba(16, 22, 38, 0.4);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+    }
+    #modal-item-editor .item-editor-unified-header {
+      background: transparent !important;
+      border-bottom: none !important;
+    }
+    #modal-item-editor .modal-fixed-footer {
+      background: transparent !important;
+      border-top: none !important;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    #modal-item-editor .item-editor-close-btn {
+      margin-right: 12px;
     }
     @media (min-width: 960px) {
       #item-editor-body.pc-side-grid {
@@ -453,10 +510,18 @@
         <div class="brand-box" onclick="AdminApp.toggleTheme()">
           <img src="CydiaIcon.png" class="brand-logo" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=100&q=80'" />
           <span class="brand-title">KPazz Admin</span>
+          <span class="session-pill mobile-brand-session" title="Thời gian còn lại của phiên đăng nhập">
+            <i data-lucide="clock" style="width:12px;height:12px;color:var(--accent);"></i>
+            <span class="session-remaining-label">--:--</span>
+          </span>
         </div>
       </div>
 
-      <div style="display:flex;align-items:center;gap:8px;">
+      <div class="navbar-right-group" style="display:flex;align-items:center;gap:8px;">
+        <span class="session-pill hide-on-collapse" title="Thời gian còn lại của phiên đăng nhập">
+          <i data-lucide="clock" style="width:13px;height:13px;color:var(--accent);"></i>
+          <span class="session-remaining-label">--:--</span>
+        </span>
         <a href="index.html" class="kp-btn hide-on-collapse">
           <i data-lucide="external-link" style="width:15px;height:15px;color:#10b981;"></i> Xem Web
         </a>
@@ -537,11 +602,17 @@
   <!-- ==================== POPUP XÁC THỰC GITHUB PAT (TÀI KHOẢN MẶC ĐỊNH: kpazz) ==================== -->
   <div class="kp-modal-overlay" id="modal-github-pat" onclick="if(event.target===this) AdminApp.closeModal('modal-github-pat')">
     <div class="kp-modal-box" style="max-width:440px;padding:22px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
         <div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:16.5px;">
           <i data-lucide="shield-check" style="color:#007aff;width:20px;height:20px;"></i> Xác Thực Server GitHub
         </div>
-        <button class="icon-btn" style="width:32px;height:32px;" onclick="AdminApp.closeModal('modal-github-pat')">✕</button>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="session-pill">
+            <i data-lucide="clock" style="width:12px;height:12px;color:var(--accent);"></i>
+            <span class="session-remaining-label">--:--</span>
+          </span>
+          <button class="icon-btn" style="width:32px;height:32px;" onclick="AdminApp.closeModal('modal-github-pat')">✕</button>
+        </div>
       </div>
 
       <div style="padding:11px 13px;border-radius:14px;background:var(--accent-soft);font-size:13px;margin-bottom:14px;">
@@ -568,11 +639,17 @@
   <!-- ==================== POPUP TIẾN TRÌNH ĐẨY LÊN GITHUB ==================== -->
   <div class="kp-modal-overlay" id="modal-github-progress" onclick="if(event.target===this) AdminApp.closeGithubProgressModal()">
     <div class="kp-modal-box" style="max-width:540px;padding:22px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
         <div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:16.5px;">
           <i data-lucide="upload-cloud" style="color:#007aff;width:20px;height:20px;"></i> Tiến Trình Đẩy Lên GitHub
         </div>
-        <button class="icon-btn" style="width:32px;height:32px;" onclick="AdminApp.closeGithubProgressModal()">✕</button>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="session-pill">
+            <i data-lucide="clock" style="width:12px;height:12px;color:var(--accent);"></i>
+            <span class="session-remaining-label">--:--</span>
+          </span>
+          <button class="icon-btn" style="width:32px;height:32px;" onclick="AdminApp.closeGithubProgressModal()">✕</button>
+        </div>
       </div>
 
       <div style="font-size:12.5px;color:var(--text-sub);margin-bottom:6px;">
@@ -596,17 +673,31 @@
   <!-- ==================== POPUP THÊM / SỬA NỘI DUNG JSON (NÚT LƯU & HỦY CỐ ĐỊNH) ==================== -->
   <div class="kp-modal-overlay" id="modal-item-editor">
     <div class="kp-modal-box" style="max-width:100vw;">
-      <div style="padding:16px 20px;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;">
-        <strong id="item-editor-title" style="font-size:16.5px;">Chỉnh Sửa Nội Dung</strong>
-        <button class="icon-btn" style="width:32px;height:32px;" onclick="AdminApp.closeItemEditorModal()">✕</button>
+      <div class="item-editor-unified-header" style="padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <strong id="item-editor-title" style="font-size:16.5px;">Chỉnh Sửa Nội Dung</strong>
+          <span class="session-pill">
+            <i data-lucide="clock" style="width:12px;height:12px;color:var(--accent);"></i>
+            <span class="session-remaining-label">--:--</span>
+          </span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="icon-btn" style="width:32px;height:32px;" title="Đổi giao diện sáng/tối" onclick="AdminApp.toggleTheme()">
+            <i data-lucide="sun-moon" style="width:15px;height:15px;color:#f59e0b;"></i>
+          </button>
+          <button type="button" class="icon-btn" style="width:32px;height:32px;" onclick="AdminApp.closeItemEditorModal()">✕</button>
+        </div>
       </div>
       <div id="item-editor-body" class="pc-side-grid" style="padding:18px;overflow-y:auto;flex:1;"></div>
       <div class="modal-fixed-footer">
-        <button class="kp-btn" onclick="AdminApp.closeItemEditorModal()">
+        <button class="kp-btn item-editor-close-btn" onclick="AdminApp.closeItemEditorModal()">
           <i data-lucide="x-circle" style="width:16px;height:16px;color:#ff3b30;"></i> Đóng & Lưu Nháp
         </button>
         <button class="kp-btn primary" onclick="AdminApp.saveEditedItem()">
           <i data-lucide="save" style="width:16px;height:16px;color:#fff;"></i> Lưu Tạm (Cookie)
+        </button>
+        <button type="button" class="icon-btn" style="width:36px;height:36px;" title="Cuộn mượt lên đầu" onclick="AdminApp.scrollModalTop('item-editor-body')">
+          <i data-lucide="arrow-up" style="width:16px;height:16px;color:var(--accent);"></i>
         </button>
       </div>
     </div>
@@ -615,9 +706,23 @@
   <!-- ==================== POPUP TINH CHỈNH SECTION & SETUP.JSON ==================== -->
   <div class="kp-modal-overlay" id="modal-setup-editor" onclick="if(event.target===this) AdminApp.closeModal('modal-setup-editor')">
     <div class="kp-modal-box" style="max-width:740px;">
-      <div style="padding:16px 20px;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;">
-        <strong id="setup-editor-title" style="font-size:16.5px;">Tinh Chỉnh Cấu Hình Hệ Thống</strong>
-        <button class="icon-btn" style="width:32px;height:32px;" onclick="AdminApp.closeModal('modal-setup-editor')">✕</button>
+      <div style="padding:14px 20px;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <strong id="setup-editor-title" style="font-size:16.5px;">Tinh Chỉnh Cấu Hình Hệ Thống</strong>
+          <span class="session-pill">
+            <i data-lucide="clock" style="width:12px;height:12px;color:var(--accent);"></i>
+            <span class="session-remaining-label">--:--</span>
+          </span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="icon-btn" style="width:32px;height:32px;" title="Cuộn mượt lên đầu" onclick="AdminApp.scrollModalTop('setup-editor-body')">
+            <i data-lucide="arrow-up" style="width:15px;height:15px;color:var(--accent);"></i>
+          </button>
+          <button type="button" class="icon-btn" style="width:32px;height:32px;" title="Đổi giao diện sáng/tối" onclick="AdminApp.toggleTheme()">
+            <i data-lucide="sun-moon" style="width:15px;height:15px;color:#f59e0b;"></i>
+          </button>
+          <button type="button" class="icon-btn" style="width:32px;height:32px;" onclick="AdminApp.closeModal('modal-setup-editor')">✕</button>
+        </div>
       </div>
       <div id="setup-editor-body" style="padding:18px;overflow-y:auto;flex:1;"></div>
       <div class="modal-fixed-footer">
@@ -634,8 +739,14 @@
   <!-- ==================== POPUP CHỈNH SỬA HÀNG LOẠT ==================== -->
   <div class="kp-modal-overlay" id="modal-bulk-edit" onclick="if(event.target===this) AdminApp.closeModal('modal-bulk-edit')">
     <div class="kp-modal-box" style="max-width:460px;">
-      <div style="padding:16px 20px;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;">
-        <strong style="font-size:16px;">Chỉnh Sửa Hàng Loạt (<span id="bulk-count-label">0</span> mục)</strong>
+      <div style="padding:16px 20px;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <strong style="font-size:16px;">Chỉnh Sửa Hàng Loạt (<span id="bulk-count-label">0</span> mục)</strong>
+          <span class="session-pill">
+            <i data-lucide="clock" style="width:12px;height:12px;color:var(--accent);"></i>
+            <span class="session-remaining-label">--:--</span>
+          </span>
+        </div>
         <button class="icon-btn" style="width:32px;height:32px;" onclick="AdminApp.closeModal('modal-bulk-edit')">✕</button>
       </div>
       <div style="padding:18px;">
@@ -728,13 +839,52 @@
         auditLogs: JSON.parse(CookieStore.get('kp_admin_logs') || '[]'),
         dirtyFiles: new Set(JSON.parse(CookieStore.get('kp_dirty_files') || '[]')),
         currentView: 'dashboard', // 'dashboard' hoặc tên section (vd: 'sec_games')
+        ios6AnimPending: false,
         gridCols: 2,
         searchQuery: '',
         selectedIds: new Set(),
         editingContext: null, // { secKey, itemId, draftItem }
         ghCountdownTimer: null,
-        patAutoHideTimer: null
+        patAutoHideTimer: null,
+        sessionTickerTimer: null
       };
+
+      function formatRemainingSession(msLeft) {
+        if (msLeft <= 0) return 'Hết phiên';
+        const totalSec = Math.floor(msLeft / 1000);
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        if (mins >= 60) {
+          const hrs = Math.floor(mins / 60);
+          const remM = mins % 60;
+          return `${hrs}:${String(remM).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+        return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+
+      function updateSessionRemainingDisplay() {
+        const exp = Number(CookieStore.get('kp_gh_pat_expire') || 0);
+        const token = sanitizeToken(CookieStore.get('kp_gh_pat_token'));
+        const msLeft = token && exp ? (exp - Date.now()) : 0;
+        if (token && msLeft <= 0) {
+          clearGitHubSession();
+        }
+        const text = msLeft > 0 ? formatRemainingSession(msLeft) : 'Chưa đăng nhập';
+        document.querySelectorAll('.session-remaining-label').forEach(el => {
+          el.textContent = text;
+        });
+      }
+
+      function startSessionTicker() {
+        if (state.sessionTickerTimer) clearInterval(state.sessionTickerTimer);
+        updateSessionRemainingDisplay();
+        state.sessionTickerTimer = setInterval(updateSessionRemainingDisplay, 1000);
+      }
+
+      function scrollModalTop(bodyId) {
+        const el = document.getElementById(bodyId);
+        if (el) el.scrollTo({ top: 0, behavior: 'smooth' });
+      }
 
       function clearGhCountdown() {
         if (state.ghCountdownTimer) {
@@ -780,6 +930,7 @@
 
       async function boot() {
         initTheme();
+        startSessionTicker();
         document.querySelectorAll('.auto-current-year').forEach(el => el.textContent = new Date().getFullYear());
 
         // Đọc setup.json (ưu tiên bản lưu tạm cookie nếu đang chỉnh sửa)
@@ -841,6 +992,7 @@
       function clearGitHubSession() {
         CookieStore.remove('kp_gh_pat_token');
         CookieStore.remove('kp_gh_pat_expire');
+        updateSessionRemainingDisplay();
       }
 
       function setPatStatus(msg, color = 'var(--accent)') {
@@ -909,6 +1061,7 @@
           const ttlMin = state.setup?.github?.sessionMinutes || 40;
           CookieStore.set('kp_gh_pat_token', token, ttlMin * 60);
           CookieStore.set('kp_gh_pat_expire', String(Date.now() + ttlMin * 60 * 1000), ttlMin * 60);
+          updateSessionRemainingDisplay();
           setPatStatus('Thành công', '#10b981');
           if (state.patAutoHideTimer) clearTimeout(state.patAutoHideTimer);
           state.patAutoHideTimer = setTimeout(() => {
@@ -1183,7 +1336,9 @@
       }
 
       function switchView(viewName) {
+        const isSectionOnPc = viewName !== 'dashboard' && window.innerWidth >= 960;
         state.currentView = viewName;
+        state.ios6AnimPending = isSectionOnPc;
         state.selectedIds.clear();
         state.searchQuery = '';
         renderCurrentView();
@@ -1421,6 +1576,8 @@
           !state.searchQuery || it.title.toLowerCase().includes(state.searchQuery) || it.description.toLowerCase().includes(state.searchQuery)
         );
         const selCount = state.selectedIds.size;
+        const shouldPlayIos6 = state.ios6AnimPending && window.innerWidth >= 960;
+        state.ios6AnimPending = false;
 
         container.innerHTML = `
           <!-- Thanh công cụ dính dưới Navbar khi cuộn -->
@@ -1461,11 +1618,12 @@
             ` : ''}
           </div>
 
-          <div class="admin-cards-grid grid-${state.gridCols}">
-            ${items.map(it => {
+          <div class="admin-cards-grid grid-${state.gridCols} ${shouldPlayIos6 ? 'ios6-open' : ''}">
+            ${items.map((it, idx) => {
               const checked = state.selectedIds.has(it.id);
+              const delayStyle = shouldPlayIos6 ? `style="animation-delay:${Math.min(idx * 35, 280)}ms;"` : '';
               return `
-                <div class="admin-item-card ${checked ? 'selected' : ''}">
+                <div class="admin-item-card ${checked ? 'selected' : ''}" ${delayStyle}>
                   <div style="display:flex;align-items:flex-start;gap:10px;">
                     <input type="checkbox" ${checked ? 'checked' : ''} onchange="AdminApp.toggleSelectItem('${it.id}')" style="width:18px;height:18px;margin-top:3px;cursor:pointer;" />
                     <img src="${it.icon}" style="width:48px;height:48px;border-radius:12px;object-fit:cover;flex-shrink:0;" />
@@ -1745,6 +1903,7 @@
         body.onchange = () => saveEditorDraftToCookie();
 
         openModal('modal-item-editor');
+        body.scrollTop = 0;
         // Tự giãn chiều cao các textarea theo nội dung hiện có
         body.querySelectorAll('textarea').forEach(ta => {
           ta.style.height = 'auto';
@@ -1993,6 +2152,7 @@
 
       return {
         toggleTheme,
+        scrollModalTop,
         openMenu,
         closeMenu,
         openModal,
