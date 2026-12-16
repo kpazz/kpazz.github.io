@@ -287,6 +287,34 @@
     }
     .kp-modal-overlay.open .kp-modal-box { transform: translateY(0) scale(1); }
 
+    @media (min-width: 960px) {
+      #modal-item-editor.kp-modal-overlay {
+        padding: 0;
+      }
+      #modal-item-editor .kp-modal-box {
+        width: 100vw;
+        height: 100dvh;
+        max-width: 100vw;
+        max-height: 100dvh;
+        border-radius: 0;
+      }
+      #item-editor-body.pc-full-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        align-content: start;
+      }
+      #item-editor-body.pc-full-grid .editor-span-full {
+        grid-column: 1 / -1;
+      }
+      #item-editor-body.pc-full-grid .editor-span-2 {
+        grid-column: span 2;
+      }
+      #item-editor-body.pc-full-grid .form-field {
+        margin-bottom: 0;
+      }
+    }
+
     .modal-fixed-footer {
       padding: 13px 18px;
       border-top: 1px solid var(--glass-border);
@@ -506,13 +534,13 @@
   </div>
 
   <!-- ==================== POPUP TIẾN TRÌNH ĐẨY LÊN GITHUB ==================== -->
-  <div class="kp-modal-overlay" id="modal-github-progress" onclick="if(event.target===this) AdminApp.closeModal('modal-github-progress')">
+  <div class="kp-modal-overlay" id="modal-github-progress" onclick="if(event.target===this) AdminApp.closeGithubProgressModal()">
     <div class="kp-modal-box" style="max-width:540px;padding:22px;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
         <div style="display:flex;align-items:center;gap:8px;font-weight:800;font-size:16.5px;">
           <i data-lucide="upload-cloud" style="color:#007aff;width:20px;height:20px;"></i> Tiến Trình Đẩy Lên GitHub
         </div>
-        <button class="icon-btn" style="width:32px;height:32px;" onclick="AdminApp.closeModal('modal-github-progress')">✕</button>
+        <button class="icon-btn" style="width:32px;height:32px;" onclick="AdminApp.closeGithubProgressModal()">✕</button>
       </div>
 
       <div style="font-size:12.5px;color:var(--text-sub);margin-bottom:6px;">
@@ -528,22 +556,22 @@
 
       <div class="modal-fixed-footer" style="padding:12px 0 0 0;margin-top:14px;background:transparent;">
         <button id="gh-reauth-btn" class="kp-btn danger" style="display:none;" onclick="AdminApp.openReauthModal()">Nhập Lại Token</button>
-        <button class="kp-btn primary" onclick="AdminApp.closeModal('modal-github-progress')">Đóng</button>
+        <button id="gh-close-progress-btn" class="kp-btn primary" onclick="AdminApp.closeGithubProgressModal()">Đóng</button>
       </div>
     </div>
   </div>
 
   <!-- ==================== POPUP THÊM / SỬA NỘI DUNG JSON (NÚT LƯU & HỦY CỐ ĐỊNH) ==================== -->
-  <div class="kp-modal-overlay" id="modal-item-editor" onclick="if(event.target===this) AdminApp.closeModal('modal-item-editor')">
+  <div class="kp-modal-overlay" id="modal-item-editor">
     <div class="kp-modal-box" style="max-width:720px;">
       <div style="padding:16px 20px;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;">
         <strong id="item-editor-title" style="font-size:16.5px;">Chỉnh Sửa Nội Dung</strong>
-        <button class="icon-btn" style="width:32px;height:32px;" onclick="AdminApp.closeModal('modal-item-editor')">✕</button>
+        <button class="icon-btn" style="width:32px;height:32px;" onclick="AdminApp.closeItemEditorModal()">✕</button>
       </div>
-      <div id="item-editor-body" style="padding:18px;overflow-y:auto;flex:1;"></div>
+      <div id="item-editor-body" class="pc-full-grid" style="padding:18px;overflow-y:auto;flex:1;"></div>
       <div class="modal-fixed-footer">
-        <button class="kp-btn" onclick="AdminApp.closeModal('modal-item-editor')">
-          <i data-lucide="x-circle" style="width:16px;height:16px;color:#ff3b30;"></i> Hủy
+        <button class="kp-btn" onclick="AdminApp.closeItemEditorModal()">
+          <i data-lucide="x-circle" style="width:16px;height:16px;color:#ff3b30;"></i> Đóng & Lưu Nháp
         </button>
         <button class="kp-btn primary" onclick="AdminApp.saveEditedItem()">
           <i data-lucide="save" style="width:16px;height:16px;color:#fff;"></i> Lưu Tạm (Cookie)
@@ -671,8 +699,38 @@
         gridCols: 2,
         searchQuery: '',
         selectedIds: new Set(),
-        editingContext: null // { secKey, itemId }
+        editingContext: null, // { secKey, itemId, draftItem }
+        ghCountdownTimer: null
       };
+
+      function clearGhCountdown() {
+        if (state.ghCountdownTimer) {
+          clearInterval(state.ghCountdownTimer);
+          state.ghCountdownTimer = null;
+        }
+        const btn = document.getElementById('gh-close-progress-btn');
+        if (btn) btn.textContent = 'Đóng';
+      }
+
+      function closeGithubProgressModal() {
+        clearGhCountdown();
+        closeModal('modal-github-progress');
+      }
+
+      function startAutoCloseCountdown(seconds = 5) {
+        clearGhCountdown();
+        let left = seconds;
+        const btn = document.getElementById('gh-close-progress-btn');
+        if (btn) btn.textContent = `Đóng (${left}s)`;
+        state.ghCountdownTimer = setInterval(() => {
+          left--;
+          if (left <= 0) {
+            closeGithubProgressModal();
+          } else if (btn) {
+            btn.textContent = `Đóng (${left}s)`;
+          }
+        }, 1000);
+      }
 
       function initTheme() {
         const saved = CookieStore.get('kp_theme_override');
@@ -753,7 +811,7 @@
       }
 
       function openReauthModal() {
-        closeModal('modal-github-progress');
+        closeGithubProgressModal();
         const patInput = document.getElementById('github-pat-input');
         patInput.value = '';
         document.getElementById('modal-push-file-count').textContent = `${state.dirtyFiles.size} file`;
@@ -828,6 +886,7 @@
       }
 
       async function executeGitHubPush(rawToken) {
+        clearGhCountdown();
         const token = sanitizeToken(rawToken);
         const filesToPush = Array.from(state.dirtyFiles);
         const owner = state.setup?.github?.owner || 'kpazz';
@@ -979,17 +1038,23 @@
           addAuditLog(`Đẩy thành công ${succeededPaths.length}/${filesToPush.length} file lên GitHub (${owner}/${repo})`);
         }
 
+        const pushAllSuccess = !authFailed && failedCount === 0;
+
         setPushProgressUI({
           repo: repoLabel,
           percent: 100,
           summary: authFailed
             ? 'Lỗi: Bad credentials — Token GitHub không hợp lệ hoặc đã hết hạn. Hãy bấm "Nhập Lại Token".'
-            : (failedCount === 0
+            : (pushAllSuccess
                 ? `Hoàn tất! Đã đẩy thành công ${succeededPaths.length} file lên GitHub.`
                 : `Hoàn tất với cảnh báo: ${succeededPaths.length} file thành công, ${failedCount} file lỗi.`),
           rowsHtml: renderRows(),
           showReauth: authFailed
         });
+
+        if (pushAllSuccess) {
+          startAutoCloseCountdown(5);
+        }
       }
 
       function markFileDirty(filePath) {
@@ -1421,26 +1486,93 @@
       }
 
       /* ==================== POPUP THÊM / SỬA ĐẦY ĐỦ MỌI TRƯỜNG JSON + NÚT (+ THÊM LINK) ==================== */
-      function buildResizableField(label, id, value, placeholder, isTextarea = true) {
+      function buildResizableField(label, id, value, placeholder, isTextarea = true, extraClass = '') {
         return `
-          <div class="form-field">
+          <div class="form-field ${extraClass}">
             <label>${label}</label>
             <div class="resizable-input-box">
               ${isTextarea
                 ? `<textarea id="${id}" placeholder="${placeholder}" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'">${value || ''}</textarea>`
                 : `<input type="text" id="${id}" value="${(value || '').replace(/"/g, '&quot;')}" placeholder="${placeholder}" />`
               }
-              <button type="button" class="btn-clear-x" onclick="document.getElementById('${id}').value=''">✕</button>
+              <button type="button" class="btn-clear-x" onclick="document.getElementById('${id}').value=''; AdminApp.saveEditorDraftToCookie()">✕</button>
               ${isTextarea ? `<span class="drag-resize-corner" title="Kéo giãn ô nhập">⤡</span>` : ''}
             </div>
           </div>
         `;
       }
 
+      function collectEditorFormItem() {
+        if (!state.editingContext) return null;
+        const { draftItem } = state.editingContext;
+        const screenshots = Array.from(document.querySelectorAll('.ed-ss-input')).map(i => i.value.trim()).filter(Boolean);
+        const dlNames = Array.from(document.querySelectorAll('.ed-dl-name'));
+        const dlUrls = Array.from(document.querySelectorAll('.ed-dl-url'));
+        const downloadLinks = dlNames.map((n, idx) => ({
+          name: n.value.trim() || `Server ${idx + 1}`,
+          url: dlUrls[idx]?.value.trim() || '#'
+        })).filter(x => x.url !== '#');
+
+        const updateLines = (document.getElementById('ed-updates')?.value || '').split('\n').map(l => l.trim()).filter(Boolean);
+        const updateHistory = updateLines.map(line => {
+          const [version, date, note] = line.split('|').map(s => (s || '').trim());
+          return { version: version || 'v1.0', date: date || new Date().toISOString().slice(0, 10), note: note || '' };
+        });
+
+        return {
+          ...draftItem,
+          isApp: Boolean(document.getElementById('ed-isApp')?.checked),
+          title: (document.getElementById('ed-title')?.value || '').trim(),
+          description: (document.getElementById('ed-description')?.value || '').trim(),
+          icon: (document.getElementById('ed-icon')?.value || '').trim(),
+          banner: (document.getElementById('ed-banner')?.value || '').trim(),
+          date: (document.getElementById('ed-date')?.value || '').trim(),
+          author: (document.getElementById('ed-author')?.value || '').trim(),
+          category: (document.getElementById('ed-category')?.value || '').trim(),
+          fileType: (document.getElementById('ed-fileType')?.value || '').trim(),
+          fileSize: (document.getElementById('ed-fileSize')?.value || '').trim(),
+          views: Number(document.getElementById('ed-views')?.value || 0),
+          youtubeUrl: (document.getElementById('ed-youtube')?.value || '').trim(),
+          screenshots: screenshots.length ? screenshots : [''],
+          downloadLinks: downloadLinks.length ? downloadLinks : [{ name: 'Server Chính', url: '' }],
+          updateHistory,
+          systemRequirements: (document.getElementById('ed-sysreq')?.value || '').trim(),
+          content: document.getElementById('ed-content')?.value || ''
+        };
+      }
+
+      function saveEditorDraftToCookie() {
+        if (!state.editingContext) return;
+        const currentFormItem = collectEditorFormItem();
+        if (!currentFormItem) return;
+        state.editingContext.draftItem = currentFormItem;
+        CookieStore.set('kp_item_editor_draft', JSON.stringify({
+          secKey: state.editingContext.secKey,
+          itemId: state.editingContext.itemId,
+          draftItem: currentFormItem
+        }));
+      }
+
+      function closeItemEditorModal() {
+        saveEditorDraftToCookie();
+        closeModal('modal-item-editor');
+      }
+
       function openItemEditor(secKey, itemId) {
         const list = state.sectionsData[secKey] || [];
         const existing = itemId ? list.find(x => x.id === itemId) : null;
-        const item = existing || {
+        let savedDraft = null;
+        try {
+          const rawDraft = CookieStore.get('kp_item_editor_draft');
+          if (rawDraft) {
+            const parsed = JSON.parse(rawDraft);
+            if (parsed && parsed.secKey === secKey && (parsed.itemId || null) === (itemId || null) && parsed.draftItem) {
+              savedDraft = parsed.draftItem;
+            }
+          }
+        } catch {}
+
+        const baseItem = existing || {
           id: 'item-' + Date.now(),
           isApp: true,
           title: '',
@@ -1462,12 +1594,14 @@
           ratings: { "5": 100, "4": 15, "3": 3, "2": 1, "1": 0 }
         };
 
+        const item = savedDraft ? { ...baseItem, ...savedDraft } : baseItem;
+
         state.editingContext = { secKey, itemId, draftItem: JSON.parse(JSON.stringify(item)) };
         document.getElementById('item-editor-title').textContent = existing ? `Chỉnh Sửa: ${item.title}` : 'Thêm Nội Dung Mới';
 
         const body = document.getElementById('item-editor-body');
         body.innerHTML = `
-          <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;margin-bottom:12px;cursor:pointer;">
+          <label class="editor-span-full" style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;margin-bottom:4px;cursor:pointer;">
             <input type="checkbox" id="ed-isApp" ${item.isApp ? 'checked' : ''} style="width:18px;height:18px;" />
             Đây là Ứng Dụng / Game ngoài (Hiển thị nút Tải xuống, Lịch sử cập nhật & Yêu cầu hệ thống)
           </label>
@@ -1475,15 +1609,13 @@
           ${buildResizableField('Mô tả ngắn gọn (Ví dụ: Hỗ trợ 60FPS và Việt hóa)', 'ed-description', item.description, 'Nhập mô tả ngắn...')}
           ${buildResizableField('Link Icon ứng dụng (Ví dụ: https://.../icon.png)', 'ed-icon', item.icon, 'Dán URL ảnh icon...', false)}
           ${buildResizableField('Link Ảnh Bìa Banner (Ví dụ: https://.../banner.jpg)', 'ed-banner', item.banner, 'Dán URL ảnh banner...', false)}
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            ${buildResizableField('Ngày đăng (YYYY-MM-DD)', 'ed-date', item.date, '2026-12-04', false)}
-            ${buildResizableField('Tác giả (Ví dụ: KPazz Studio)', 'ed-author', item.author, 'KPazz Studio', false)}
-            ${buildResizableField('Thể loại (Ví dụ: Nhập Vai)', 'ed-category', item.category, 'Thể loại...', false)}
-            ${buildResizableField('Loại file (Ví dụ: IPA / APK)', 'ed-fileType', item.fileType, 'IPA', false)}
-            ${buildResizableField('Dung lượng file (Ví dụ: 350 MB)', 'ed-fileSize', item.fileSize, '350 MB', false)}
-            ${buildResizableField('Lượt xem (Ví dụ: 12500)', 'ed-views', String(item.views || 0), '1000', false)}
-          </div>
-          ${buildResizableField('Link Video YouTube (Ví dụ: https://www.youtube.com/watch?v=...)', 'ed-youtube', item.youtubeUrl, 'Dán link YouTube...', false)}
+          ${buildResizableField('Ngày đăng (YYYY-MM-DD)', 'ed-date', item.date, '2026-12-04', false)}
+          ${buildResizableField('Tác giả (Ví dụ: KPazz Studio)', 'ed-author', item.author, 'KPazz Studio', false)}
+          ${buildResizableField('Thể loại (Ví dụ: Nhập Vai)', 'ed-category', item.category, 'Thể loại...', false)}
+          ${buildResizableField('Loại file (Ví dụ: IPA / APK)', 'ed-fileType', item.fileType, 'IPA', false)}
+          ${buildResizableField('Dung lượng file (Ví dụ: 350 MB)', 'ed-fileSize', item.fileSize, '350 MB', false)}
+          ${buildResizableField('Lượt xem (Ví dụ: 12500)', 'ed-views', String(item.views || 0), '1000', false)}
+          ${buildResizableField('Link Video YouTube (Ví dụ: https://www.youtube.com/watch?v=...)', 'ed-youtube', item.youtubeUrl, 'Dán link YouTube...', false, 'editor-span-2')}
 
           <!-- Danh sách Screenshots có nút (+ Thêm link) không giới hạn -->
           <div class="form-field">
@@ -1495,14 +1627,14 @@
               ${(item.screenshots || ['']).map((s, idx) => `
                 <div class="resizable-input-box">
                   <input type="text" class="ed-ss-input" value="${s}" placeholder="Link ảnh screenshot #${idx + 1}..." />
-                  <button type="button" class="btn-clear-x" onclick="this.parentElement.remove()">✕</button>
+                  <button type="button" class="btn-clear-x" onclick="this.parentElement.remove(); AdminApp.saveEditorDraftToCookie()">✕</button>
                 </div>
               `).join('')}
             </div>
           </div>
 
           <!-- Danh sách Link Tải Xuống có nút (+ Thêm link) không giới hạn -->
-          <div class="form-field">
+          <div class="form-field editor-span-2">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
               <label style="margin:0;">Danh sách Link Tải Xuống (Không giới hạn số lượng)</label>
               <button type="button" class="kp-btn" style="padding:5px 10px;font-size:12px;" onclick="AdminApp.appendDownloadLinkField()">+ Thêm link</button>
@@ -1512,7 +1644,7 @@
                 <div style="display:grid;grid-template-columns:1fr 1.4fr auto;gap:6px;align-items:center;">
                   <input type="text" class="ed-dl-name" value="${lk.name}" placeholder="Tên server #${idx + 1}" style="height:40px;padding:0 10px;border-radius:12px;border:1px solid var(--glass-border);background:var(--input-bg);color:var(--text-main);" />
                   <input type="text" class="ed-dl-url" value="${lk.url}" placeholder="https://..." style="height:40px;padding:0 10px;border-radius:12px;border:1px solid var(--glass-border);background:var(--input-bg);color:var(--text-main);" />
-                  <button type="button" class="icon-btn" style="width:32px;height:32px;" onclick="this.parentElement.remove()">✕</button>
+                  <button type="button" class="icon-btn" style="width:32px;height:32px;" onclick="this.parentElement.remove(); AdminApp.saveEditorDraftToCookie()">✕</button>
                 </div>
               `).join('')}
             </div>
@@ -1520,8 +1652,11 @@
 
           ${buildResizableField('Lịch sử cập nhật (Mỗi dòng: Phiên bản | Ngày | Ghi chú)', 'ed-updates', (item.updateHistory || []).map(u => `${u.version} | ${u.date} | ${u.note}`).join('\n'), 'v1.0.1 | 2026-12-04 | Sửa lỗi...')}
           ${buildResizableField('Yêu cầu hệ thống (Ví dụ: iOS 15.0+, RAM 4GB)', 'ed-sysreq', item.systemRequirements, 'Nhập yêu cầu cấu hình...')}
-          ${buildResizableField('Nội dung bài viết chi tiết (Link sẽ tự tô đậm & đổi màu trên web)', 'ed-content', item.content, 'Nhập nội dung đầy đủ...')}
+          ${buildResizableField('Nội dung bài viết chi tiết (Link sẽ tự tô đậm & đổi màu trên web)', 'ed-content', item.content, 'Nhập nội dung đầy đủ...', true, 'editor-span-2')}
         `;
+
+        body.oninput = () => saveEditorDraftToCookie();
+        body.onchange = () => saveEditorDraftToCookie();
 
         openModal('modal-item-editor');
         // Tự giãn chiều cao các textarea theo nội dung hiện có
@@ -1537,9 +1672,10 @@
         div.className = 'resizable-input-box';
         div.innerHTML = `
           <input type="text" class="ed-ss-input" placeholder="Dán link ảnh screenshot mới..." />
-          <button type="button" class="btn-clear-x" onclick="this.parentElement.remove()">✕</button>
+          <button type="button" class="btn-clear-x" onclick="this.parentElement.remove(); AdminApp.saveEditorDraftToCookie()">✕</button>
         `;
         list.appendChild(div);
+        saveEditorDraftToCookie();
       }
 
       function appendDownloadLinkField() {
@@ -1549,46 +1685,25 @@
         row.innerHTML = `
           <input type="text" class="ed-dl-name" placeholder="Tên máy chủ mới" style="height:40px;padding:0 10px;border-radius:12px;border:1px solid var(--glass-border);background:var(--input-bg);color:var(--text-main);" />
           <input type="text" class="ed-dl-url" placeholder="https://..." style="height:40px;padding:0 10px;border-radius:12px;border:1px solid var(--glass-border);background:var(--input-bg);color:var(--text-main);" />
-          <button type="button" class="icon-btn" style="width:32px;height:32px;" onclick="this.parentElement.remove()">✕</button>
+          <button type="button" class="icon-btn" style="width:32px;height:32px;" onclick="this.parentElement.remove(); AdminApp.saveEditorDraftToCookie()">✕</button>
         `;
         list.appendChild(row);
+        saveEditorDraftToCookie();
       }
 
       function saveEditedItem() {
-        const { secKey, itemId, draftItem } = state.editingContext;
-        const screenshots = Array.from(document.querySelectorAll('.ed-ss-input')).map(i => i.value.trim()).filter(Boolean);
-        const dlNames = Array.from(document.querySelectorAll('.ed-dl-name'));
-        const dlUrls = Array.from(document.querySelectorAll('.ed-dl-url'));
-        const downloadLinks = dlNames.map((n, idx) => ({
-          name: n.value.trim() || `Server ${idx + 1}`,
-          url: dlUrls[idx]?.value.trim() || '#'
-        })).filter(x => x.url !== '#');
-
-        const updateLines = document.getElementById('ed-updates').value.split('\n').map(l => l.trim()).filter(Boolean);
-        const updateHistory = updateLines.map(line => {
-          const [version, date, note] = line.split('|').map(s => (s || '').trim());
-          return { version: version || 'v1.0', date: date || new Date().toISOString().slice(0, 10), note: note || '' };
-        });
+        const { secKey, itemId } = state.editingContext;
+        const formItem = collectEditorFormItem() || {};
+        const screenshots = (formItem.screenshots || []).filter(Boolean);
+        const downloadLinks = (formItem.downloadLinks || []).filter(x => x.url && x.url !== '#');
+        const updateHistory = formItem.updateHistory || [];
 
         const updated = {
-          ...draftItem,
-          isApp: document.getElementById('ed-isApp').checked,
-          title: document.getElementById('ed-title').value.trim() || 'Chưa đặt tiêu đề',
-          description: document.getElementById('ed-description').value.trim(),
-          icon: document.getElementById('ed-icon').value.trim(),
-          banner: document.getElementById('ed-banner').value.trim(),
-          date: document.getElementById('ed-date').value.trim(),
-          author: document.getElementById('ed-author').value.trim(),
-          category: document.getElementById('ed-category').value.trim(),
-          fileType: document.getElementById('ed-fileType').value.trim(),
-          fileSize: document.getElementById('ed-fileSize').value.trim(),
-          views: Number(document.getElementById('ed-views').value || 0),
-          youtubeUrl: document.getElementById('ed-youtube').value.trim(),
+          ...formItem,
+          title: formItem.title || 'Chưa đặt tiêu đề',
           screenshots,
           downloadLinks,
-          updateHistory,
-          systemRequirements: document.getElementById('ed-sysreq').value.trim(),
-          content: document.getElementById('ed-content').value
+          updateHistory
         };
 
         if (itemId) {
@@ -1599,6 +1714,7 @@
           persistSectionJson(secKey, `Thêm mới nội dung: ${updated.title}`);
         }
 
+        CookieStore.remove('kp_item_editor_draft');
         closeModal('modal-item-editor');
         // Lưu tạm qua cookie và tải lại trang để cập nhật đồng bộ
         window.location.reload();
@@ -1795,6 +1911,9 @@
         closeMenu,
         openModal,
         closeModal,
+        closeGithubProgressModal,
+        closeItemEditorModal,
+        saveEditorDraftToCookie,
         openReauthModal,
         switchView,
         setGridCols,
