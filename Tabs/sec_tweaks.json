@@ -22,7 +22,13 @@
     "systemRequirements": "",
     "content": "Việc duy trì nhiệt độ ổn định là chìa khóa để bảo vệ linh kiện bên trong điện thoại. Bạn nên tắt làm mới ứng dụng nền cho các app ít dùng và kiểm tra biểu đồ tiêu thụ năng lượng tại https://kpazz.vn/battery-guide.\n\nNgoài ra, hãy sử dụng bộ sạc đạt chuẩn PD để dòng điện vào ổn định nhất.",
     "views": 8450,
-    "ratings": { "5": 620, "4": 70, "3": 12, "2": 3, "1": 1 }
+    "ratings": {
+      "1": 1,
+      "2": 3,
+      "3": 12,
+      "4": 70,
+      "5": 620
+    }
   },
   {
     "id": "news-02",
@@ -47,7 +53,13 @@
     "systemRequirements": "",
     "content": "Thiết kế Liquid Glass mang lại chiều sâu không gian tự nhiên bằng cách kết hợp backdrop-filter đa lớp với độ bão hòa màu thông minh. Xem bộ mã nguồn mẫu tại https://kpazz.vn/liquid-ui.",
     "views": 5210,
-    "ratings": { "5": 430, "4": 45, "3": 8, "2": 1, "1": 0 }
+    "ratings": {
+      "1": 0,
+      "2": 1,
+      "3": 8,
+      "4": 45,
+      "5": 430
+    }
   },
   {
     "id": "news-03",
@@ -72,7 +84,13 @@
     "systemRequirements": "",
     "content": "Sử dụng Personal Access Token (PAT) giúp các trình soạn thảo di động như Koder hoặc VS Code Web cập nhật trực tiếp repository nhanh chóng.",
     "views": 4190,
-    "ratings": { "5": 310, "4": 32, "3": 5, "2": 1, "1": 1 }
+    "ratings": {
+      "1": 1,
+      "2": 1,
+      "3": 5,
+      "4": 32,
+      "5": 310
+    }
   },
   {
     "id": "news-04",
@@ -97,7 +115,13 @@
     "systemRequirements": "",
     "content": "Tải trọn bộ phím tắt trực tiếp vào ứng dụng Shortcuts của bạn qua liên kết https://kpazz.vn/shortcuts.",
     "views": 7600,
-    "ratings": { "5": 540, "4": 60, "3": 14, "2": 2, "1": 1 }
+    "ratings": {
+      "1": 1,
+      "2": 2,
+      "3": 14,
+      "4": 60,
+      "5": 540
+    }
   },
   {
     "id": "news-05",
@@ -122,6 +146,12 @@
     "systemRequirements": "",
     "content": "Mỗi ứng dụng đều hoạt động trong một vùng nhớ riêng biệt nhằm ngăn chặn truy cập trái phép.",
     "views": 3890,
-    "ratings": { "5": 280, "4": 25, "3": 4, "2": 0, "1": 0 }
+    "ratings": {
+      "1": 0,
+      "2": 0,
+      "3": 4,
+      "4": 25,
+      "5": 280
+    }
   }
 ]
