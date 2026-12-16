@@ -14,7 +14,7 @@
                           background-color 2s cubic-bezier(0.22, 1, 0.36, 1),
                           color 2s cubic-bezier(0.22, 1, 0.36, 1),
                           border-color 2s cubic-bezier(0.22, 1, 0.36, 1);
-      --bg-page: linear-gradient(135deg, #e8f0fe 0%, #f4f7fb 45%, #e2ecff 100%);
+      --bg-page: linear-gradient(rgba(232, 240, 254, 0.35), rgba(226, 236, 255, 0.35)), url('background.jpg') center / cover no-repeat fixed;
       --glass-bg: rgba(255, 255, 255, 0.65);
       --glass-bg-strong: rgba(255, 255, 255, 0.88);
       --glass-menu: rgba(255, 255, 255, 0.72);
@@ -33,7 +33,7 @@
     }
 
     html.dark {
-      --bg-page: linear-gradient(135deg, #060913 0%, #0d1426 50%, #111936 100%);
+      --bg-page: linear-gradient(rgba(6, 9, 19, 0.45), rgba(17, 25, 54, 0.45)), url('background.jpg') center / cover no-repeat fixed;
       --glass-bg: rgba(22, 30, 52, 0.6);
       --glass-bg-strong: rgba(20, 28, 48, 0.85);
       --glass-menu: rgba(18, 25, 44, 0.7);
@@ -60,7 +60,7 @@
     input, textarea, select { font-size: 16px !important; touch-action: manipulation; }
 
     .liquid-bg-canvas {
-      position: fixed; inset: -60px; z-index: -1; background: var(--bg-page); transition: var(--theme-transition); pointer-events: none;
+      position: fixed; inset: 0; z-index: -1; background: var(--bg-page); transition: var(--theme-transition); pointer-events: none;
     }
 
     /* ==================== NAVBAR ĐỒNG BỘ INDEX (NÚT KHÔNG QUÁ 2 DÒNG) ==================== */
@@ -287,30 +287,60 @@
     }
     .kp-modal-overlay.open .kp-modal-box { transform: translateY(0) scale(1); }
 
+    #modal-item-editor.kp-modal-overlay {
+      padding: 8px 0;
+      background: rgba(15, 23, 42, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    html.dark #modal-item-editor.kp-modal-overlay {
+      background: rgba(4, 8, 18, 0.36);
+    }
+    #modal-item-editor .kp-modal-box {
+      width: 100vw;
+      max-width: 100vw;
+      max-height: calc(100dvh - 16px);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+    }
+    html.dark #modal-item-editor .kp-modal-box {
+      background: rgba(16, 22, 38, 0.62);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+    }
     @media (min-width: 960px) {
-      #modal-item-editor.kp-modal-overlay {
-        padding: 0;
-      }
-      #modal-item-editor .kp-modal-box {
-        width: 100vw;
-        height: 100dvh;
-        max-width: 100vw;
-        max-height: 100dvh;
-        border-radius: 0;
-      }
-      #item-editor-body.pc-full-grid {
+      #item-editor-body.pc-side-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
         gap: 14px;
-        align-content: start;
+        align-items: start;
       }
-      #item-editor-body.pc-full-grid .editor-span-full {
-        grid-column: 1 / -1;
+      .pc-side-col {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
       }
-      #item-editor-body.pc-full-grid .editor-span-2 {
-        grid-column: span 2;
+      .pc-center-col {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
       }
-      #item-editor-body.pc-full-grid .form-field {
+      .pc-center-col .form-field {
+        margin-bottom: 0;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .pc-center-col .resizable-input-box {
+        flex: 1;
+      }
+      .pc-center-col textarea {
+        min-height: 280px;
+        height: 100%;
+      }
+      #item-editor-body.pc-side-grid .form-field {
         margin-bottom: 0;
       }
     }
@@ -527,6 +557,8 @@
         </div>
       </div>
 
+      <div id="github-pat-status" style="font-size:13px;font-weight:700;margin-bottom:10px;min-height:18px;"></div>
+
       <button class="kp-btn primary" style="width:100%;" onclick="AdminApp.verifyAndPushGitHub()">
         <i data-lucide="upload-cloud" style="width:16px;height:16px;color:#fff;"></i> Đăng Nhập & Đẩy Dữ Liệu Lên Server
       </button>
@@ -563,12 +595,12 @@
 
   <!-- ==================== POPUP THÊM / SỬA NỘI DUNG JSON (NÚT LƯU & HỦY CỐ ĐỊNH) ==================== -->
   <div class="kp-modal-overlay" id="modal-item-editor">
-    <div class="kp-modal-box" style="max-width:720px;">
+    <div class="kp-modal-box" style="max-width:100vw;">
       <div style="padding:16px 20px;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;">
         <strong id="item-editor-title" style="font-size:16.5px;">Chỉnh Sửa Nội Dung</strong>
         <button class="icon-btn" style="width:32px;height:32px;" onclick="AdminApp.closeItemEditorModal()">✕</button>
       </div>
-      <div id="item-editor-body" class="pc-full-grid" style="padding:18px;overflow-y:auto;flex:1;"></div>
+      <div id="item-editor-body" class="pc-side-grid" style="padding:18px;overflow-y:auto;flex:1;"></div>
       <div class="modal-fixed-footer">
         <button class="kp-btn" onclick="AdminApp.closeItemEditorModal()">
           <i data-lucide="x-circle" style="width:16px;height:16px;color:#ff3b30;"></i> Đóng & Lưu Nháp
@@ -700,7 +732,8 @@
         searchQuery: '',
         selectedIds: new Set(),
         editingContext: null, // { secKey, itemId, draftItem }
-        ghCountdownTimer: null
+        ghCountdownTimer: null,
+        patAutoHideTimer: null
       };
 
       function clearGhCountdown() {
@@ -810,8 +843,20 @@
         CookieStore.remove('kp_gh_pat_expire');
       }
 
+      function setPatStatus(msg, color = 'var(--accent)') {
+        const el = document.getElementById('github-pat-status');
+        if (!el) return;
+        el.textContent = msg;
+        el.style.color = color;
+      }
+
       function openReauthModal() {
         closeGithubProgressModal();
+        if (state.patAutoHideTimer) {
+          clearTimeout(state.patAutoHideTimer);
+          state.patAutoHideTimer = null;
+        }
+        setPatStatus('', 'var(--accent)');
         const patInput = document.getElementById('github-pat-input');
         patInput.value = '';
         document.getElementById('modal-push-file-count').textContent = `${state.dirtyFiles.size} file`;
@@ -837,23 +882,43 @@
         if (isGitHubSessionValid()) {
           executeGitHubPush(sanitizeToken(CookieStore.get('kp_gh_pat_token')));
         } else {
+          setPatStatus('', 'var(--accent)');
           openModal('modal-github-pat');
         }
       }
 
-      function verifyAndPushGitHub() {
+      async function verifyAndPushGitHub() {
         const token = sanitizeToken(document.getElementById('github-pat-input').value);
         document.getElementById('github-pat-input').value = token;
         if (!token) {
-          alert('Vui lòng nhập mật khẩu / Personal Access Token của tài khoản kpazz!');
+          setPatStatus('Vui lòng nhập mật khẩu / Personal Access Token!', '#ff3b30');
           return;
         }
-        // Lưu phiên 40 phút qua cookie
-        const ttlMin = state.setup?.github?.sessionMinutes || 40;
-        CookieStore.set('kp_gh_pat_token', token, ttlMin * 60);
-        CookieStore.set('kp_gh_pat_expire', String(Date.now() + ttlMin * 60 * 1000), ttlMin * 60);
-        closeModal('modal-github-pat');
-        executeGitHubPush(token);
+        setPatStatus('Đang kiểm tra PAT...', 'var(--accent)');
+        try {
+          const checkRes = await fetch('https://api.github.com/user', {
+            headers: {
+              Authorization: `token ${token}`,
+              Accept: 'application/vnd.github+json'
+            }
+          });
+          if (!checkRes.ok) {
+            const errJson = await checkRes.json().catch(() => ({}));
+            throw new Error(errJson.message || `HTTP ${checkRes.status}`);
+          }
+          const ttlMin = state.setup?.github?.sessionMinutes || 40;
+          CookieStore.set('kp_gh_pat_token', token, ttlMin * 60);
+          CookieStore.set('kp_gh_pat_expire', String(Date.now() + ttlMin * 60 * 1000), ttlMin * 60);
+          setPatStatus('Thành công', '#10b981');
+          if (state.patAutoHideTimer) clearTimeout(state.patAutoHideTimer);
+          state.patAutoHideTimer = setTimeout(() => {
+            closeModal('modal-github-pat');
+            setPatStatus('', 'var(--accent)');
+          }, 1000);
+        } catch (e) {
+          clearGitHubSession();
+          setPatStatus(`Lỗi: ${e.message || 'Bad credentials'}`, '#ff3b30');
+        }
       }
 
       // Dán (paste) mật khẩu vào ô PAT sẽ tự động đăng nhập ngay
@@ -1599,25 +1664,13 @@
         state.editingContext = { secKey, itemId, draftItem: JSON.parse(JSON.stringify(item)) };
         document.getElementById('item-editor-title').textContent = existing ? `Chỉnh Sửa: ${item.title}` : 'Thêm Nội Dung Mới';
 
-        const body = document.getElementById('item-editor-body');
-        body.innerHTML = `
-          <label class="editor-span-full" style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;margin-bottom:4px;cursor:pointer;">
+        const isAppHtml = `
+          <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;cursor:pointer;">
             <input type="checkbox" id="ed-isApp" ${item.isApp ? 'checked' : ''} style="width:18px;height:18px;" />
             Đây là Ứng Dụng / Game ngoài (Hiển thị nút Tải xuống, Lịch sử cập nhật & Yêu cầu hệ thống)
           </label>
-          ${buildResizableField('Tiêu đề nội dung (Ví dụ: Genshin Impact Mod)', 'ed-title', item.title, 'Nhập tên ứng dụng hoặc bài viết...')}
-          ${buildResizableField('Mô tả ngắn gọn (Ví dụ: Hỗ trợ 60FPS và Việt hóa)', 'ed-description', item.description, 'Nhập mô tả ngắn...')}
-          ${buildResizableField('Link Icon ứng dụng (Ví dụ: https://.../icon.png)', 'ed-icon', item.icon, 'Dán URL ảnh icon...', false)}
-          ${buildResizableField('Link Ảnh Bìa Banner (Ví dụ: https://.../banner.jpg)', 'ed-banner', item.banner, 'Dán URL ảnh banner...', false)}
-          ${buildResizableField('Ngày đăng (YYYY-MM-DD)', 'ed-date', item.date, '2026-12-04', false)}
-          ${buildResizableField('Tác giả (Ví dụ: KPazz Studio)', 'ed-author', item.author, 'KPazz Studio', false)}
-          ${buildResizableField('Thể loại (Ví dụ: Nhập Vai)', 'ed-category', item.category, 'Thể loại...', false)}
-          ${buildResizableField('Loại file (Ví dụ: IPA / APK)', 'ed-fileType', item.fileType, 'IPA', false)}
-          ${buildResizableField('Dung lượng file (Ví dụ: 350 MB)', 'ed-fileSize', item.fileSize, '350 MB', false)}
-          ${buildResizableField('Lượt xem (Ví dụ: 12500)', 'ed-views', String(item.views || 0), '1000', false)}
-          ${buildResizableField('Link Video YouTube (Ví dụ: https://www.youtube.com/watch?v=...)', 'ed-youtube', item.youtubeUrl, 'Dán link YouTube...', false, 'editor-span-2')}
-
-          <!-- Danh sách Screenshots có nút (+ Thêm link) không giới hạn -->
+        `;
+        const screenshotsHtml = `
           <div class="form-field">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
               <label style="margin:0;">Danh sách Link Ảnh Screenshots (Không giới hạn số lượng)</label>
@@ -1632,9 +1685,9 @@
               `).join('')}
             </div>
           </div>
-
-          <!-- Danh sách Link Tải Xuống có nút (+ Thêm link) không giới hạn -->
-          <div class="form-field editor-span-2">
+        `;
+        const downloadLinksHtml = `
+          <div class="form-field">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
               <label style="margin:0;">Danh sách Link Tải Xuống (Không giới hạn số lượng)</label>
               <button type="button" class="kp-btn" style="padding:5px 10px;font-size:12px;" onclick="AdminApp.appendDownloadLinkField()">+ Thêm link</button>
@@ -1649,11 +1702,44 @@
               `).join('')}
             </div>
           </div>
-
-          ${buildResizableField('Lịch sử cập nhật (Mỗi dòng: Phiên bản | Ngày | Ghi chú)', 'ed-updates', (item.updateHistory || []).map(u => `${u.version} | ${u.date} | ${u.note}`).join('\n'), 'v1.0.1 | 2026-12-04 | Sửa lỗi...')}
-          ${buildResizableField('Yêu cầu hệ thống (Ví dụ: iOS 15.0+, RAM 4GB)', 'ed-sysreq', item.systemRequirements, 'Nhập yêu cầu cấu hình...')}
-          ${buildResizableField('Nội dung bài viết chi tiết (Link sẽ tự tô đậm & đổi màu trên web)', 'ed-content', item.content, 'Nhập nội dung đầy đủ...', true, 'editor-span-2')}
         `;
+
+        const leftBlocks = [
+          isAppHtml,
+          buildResizableField('Tiêu đề nội dung (Ví dụ: Genshin Impact Mod)', 'ed-title', item.title, 'Nhập tên ứng dụng hoặc bài viết...'),
+          buildResizableField('Mô tả ngắn gọn (Ví dụ: Hỗ trợ 60FPS và Việt hóa)', 'ed-description', item.description, 'Nhập mô tả ngắn...'),
+          buildResizableField('Link Icon ứng dụng (Ví dụ: https://.../icon.png)', 'ed-icon', item.icon, 'Dán URL ảnh icon...', false),
+          buildResizableField('Link Ảnh Bìa Banner (Ví dụ: https://.../banner.jpg)', 'ed-banner', item.banner, 'Dán URL ảnh banner...', false),
+          buildResizableField('Ngày đăng (YYYY-MM-DD)', 'ed-date', item.date, '2026-12-04', false),
+          buildResizableField('Tác giả (Ví dụ: KPazz Studio)', 'ed-author', item.author, 'KPazz Studio', false)
+        ];
+
+        const rightBlocks = [
+          buildResizableField('Thể loại (Ví dụ: Nhập Vai)', 'ed-category', item.category, 'Thể loại...', false),
+          buildResizableField('Loại file (Ví dụ: IPA / APK)', 'ed-fileType', item.fileType, 'IPA', false),
+          buildResizableField('Dung lượng file (Ví dụ: 350 MB)', 'ed-fileSize', item.fileSize, '350 MB', false),
+          buildResizableField('Lượt xem (Ví dụ: 12500)', 'ed-views', String(item.views || 0), '1000', false),
+          buildResizableField('Link Video YouTube (Ví dụ: https://www.youtube.com/watch?v=...)', 'ed-youtube', item.youtubeUrl, 'Dán link YouTube...', false),
+          screenshotsHtml,
+          downloadLinksHtml,
+          buildResizableField('Lịch sử cập nhật (Mỗi dòng: Phiên bản | Ngày | Ghi chú)', 'ed-updates', (item.updateHistory || []).map(u => `${u.version} | ${u.date} | ${u.note}`).join('\n'), 'v1.0.1 | 2026-12-04 | Sửa lỗi...'),
+          buildResizableField('Yêu cầu hệ thống (Ví dụ: iOS 15.0+, RAM 4GB)', 'ed-sysreq', item.systemRequirements, 'Nhập yêu cầu cấu hình...')
+        ];
+
+        const centerHtml = buildResizableField('Nội dung bài viết chi tiết (Link sẽ tự tô đậm & đổi màu trên web)', 'ed-content', item.content, 'Nhập nội dung đầy đủ...', true);
+
+        const body = document.getElementById('item-editor-body');
+        if (window.innerWidth >= 960) {
+          body.className = 'pc-side-grid';
+          body.innerHTML = `
+            <div class="pc-side-col">${leftBlocks.join('')}</div>
+            <div class="pc-center-col">${centerHtml}</div>
+            <div class="pc-side-col">${rightBlocks.join('')}</div>
+          `;
+        } else {
+          body.className = '';
+          body.innerHTML = [...leftBlocks, centerHtml, ...rightBlocks].join('');
+        }
 
         body.oninput = () => saveEditorDraftToCookie();
         body.onchange = () => saveEditorDraftToCookie();
