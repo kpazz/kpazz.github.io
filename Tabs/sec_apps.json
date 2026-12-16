@@ -1,158 +1,44 @@
 [
   {
-    "id": "app-01",
+    "id": "item-1797436186634",
     "isApp": true,
-    "title": "LumaFusion Pro Studio 4K",
-    "description": "Trình dựng phim chuyên nghiệp đa lớp trên di động, hỗ trợ xuất video 4K ProRes và chỉnh màu LUT.",
-    "icon": "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=200&q=80",
-    "banner": "https://images.unsplash.com/photo-1536240478700-b869070f9279?w=1000&q=80",
-    "date": "2026-12-04",
+    "title": "X",
+    "description": "X App Twitter MOD IPA",
+    "icon": "https://tweakhome.app/wp-content/uploads/2026/12/X-icon.jpg",
+    "banner": "https://tweakhome.app/wp-content/uploads/2026/12/X-icon.jpg",
+    "date": "2026-12-16",
     "author": "KPazz Studio",
-    "category": "Đồ Họa & Video",
+    "category": "Ứng Dụng",
     "fileType": "IPA",
-    "fileSize": "215 MB",
-    "youtubeUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+    "fileSize": "260,70 MB",
+    "youtubeUrl": "",
     "screenshots": [
-      "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=600&q=80",
-      "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=600&q=80",
-      "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&q=80"
+      "https://tweakhome.app/wp-content/uploads/2026/12/X-screenshot-1-scaled.jpg",
+      "https://tweakhome.app/wp-content/uploads/2026/12/X-screenshot-2-scaled.jpg",
+      "https://tweakhome.app/wp-content/uploads/2026/12/X-screenshot-3-scaled.jpg"
     ],
     "downloadLinks": [
-      { "name": "Server Chính (Tốc Độ Cao)", "url": "https://example.com/dl/luma-1" },
-      { "name": "Server Phụ 1", "url": "https://example.com/dl/luma-2" },
-      { "name": "Server Phụ 2", "url": "https://example.com/dl/luma-3" }
+      {
+        "name": "Server Chính",
+        "url": "https://file.tutuipa.com/ipa1/X-tutuipa.com.ipa"
+      }
     ],
     "updateHistory": [
-      { "version": "v4.1.2", "date": "2026-12-04", "note": "Mở khóa gói hiệu ứng chuyển cảnh và kho nhạc bản quyền." },
-      { "version": "v4.1.0", "date": "2026-11-10", "note": "Hỗ trợ xuất trực tiếp ra ổ cứng ngoài." }
+      {
+        "version": "v12.52",
+        "date": "2026-12-16",
+        "note": "Bản cập nhật phản ánh gói phần mềm mới nhất được cung cấp cho danh sách này và có thể bao gồm các điều chỉnh liên quan đến khả năng tương thích, độ ổn định, giao diện hoặc dịch vụ từ nhà phát triển. Hành vi chính xác có thể khác nhau tùy thuộc vào thiết bị và tài khoản. Sau khi cập nhật, hãy kiểm tra các tính năng bạn sử dụng nhiều nhất và sao lưu dữ liệu quan trọng cho đến khi bạn chắc chắn rằng phiên bản mới hoạt động chính xác."
+      }
     ],
-    "systemRequirements": "iOS 16.0 trở lên, khuyến nghị iPad hoặc iPhone chip A14+.",
-    "content": "Công cụ dựng video mạnh mẽ nhất dành cho nhà sáng tạo nội dung. Tải thêm bộ màu LUT miễn phí tại https://kpazz.vn/luts-pack.",
-    "views": 21300,
-    "ratings": { "5": 1850, "4": 210, "3": 25, "2": 5, "1": 3 }
-  },
-  {
-    "id": "app-02",
-    "isApp": true,
-    "title": "Shadowrocket Network Guard",
-    "description": "Quản lý kết nối mạng, định tuyến quy tắc thông minh và bảo vệ quyền riêng tư khi duyệt web.",
-    "icon": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=200&q=80",
-    "banner": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1000&q=80",
-    "date": "2026-12-03",
-    "author": "NetTools",
-    "category": "Tiện Ích Mạng",
-    "fileType": "IPA",
-    "fileSize": "42 MB",
-    "youtubeUrl": "https://www.youtube.com/watch?v=LXb3EKWsInQ",
-    "screenshots": [
-      "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=600&q=80",
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80",
-      "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&q=80"
-    ],
-    "downloadLinks": [
-      { "name": "Link Tải IPA Sạch", "url": "https://example.com/dl/sr-1" },
-      { "name": "Link Dự Phòng", "url": "https://example.com/dl/sr-2" },
-      { "name": "Link Cấu Hình Mẫu", "url": "https://example.com/dl/sr-3" }
-    ],
-    "updateHistory": [
-      { "version": "v2.2.58", "date": "2026-12-03", "note": "Cải thiện độ ổn định DNS over HTTPS." }
-    ],
-    "systemRequirements": "iOS 14.0 trở lên.",
-    "content": "Hỗ trợ đầy đủ các giao thức bảo mật hiện đại và tự động chuyển đổi cấu hình theo Wi-Fi. Xem bộ rule chặn quảng cáo tại https://kpazz.vn/adblock-rules.",
-    "views": 34200,
-    "ratings": { "5": 2900, "4": 180, "3": 30, "2": 8, "1": 5 }
-  },
-  {
-    "id": "app-03",
-    "isApp": true,
-    "title": "ESign Certificate Signer Pro",
-    "description": "Công cụ ký ứng dụng IPA trực tiếp trên thiết bị không cần máy tính, hỗ trợ quản lý nhiều chứng chỉ.",
-    "icon": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=200&q=80",
-    "banner": "https://images.unsplash.com/photo-1557683316-973673baf926?w=1000&q=80",
-    "date": "2026-11-25",
-    "author": "KPazz Studio",
-    "category": "Công Cụ Hệ Thống",
-    "fileType": "IPA",
-    "fileSize": "28 MB",
-    "youtubeUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
-    "screenshots": [
-      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&q=80",
-      "https://images.unsplash.com/photo-1557682250-33bd709cbe85?w=600&q=80",
-      "https://images.unsplash.com/photo-1557682224-5b8590cd9ec5?w=600&q=80"
-    ],
-    "downloadLinks": [
-      { "name": "Cài Trực Tiếp OTA", "url": "https://example.com/dl/esign-1" },
-      { "name": "Tải File IPA", "url": "https://example.com/dl/esign-2" },
-      { "name": "Kho Chứng Chỉ P12", "url": "https://example.com/dl/esign-3" }
-    ],
-    "updateHistory": [
-      { "version": "v5.0.2", "date": "2026-11-25", "note": "Tự động kiểm tra trạng thái thu hồi chứng chỉ." }
-    ],
-    "systemRequirements": "iOS 13.0 đến iOS 19.0.",
-    "content": "Dễ dàng nhập kho ứng dụng JSON, tiêm thư viện dylib và đổi tên ứng dụng trước khi cài đặt.",
-    "views": 28700,
-    "ratings": { "5": 2400, "4": 310, "3": 45, "2": 15, "1": 10 }
-  },
-  {
-    "id": "app-04",
-    "isApp": true,
-    "title": "Lightroom Preset Studio Unlocked",
-    "description": "Trình chỉnh sửa ảnh RAW chuyên sâu với hơn 500 bộ lọc màu điện ảnh và công cụ xóa vật thể AI.",
-    "icon": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=200&q=80",
-    "banner": "https://images.unsplash.com/photo-1452587925148-ce544e77e70d?w=1000&q=80",
-    "date": "2026-09-12",
-    "author": "PhotoLab",
-    "category": "Nhiếp Ảnh",
-    "fileType": "IPA",
-    "fileSize": "165 MB",
-    "youtubeUrl": "https://www.youtube.com/watch?v=tO01J-M3g0U",
-    "screenshots": [
-      "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=600&q=80",
-      "https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?w=600&q=80",
-      "https://images.unsplash.com/photo-1493863641943-9b68992a8d07?w=600&q=80"
-    ],
-    "downloadLinks": [
-      { "name": "Server 1", "url": "https://example.com/dl/lr-1" },
-      { "name": "Server 2", "url": "https://example.com/dl/lr-2" },
-      { "name": "Server 3", "url": "https://example.com/dl/lr-3" }
-    ],
-    "updateHistory": [
-      { "version": "v9.4.0", "date": "2026-09-12", "note": "Mở khóa toàn bộ tính năng Premium và Cloud." }
-    ],
-    "systemRequirements": "iOS 15.0+, RAM 3GB.",
-    "content": "Chỉnh sửa ảnh chuyên nghiệp mọi lúc mọi nơi với các thanh công cụ ánh sáng và màu sắc chi tiết.",
-    "views": 14100,
-    "ratings": { "5": 1100, "4": 150, "3": 20, "2": 5, "1": 2 }
-  },
-  {
-    "id": "app-05",
-    "isApp": true,
-    "title": "Spotify HiFi Lossless Mod",
-    "description": "Nghe nhạc chất lượng cao không quảng cáo, hỗ trợ tải offline và hiển thị lời bài hát thời gian thực.",
-    "icon": "https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=200&q=80",
-    "banner": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=1000&q=80",
-    "date": "2025-11-18",
-    "author": "AudioMod",
-    "category": "Âm Nhạc",
-    "fileType": "IPA",
-    "fileSize": "92 MB",
-    "youtubeUrl": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
-    "screenshots": [
-      "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&q=80",
-      "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=80",
-      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&q=80"
-    ],
-    "downloadLinks": [
-      { "name": "Bản Chuẩn Ổn Định", "url": "https://example.com/dl/sp-1" },
-      { "name": "Bản Tích Hợp Lyrics", "url": "https://example.com/dl/sp-2" },
-      { "name": "Mirror Link", "url": "https://example.com/dl/sp-3" }
-    ],
-    "updateHistory": [
-      { "version": "v8.9.80", "date": "2025-11-18", "note": "Tối ưu chất lượng âm thanh 320kbps." }
-    ],
-    "systemRequirements": "iOS 14.0+.",
-    "content": "Thưởng thức hàng triệu bản nhạc đỉnh cao với giao diện mượt mà.",
-    "views": 41200,
-    "ratings": { "5": 3500, "4": 400, "3": 60, "2": 20, "1": 15 }
+    "systemRequirements": "iOS 15.0 trở lên",
+    "content": "Về X\nX được thiết kế dành cho những người muốn sử dụng các công cụ và dịch vụ chính của nó trên iPhone hoặc iPad. Trải nghiệm có thể khác nhau tùy thuộc vào danh mục ứng dụng, trạng thái tài khoản, khu vực và khả năng của thiết bị, nhưng các màn hình chính được sắp xếp để giúp người dùng dễ dàng thực hiện các thao tác hàng ngày. Người dùng mới nên dành chút thời gian để xem lại menu và tùy chọn, trong khi người dùng cũ có thể tiếp tục với quy trình làm việc quen thuộc. Trang này tập trung vào gói iOS cho phiên bản 12.52 và các chi tiết thực tế cần lưu ý trước khi cài đặt.\n\nCác tính năng chính và ứng dụng hàng ngày\nLý do chính để thử X là sự tiện lợi: các tính năng của nó luôn có sẵn trên thiết bị di động bất cứ khi nào bạn cần. Bạn có thể mở ứng dụng, quản lý các cài đặt quan trọng đối với mình và chuyển đổi giữa các màn hình chính mà không cần máy tính để bàn. Hiệu năng phụ thuộc vào kiểu máy iPhone hoặc iPad, dung lượng bộ nhớ trống, chất lượng mạng và mức độ phức tạp của quy trình làm việc của bạn. Việc cập nhật iOS và đóng các ứng dụng chạy nền không sử dụng có thể giúp duy trì trải nghiệm mượt mà hơn, đặc biệt là trên phần cứng cũ.\n\nGiao diện và Trải nghiệm người dùng\nMột ứng dụng di động hữu ích giúp hiển thị rõ ràng các thao tác quan trọng và sắp xếp các tùy chọn phụ một cách khoa học. X tuân theo cách tiếp cận quen thuộc của iOS với các nút điều khiển dễ đọc, điều hướng trực tiếp và lời nhắc cấp quyền hệ thống khi cần truy cập vào ảnh, thông báo, bộ nhớ hoặc mạng. Chỉ cấp các quyền mà bạn hiểu và thực sự cần. Ngoài ra, bạn cũng nên kiểm tra cài đặt trong ứng dụng sau lần khởi chạy đầu tiên, vì hành vi mặc định có thể không phù hợp với mọi sở thích.\n\nHiệu năng và khả năng tương thích\nBản dựng này yêu cầu hệ thống tối thiểu iOS 15.4 trở lên. Phiên bản iOS mới hơn có thể cải thiện bảo mật và khả năng tương thích, mặc dù hành vi có thể thay đổi sau khi cập nhật hệ điều hành lớn. Trước khi thay thế bản cài đặt đang hoạt động, hãy xem xét liệu dữ liệu cục bộ quan trọng đã được sao lưu chưa. Dung lượng tải xuống là 260,70 MB, nhưng có thể cần thêm dung lượng tạm thời trong quá trình ký và cài đặt tệp IPA.\n\nVấn đề về quyền riêng tư và tài khoản\nKhi X yêu cầu đăng nhập tài khoản hoặc truy cập thông tin cá nhân, hãy xem xét kỹ yêu cầu đó. Sử dụng mật khẩu mạnh và độc đáo, bật xác thực hai yếu tố nếu có và không bao giờ nhập thông tin đăng nhập vào các lời nhắc không quen thuộc. Việc cài đặt IPA không loại bỏ sự cần thiết của các biện pháp bảo mật thông thường. Nếu ứng dụng phụ thuộc vào dịch vụ trực tuyến, các tính năng cũng có thể thay đổi khi nhà phát triển cập nhật máy chủ, điều khoản hoặc khu vực được hỗ trợ.\n\nChuẩn bị thiết bị\nTrước khi cài đặt, hãy xác nhận rằng thiết bị có đủ dung lượng lưu trữ, kết nối internet ổn định và phương thức ký được hỗ trợ. Sao lưu dữ liệu ứng dụng quan trọng bất cứ khi nào có thể. Nếu một phiên bản khác của cùng một ứng dụng được cài đặt, mã định danh gói hoặc chứng chỉ ký của nó có thể xung đột với gói mới. Gỡ bỏ bản sao cũ có thể giải quyết một số xung đột, nhưng điều đó có thể xóa dữ liệu cục bộ, vì vậy không bao giờ nên thực hiện mà không cân nhắc việc sao lưu trước.\n\nQuy trình cài đặt IPA hoạt động như thế nào?\nIPA là tệp lưu trữ ứng dụng iOS. Thông thường, tệp này cần được ký bằng chứng chỉ hợp lệ trước khi iOS có thể cài đặt và khởi chạy. Người dùng có thể sử dụng tiện ích ký ứng dụng trên máy tính, tài khoản nhà phát triển cá nhân hoặc phương pháp tương thích khác. Quy trình cụ thể phụ thuộc vào công cụ bạn chọn. Hãy làm theo hướng dẫn chính thức của công cụ ký ứng dụng, kết nối thiết bị khi được yêu cầu và giữ nguyên tệp IPA cho đến khi quá trình ký hoàn tất.\n\nCác bước cài đặt\nTải xuống tệp X IPA bằng liên kết trên trang này và đợi cho đến khi quá trình tải xuống hoàn tất. Mở công cụ ký ứng dụng của bạn, chọn tệp đã tải xuống và chỉ cung cấp thông tin xác thực hoặc chứng chỉ mà công cụ đáng tin cậy yêu cầu. Cài đặt gói đã ký trên thiết bị, sau đó làm theo bất kỳ hướng dẫn nào của iOS cần thiết để tin tưởng hồ sơ nhà phát triển. Khởi chạy ứng dụng một lần để xác nhận rằng phiên bản 12.52 mở đúng cách trước khi xóa bản tải xuống ban đầu.\n\nKhắc phục các sự cố thường gặp\nNếu quá trình cài đặt thất bại, trước tiên hãy kiểm tra dung lượng lưu trữ trống, chứng chỉ ký và khả năng tương thích của thiết bị. Cảnh báo về tính toàn vẹn thường chỉ ra chứng chỉ đã hết hạn hoặc bị thu hồi. Lỗi ứng dụng trùng lặp có thể cho thấy một phiên bản khác có cùng mã định danh gói đã được cài đặt. Nếu ứng dụng mở và đóng ngay lập tức, hãy khởi động lại thiết bị và ký lại gói. Các tính năng phụ thuộc vào mạng có thể yêu cầu kết nối ổn định hoặc có thể tạm thời không khả dụng từ nhà cung cấp dịch vụ.\n\nMẹo để sử dụng đáng tin cậy\nHãy giữ một bản sao của file X IPA đang hoạt động cho đến khi ứng dụng được kiểm tra xong. Không đổi tên các file nội bộ hoặc chỉnh sửa file lưu trữ sau khi ký. Chứng chỉ ký miễn phí có thể hết hạn, yêu cầu phải ký lại ứng dụng. Kiểm tra trang này để biết các thay đổi về phiên bản và so sánh phiên bản được liệt kê với phiên bản hiển thị bên trong ứng dụng. Tránh cài đặt nhiều bản dựng không rõ nguồn gốc cùng một lúc, vì điều đó sẽ làm cho việc khắc phục sự cố trở nên khó khăn hơn.",
+    "views": 1000,
+    "ratings": {
+      "1": 0,
+      "2": 1,
+      "3": 3,
+      "4": 15,
+      "5": 100
+    }
   }
 ]
