@@ -36,7 +36,7 @@
     "title": "Đánh Giá Giao Diện Liquid Glass Mới Trên Trình Duyệt Safari",
     "description": "Phân tích hiệu ứng kính trong suốt đa tầng, khả năng thích ứng nền ngày đêm và độ mượt 120Hz.",
     "icon": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=200&q=80",
-    "banner": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1000&q=80",
+    "banner": "",
     "date": "2026-12-02",
     "author": "KPazz Design",
     "category": "Công Nghệ & UI",
@@ -98,7 +98,7 @@
     "title": "Top 10 Phím Tắt Siri Tự Động Hóa Hữu Ích Nhất Năm Nay",
     "description": "Tự động bật tiết kiệm pin, nén ảnh dung lượng cao và dịch nhanh văn bản trên màn hình.",
     "icon": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=200&q=80",
-    "banner": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1000&q=80",
+    "banner": "",
     "date": "2026-08-10",
     "author": "Admin KPazz",
     "category": "Phím Tắt",
@@ -107,8 +107,7 @@
     "youtubeUrl": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
     "screenshots": [
       "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=80",
-      "https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600&q=80",
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=80"
+      "https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=600&q=80"
     ],
     "downloadLinks": [],
     "updateHistory": [],
@@ -129,18 +128,14 @@
     "title": "Tìm Hiểu Kiến Trúc Bảo Mật Sandbox Trên Thiết Bị Di Động",
     "description": "Cách hệ điều hành cô lập dữ liệu ứng dụng và bảo vệ thông tin cá nhân của người dùng.",
     "icon": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=200&q=80",
-    "banner": "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1000&q=80",
+    "banner": "",
     "date": "2025-06-20",
     "author": "SecLab",
     "category": "Bảo Mật",
     "fileType": "Phân Tích",
     "fileSize": "Đọc 7 phút",
     "youtubeUrl": "https://www.youtube.com/watch?v=LXb3EKWsInQ",
-    "screenshots": [
-      "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=600&q=80",
-      "https://images.unsplash.com/photo-1510511459019-5dda7724fd87?w=600&q=80",
-      "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&q=80"
-    ],
+    "screenshots": [],
     "downloadLinks": [],
     "updateHistory": [],
     "systemRequirements": "",
