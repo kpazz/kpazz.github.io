@@ -32,7 +32,7 @@
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --nav-ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --nav-dur: 0.75s;
+      --nav-dur: 0.72s;
     }
 
     html.dark {
@@ -66,7 +66,53 @@
       position: fixed; inset: 0; z-index: -1; background: var(--bg-page); transition: var(--theme-transition); pointer-events: none;
     }
 
-    /* ==================== NAVBAR CO GIÃN ĐỒNG BỘ & NỀN BO VỪA KHÍT 4 NÚT KHI THU GỌN ==================== */
+    /* ==================== HIỆU ỨNG TẢI TRANG BAN ĐẦU ==================== */
+    .page-boot-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: var(--glass-backdrop);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.48s ease;
+    }
+    .page-boot-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .boot-loader-card {
+      padding: 22px 26px;
+      border-radius: 26px;
+      background: var(--glass-popup);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      min-width: 240px;
+      text-align: center;
+    }
+    .boot-spinner {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3.5px solid var(--accent-soft);
+      border-top-color: var(--accent);
+      animation: kpSpin 0.8s linear infinite;
+    }
+    @keyframes kpSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ==================== NAVBAR THU GỌN KHI LƯỚT 40% TRANG & CHUYỂN ĐỘNG TỊNH TIẾN RÕ RÀNG ==================== */
     .navbar-wrapper {
       position: fixed; top: 0; left: 0; right: 0; z-index: 900; padding-top: var(--safe-top);
       pointer-events: none;
@@ -75,12 +121,15 @@
       pointer-events: auto;
       height: 66px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
       width: 100%; max-width: 100%; margin: 0; border-radius: 0; overflow: hidden;
+      transform: translate3d(0, 0, 0) scale(1);
+      transform-origin: left top;
       background: var(--glass-bg-strong); backdrop-filter: blur(28px) saturate(190%); -webkit-backdrop-filter: blur(28px) saturate(190%);
       border-bottom: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
-      will-change: width, max-width, height, margin, border-radius, padding, gap;
+      will-change: transform, width, max-width, height, margin, border-radius, padding, gap;
       transition: background var(--nav-dur) var(--nav-ease),
                   border-color var(--nav-dur) var(--nav-ease),
                   box-shadow var(--nav-dur) var(--nav-ease),
+                  transform var(--nav-dur) var(--nav-ease),
                   margin var(--nav-dur) var(--nav-ease),
                   width var(--nav-dur) var(--nav-ease),
                   max-width var(--nav-dur) var(--nav-ease),
@@ -99,6 +148,7 @@
       border-radius: 22px;
       border: 1px solid var(--glass-border);
       gap: 7px;
+      transform: translate3d(0, 0, 0) scale(1);
     }
     .navbar.scrolled-10 .navbar-left-group,
     .navbar.scrolled-10 .navbar-right-group {
@@ -133,25 +183,29 @@
       gap: 5px;
     }
 
-    /* Nền navbar thu gọn sang trái, bo tròn ôm sát đúng 4 nút: Menu + Sáng/Tối + Dashboard + Push */
+    /* Khi lướt đạt 40% chiều cao trang: tịnh tiến gọn về góc trái và bo tròn đều 4 phía */
     .navbar.collapsed-40 {
-      margin: 10px auto 0 12px;
-      width: fit-content;
-      max-width: 194px;
-      height: 54px;
+      display: inline-flex;
+      margin: 10px 0 0 12px;
+      width: auto;
+      max-width: 240px;
+      height: auto;
       border-radius: 20px;
+      border: 1px solid var(--glass-border);
       gap: 8px;
-      padding: 7px 9px;
-      justify-content: flex-start;
+      padding: 7px;
+      justify-content: center;
+      align-items: center;
+      transform: translate3d(2px, 2px, 0) scale(0.98);
     }
     .navbar.collapsed-40.no-push-btn {
-      max-width: 148px;
+      gap: 0;
     }
 
     .navbar-left-group,
     .navbar-right-group {
       display: flex; align-items: center; gap: 9px;
-      transition: gap var(--nav-dur) var(--nav-ease);
+      transition: gap var(--nav-dur) var(--nav-ease), transform var(--nav-dur) var(--nav-ease);
     }
     .navbar-left-group { min-width: 0; flex-shrink: 0; }
     .navbar-right-group { flex-shrink: 0; }
@@ -159,28 +213,31 @@
     .navbar.collapsed-40 .navbar-right-group {
       gap: 8px;
     }
+    .navbar.collapsed-40.no-push-btn .navbar-right-group {
+      gap: 0;
+    }
 
     .brand-box {
       display: flex; align-items: center; justify-content: center; cursor: pointer;
       width: 40px; height: 40px; overflow: hidden; white-space: nowrap; flex-shrink: 0;
-      opacity: 1; transform: scale(1);
+      opacity: 1; transform: translateX(0) scale(1);
       transition: width var(--nav-dur) var(--nav-ease),
-                  opacity calc(var(--nav-dur) * 0.65) var(--nav-ease),
+                  opacity calc(var(--nav-dur) * 0.7) var(--nav-ease),
                   transform var(--nav-dur) var(--nav-ease);
     }
     .hide-on-collapse {
       overflow: hidden; white-space: nowrap; flex-shrink: 0;
-      max-width: 220px; opacity: 1; transform: scale(1);
+      max-width: 220px; opacity: 1; transform: translateX(0) scale(1);
       transition: max-width var(--nav-dur) var(--nav-ease),
                   padding var(--nav-dur) var(--nav-ease),
                   border-width var(--nav-dur) var(--nav-ease),
-                  opacity calc(var(--nav-dur) * 0.65) var(--nav-ease),
+                  opacity calc(var(--nav-dur) * 0.7) var(--nav-ease),
                   transform var(--nav-dur) var(--nav-ease);
     }
     .navbar.collapsed-40 .brand-box {
       width: 0 !important;
       opacity: 0;
-      transform: scale(0.72);
+      transform: translateX(-14px) scale(0.7);
       pointer-events: none;
     }
     .navbar.collapsed-40 .hide-on-collapse {
@@ -189,11 +246,11 @@
       padding-right: 0 !important;
       border-width: 0 !important;
       opacity: 0;
-      transform: scale(0.75);
+      transform: translateX(18px) scale(0.75);
       pointer-events: none;
     }
 
-    /* Lúc thường ẩn hoàn toàn 2 nút Sáng/Tối & Dashboard; chỉ bung ra khi thu gọn */
+    /* Lúc thường ẩn hoàn toàn 2 nút Sáng/Tối & Dashboard; tịnh tiến bung ra khi thu gọn 40% */
     .navbar .icon-btn.show-on-collapse {
       width: 0 !important;
       min-width: 0 !important;
@@ -201,14 +258,14 @@
       margin: 0 !important;
       border-width: 0 !important;
       opacity: 0;
-      transform: scale(0.65);
+      transform: translateX(-12px) scale(0.62);
       overflow: hidden;
       pointer-events: none;
       transition: width var(--nav-dur) var(--nav-ease),
                   height var(--nav-dur) var(--nav-ease),
                   border-width var(--nav-dur) var(--nav-ease),
                   border-radius var(--nav-dur) var(--nav-ease),
-                  opacity calc(var(--nav-dur) * 0.8) var(--nav-ease),
+                  opacity calc(var(--nav-dur) * 0.85) var(--nav-ease),
                   transform var(--nav-dur) var(--nav-ease);
     }
     .navbar.collapsed-40 .icon-btn.show-on-collapse {
@@ -217,7 +274,7 @@
       border-width: 1px !important;
       border-radius: 13px;
       opacity: 1;
-      transform: scale(1);
+      transform: translateX(0) scale(1);
       pointer-events: auto;
     }
 
@@ -241,7 +298,7 @@
                   padding var(--nav-dur) var(--nav-ease),
                   border-radius var(--nav-dur) var(--nav-ease),
                   gap var(--nav-dur) var(--nav-ease),
-                  transform 0.2s ease,
+                  transform var(--nav-dur) var(--nav-ease),
                   background 0.3s ease;
     }
     .navbar.collapsed-40 .icon-btn,
@@ -275,8 +332,7 @@
       .navbar.scrolled-10 .kp-btn { height: 32px; padding: 0 8px; font-size: 11.5px; border-radius: 10px; gap: 4px; }
       .navbar.scrolled-10 .session-pill { height: 32px; padding: 0 7px; font-size: 11px; border-radius: 10px; gap: 4px; }
 
-      .navbar.collapsed-40 { margin: 7px auto 0 9px; max-width: 170px; height: 48px; padding: 6px 8px; gap: 6px; border-radius: 17px; }
-      .navbar.collapsed-40.no-push-btn { max-width: 130px; }
+      .navbar.collapsed-40 { margin: 7px 0 0 9px; padding: 6px; gap: 6px; border-radius: 17px; }
       .navbar.collapsed-40 .navbar-left-group,
       .navbar.collapsed-40 .navbar-right-group { gap: 6px; }
       .brand-box { width: 34px; height: 34px; }
@@ -300,8 +356,7 @@
       .navbar.scrolled-10 .kp-btn { height: 34px; padding: 0 10px; font-size: 12px; border-radius: 11px; gap: 5px; }
       .navbar.scrolled-10 .session-pill { height: 34px; padding: 0 8px; font-size: 11.5px; border-radius: 11px; gap: 4px; }
 
-      .navbar.collapsed-40 { margin: 8px auto 0 10px; max-width: 182px; height: 50px; padding: 6px 8px; gap: 7px; border-radius: 18px; }
-      .navbar.collapsed-40.no-push-btn { max-width: 138px; }
+      .navbar.collapsed-40 { margin: 8px 0 0 10px; padding: 6px; gap: 7px; border-radius: 18px; }
       .navbar.collapsed-40 .navbar-left-group,
       .navbar.collapsed-40 .navbar-right-group { gap: 7px; }
       .brand-box { width: 38px; height: 38px; }
@@ -325,8 +380,7 @@
       .navbar.scrolled-10 .kp-btn { height: 40px; padding: 0 13px; font-size: 13px; border-radius: 13px; }
       .navbar.scrolled-10 .session-pill { height: 40px; padding: 0 11px; font-size: 12.5px; border-radius: 13px; }
 
-      .navbar.collapsed-40 { margin: 10px auto 0 18px; max-width: 218px; height: 58px; padding: 7px 10px; gap: 10px; border-radius: 22px; }
-      .navbar.collapsed-40.no-push-btn { max-width: 166px; }
+      .navbar.collapsed-40 { margin: 10px 0 0 18px; padding: 7px; gap: 10px; border-radius: 22px; }
       .navbar.collapsed-40 .navbar-left-group,
       .navbar.collapsed-40 .navbar-right-group { gap: 10px; }
       .navbar .icon-btn { width: 46px; height: 46px; border-radius: 14px; }
@@ -881,7 +935,7 @@
     .kp-modal-overlay.open .kp-modal-box { transform: translateY(0) scale(1); }
 
     #modal-item-editor.kp-modal-overlay {
-      padding: 8px 0;
+      padding: 12px;
       background: rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
@@ -890,26 +944,27 @@
       background: rgba(6, 10, 22, 0.18);
     }
     #modal-item-editor .kp-modal-box {
-      width: 100vw;
-      max-width: 100vw;
-      max-height: calc(100dvh - 16px);
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(18px) saturate(160%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      width: 100%;
+      max-width: 1120px;
+      max-height: calc(100dvh - 24px);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
     }
     html.dark #modal-item-editor .kp-modal-box {
-      background: rgba(16, 22, 38, 0.4);
-      backdrop-filter: blur(14px) saturate(150%);
-      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      background: rgba(16, 22, 38, 0.82);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
     }
     #modal-item-editor .item-editor-unified-header {
       background: transparent !important;
-      border-bottom: none !important;
+      border-bottom: 1px solid var(--glass-border) !important;
     }
     #modal-item-editor #item-editor-body {
-      padding-bottom: 68px !important;
+      padding-bottom: 76px !important;
     }
+    /* Căn giữa 3 nút ở footer popup và giữ cân đối khi nút cuộn trang xuất hiện bên phải nút Lưu */
     #modal-item-editor .modal-fixed-footer {
       position: absolute;
       left: 0;
@@ -918,18 +973,30 @@
       z-index: 15;
       background: transparent !important;
       border-top: none !important;
+      display: flex;
+      align-items: center;
       justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
+      flex-wrap: nowrap;
+      padding: 12px 14px;
       pointer-events: none;
     }
     #modal-item-editor .modal-fixed-footer > * {
       pointer-events: auto;
     }
     .equal-modal-action-btn {
-      min-width: 148px;
+      min-width: 136px;
       height: 42px;
       justify-content: center;
+    }
+    @media (max-width: 440px) {
+      .equal-modal-action-btn {
+        min-width: 0;
+        flex: 1 1 auto;
+        max-width: 158px;
+        padding: 9px 10px;
+        font-size: 12.5px;
+      }
     }
 
     .popup-header-controls {
@@ -952,6 +1019,25 @@
       pointer-events: auto;
       transform: scale(1);
     }
+    #item-editor-scroll-top-btn {
+      width: 0 !important;
+      min-width: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border-width: 0 !important;
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.3s ease,
+                  visibility 0.3s ease,
+                  transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #item-editor-scroll-top-btn.visible {
+      width: 42px !important;
+      min-width: 42px !important;
+      border-width: 1px !important;
+    }
+
     .page-scroll-top-btn {
       position: fixed;
       right: 16px;
@@ -968,32 +1054,25 @@
     @media (min-width: 960px) {
       #item-editor-body.pc-side-grid {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
         gap: 14px;
         align-items: start;
       }
       .pc-side-col {
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 11px;
       }
       .pc-center-col {
         display: flex;
         flex-direction: column;
-        height: 100%;
       }
       .pc-center-col .form-field {
         margin-bottom: 0;
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-      }
-      .pc-center-col .resizable-input-box {
-        flex: 1;
       }
       .pc-center-col textarea {
-        min-height: 280px;
-        height: 100%;
+        min-height: 220px;
+        max-height: 360px;
       }
       #item-editor-body.pc-side-grid .form-field {
         margin-bottom: 0;
@@ -1010,7 +1089,8 @@
       flex-shrink: 0;
     }
 
-    .form-field { margin-bottom: 13px; }
+    /* Fix bố cục các ô nhập trong popup gọn gàng, không bị kéo dài quá */
+    .form-field { margin-bottom: 12px; width: 100%; }
     .form-field label {
       display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 5px; color: var(--text-sub);
     }
@@ -1018,20 +1098,40 @@
       position: relative;
       display: flex;
       align-items: stretch;
+      width: 100%;
     }
-    .resizable-input-box textarea,
     .resizable-input-box input {
       width: 100%;
-      padding: 10px 34px 10px 12px;
-      border-radius: 14px;
+      height: 42px;
+      min-height: 42px;
+      max-height: 42px;
+      padding: 8px 34px 8px 12px;
+      border-radius: 13px;
+      border: 1px solid var(--glass-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      outline: none;
+      line-height: 1.4;
+      font-family: inherit;
+    }
+    .resizable-input-box textarea {
+      width: 100%;
+      min-height: 68px;
+      max-height: 150px;
+      padding: 9px 34px 9px 12px;
+      border-radius: 13px;
       border: 1px solid var(--glass-border);
       background: var(--input-bg);
       color: var(--text-main);
       outline: none;
       resize: vertical;
-      min-height: 44px;
+      overflow-y: auto;
       line-height: 1.45;
       font-family: inherit;
+    }
+    #ed-content {
+      min-height: 150px;
+      max-height: 290px;
     }
     .btn-clear-x {
       position: absolute; right: 9px; top: 10px; width: 22px; height: 22px; border-radius: 50%;
@@ -1050,6 +1150,48 @@
       align-items: center;
       justify-content: center;
       opacity: 0.75;
+      pointer-events: none;
+    }
+
+    /* ==================== THẺ NHẬP LINK TẢI XUỐNG 2 DÒNG RIÊNG BIỆT TRONG POPUP ==================== */
+    .dl-link-card-2row {
+      padding: 9px 10px;
+      border-radius: 14px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .dl-link-row-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+    .dl-link-row-top input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      padding: 0 11px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      outline: none;
+    }
+    .dl-link-row-bottom {
+      width: 100%;
+    }
+    .dl-link-row-bottom input {
+      width: 100%;
+      height: 40px;
+      padding: 0 11px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      outline: none;
     }
 
     /* ==================== TIẾN TRÌNH ĐẨY GITHUB ==================== */
@@ -1096,6 +1238,15 @@
 </head>
 <body>
   <div class="liquid-bg-canvas"></div>
+
+  <!-- Hiệu ứng tải trang ban đầu -->
+  <div class="page-boot-loader" id="page-boot-loader">
+    <div class="boot-loader-card">
+      <div class="boot-spinner"></div>
+      <div style="font-weight:800;font-size:15px;">Đang tải dữ liệu KPazz Admin...</div>
+      <div style="font-size:12px;color:var(--text-muted);">Đang đồng bộ hệ thống & thư mục</div>
+    </div>
+  </div>
 
   <!-- Navbar Admin -->
   <div class="navbar-wrapper">
@@ -1198,6 +1349,31 @@
     <i data-lucide="arrow-up" style="width:18px;height:18px;color:var(--accent);"></i>
   </button>
 
+  <!-- ==================== POPUP THƯ VIỆN ẢNH & LINK ẢNH (MỞ KHI BẤM XEM THÊM) ==================== -->
+  <div class="kp-modal-overlay" id="modal-recent-images-gallery" onclick="if(event.target===this) AdminApp.closeModal('modal-recent-images-gallery')">
+    <div class="kp-modal-box" style="max-width:920px;">
+      <div style="padding:14px 20px;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
+          <span class="colored-icon-badge" style="width:32px;height:32px;background:rgba(236,72,153,0.16);color:#ec4899;">
+            <i data-lucide="images" style="width:17px;height:17px;"></i>
+          </span>
+          <strong style="font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Thư Viện Ảnh & Link Ảnh</strong>
+        </div>
+        <div class="popup-header-controls">
+          <button type="button" id="gallery-modal-scroll-top-btn" class="icon-btn modal-scroll-top-btn" style="width:34px;height:34px;" title="Cuộn mượt lên đầu" onclick="AdminApp.scrollModalTop('gallery-modal-body')">
+            <i data-lucide="arrow-up" style="width:15px;height:15px;color:var(--accent);"></i>
+          </button>
+          <button type="button" class="icon-btn" style="width:34px;height:34px;" title="Đổi giao diện sáng/tối" onclick="AdminApp.toggleTheme()">
+            <i data-lucide="sun-moon" style="width:15px;height:15px;color:#f59e0b;"></i>
+          </button>
+          <button type="button" class="icon-btn" style="width:34px;height:34px;" onclick="AdminApp.closeModal('modal-recent-images-gallery')">✕</button>
+        </div>
+      </div>
+      <div id="gallery-modal-filter-header" style="padding:12px 18px;border-bottom:1px solid var(--glass-border);background:var(--glass-bg);display:flex;flex-direction:column;gap:8px;"></div>
+      <div id="gallery-modal-body" style="padding:16px 18px;overflow-y:auto;flex:1;"></div>
+    </div>
+  </div>
+
   <!-- ==================== POPUP XÁC NHẬN ĐĂNG XUẤT PHIÊN ==================== -->
   <div class="kp-modal-overlay" id="modal-logout-confirm" onclick="if(event.target===this) AdminApp.closeModal('modal-logout-confirm')">
     <div class="kp-modal-box" style="max-width:400px;padding:22px;">
@@ -1296,7 +1472,7 @@
 
   <!-- ==================== POPUP THÊM / SỬA NỘI DUNG JSON ==================== -->
   <div class="kp-modal-overlay" id="modal-item-editor">
-    <div class="kp-modal-box" style="max-width:100vw;">
+    <div class="kp-modal-box">
       <div class="item-editor-unified-header" style="padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
         <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
           <strong id="item-editor-title" style="font-size:16.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Chỉnh Sửa Nội Dung</strong>
@@ -1320,7 +1496,7 @@
         <button class="kp-btn primary equal-modal-action-btn" onclick="AdminApp.saveEditedItem()">
           <i data-lucide="save" style="width:16px;height:16px;color:#fff;"></i> Lưu Tạm
         </button>
-        <button type="button" id="item-editor-scroll-top-btn" class="icon-btn modal-scroll-top-btn" style="width:42px;height:42px;" title="Cuộn mượt lên đầu" onclick="AdminApp.scrollModalTop('item-editor-body')">
+        <button type="button" id="item-editor-scroll-top-btn" class="icon-btn modal-scroll-top-btn" style="height:42px;" title="Cuộn mượt lên đầu" onclick="AdminApp.scrollModalTop('item-editor-body')">
           <i data-lucide="arrow-up" style="width:16px;height:16px;color:var(--accent);"></i>
         </button>
       </div>
@@ -1329,7 +1505,7 @@
 
   <!-- ==================== POPUP TINH CHỈNH SECTION & SETUP.JSON ==================== -->
   <div class="kp-modal-overlay" id="modal-setup-editor" onclick="if(event.target===this) AdminApp.closeModal('modal-setup-editor')">
-    <div class="kp-modal-box" style="max-width:740px;">
+    <div class="kp-modal-box" style="max-width:640px;">
       <div style="padding:14px 20px;border-bottom:1px solid var(--glass-border);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
         <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
           <strong id="setup-editor-title" style="font-size:16.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Tinh Chỉnh Cấu Hình Hệ Thống</strong>
@@ -1417,7 +1593,7 @@
       <div style="padding:18px;">
         <div class="form-field">
           <label>Chế độ áp dụng cho các link lỗi đã chọn</label>
-          <select id="bulk-link-mode" onchange="AdminApp.onBulkLinkModeChange(this.value)" style="width:100%;height:44px;border-radius:14px;padding:0 10px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--glass-border);">
+          <select id="bulk-link-mode" onchange="AdminApp.onBulkLinkModeChange(this.value)" style="width:100%;height:42px;border-radius:13px;padding:0 10px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--glass-border);">
             <option value="replace_part">Thay thế một phần chuỗi / tên miền trong link (Ví dụ: đổi domain cũ sang mới)</option>
             <option value="replace_all">Thay thế toàn bộ bằng 1 link mới duy nhất</option>
           </select>
@@ -1530,7 +1706,8 @@
         postedDaysScope: 'week',
         recentImagesScope: 'all',
         recentImagesTypeFilter: 'all',
-        recentImagesLimits: { icon: 7, banner: 7, screenshot: 7 },
+        galleryModalScope: 'all',
+        galleryModalTypeFilter: 'all',
         selectedPostedSlotKey: null,
         postedAnalyticsCache: null
       };
@@ -1695,6 +1872,15 @@
         state.repoTreePaths = Array.from(fallbackPaths);
       }
 
+      function hideBootLoaderAndStartCounters() {
+        const loader = document.getElementById('page-boot-loader');
+        if (loader) loader.classList.add('hidden');
+        const overviewZone = document.getElementById('dashboard-overview-zone');
+        if (overviewZone) {
+          animateOvershootCounters(overviewZone);
+        }
+      }
+
       async function boot() {
         initTheme();
         startSessionTicker();
@@ -1753,9 +1939,13 @@
         updateDirtyBadge();
         buildAdminMenus();
         renderCurrentView(true);
-        runAllLinksAudit();
-        checkGitHubSessionOnLoad();
         lucide.createIcons();
+
+        setTimeout(() => {
+          hideBootLoaderAndStartCounters();
+          runAllLinksAudit();
+          checkGitHubSessionOnLoad();
+        }, 380);
       }
 
       /* ==================== HỆ THỐNG TEST LINK TOÀN TRANG + CHỈNH / XÓA HÀNG LOẠT ==================== */
@@ -2593,7 +2783,7 @@
                 <i data-lucide="${cfg.icon || 'folder'}" style="width:16px;height:16px;color:${cfg.iconColor || '#007aff'};"></i>
                 ${cfg.title}
               </span>
-              <span class="overshoot-counter stable-inline-num" data-target="${count}" style="font-size:12px;font-weight:800;color:var(--accent);">0</span>
+              <span class="overshoot-counter stable-inline-num" data-target="${count}" style="font-size:12px;font-weight:800;color:var(--accent);">${count}</span>
             </div>
           `;
           menuBox.appendChild(row);
@@ -2629,6 +2819,10 @@
           if (container) container.classList.remove('sec-view-transition-out');
           renderCurrentView(true);
           lucide.createIcons();
+          if (viewName === 'dashboard') {
+            const overviewZone = document.getElementById('dashboard-overview-zone');
+            if (overviewZone) animateOvershootCounters(overviewZone);
+          }
         };
 
         if (prevView !== 'dashboard' && prevView !== viewName && container) {
@@ -2868,22 +3062,130 @@
 
       function setRecentImagesScope(scopeKey) {
         state.recentImagesScope = scopeKey;
-        state.recentImagesLimits = { icon: 7, banner: 7, screenshot: 7 };
         renderRecentImagesPanel();
         lucide.createIcons();
       }
 
       function setRecentImagesTypeFilter(typeKey) {
         state.recentImagesTypeFilter = typeKey;
-        state.recentImagesLimits = { icon: 7, banner: 7, screenshot: 7 };
         renderRecentImagesPanel();
         lucide.createIcons();
       }
 
-      function loadMoreRecentImages(groupKey) {
-        state.recentImagesLimits[groupKey] = (state.recentImagesLimits[groupKey] || 7) + 7;
-        renderRecentImagesPanel();
+      /* ==================== POPUP XEM THÊM THƯ VIỆN ẢNH & LINK ẢNH ==================== */
+      function openRecentImagesGalleryModal(initialType = 'all') {
+        state.galleryModalScope = state.recentImagesScope || 'all';
+        state.galleryModalTypeFilter = initialType || 'all';
+        renderRecentImagesGalleryModalContent();
+        openModal('modal-recent-images-gallery');
+        const body = document.getElementById('gallery-modal-body');
+        if (body) body.scrollTop = 0;
+        bindModalScrollTopButton('gallery-modal-body', 'gallery-modal-scroll-top-btn');
         lucide.createIcons();
+      }
+
+      function setGalleryModalScope(scopeKey) {
+        state.galleryModalScope = scopeKey;
+        renderRecentImagesGalleryModalContent();
+        lucide.createIcons();
+      }
+
+      function setGalleryModalType(typeKey) {
+        state.galleryModalTypeFilter = typeKey;
+        renderRecentImagesGalleryModalContent();
+        lucide.createIcons();
+      }
+
+      function renderRecentImagesGalleryModalContent() {
+        const headerBox = document.getElementById('gallery-modal-filter-header');
+        const bodyBox = document.getElementById('gallery-modal-body');
+        const cache = state.postedAnalyticsCache;
+        if (!headerBox || !bodyBox || !cache) return;
+
+        const scopes = [
+          { id: 'all', label: `Tất cả (${cache.recentImagesAll.length})` },
+          { id: 'week', label: `Tuần (${cache.recentImagesByScope.week.length})` },
+          { id: 'month', label: `Tháng (${cache.recentImagesByScope.month.length})` },
+          { id: 'year', label: `Năm (${cache.recentImagesByScope.year.length})` }
+        ];
+
+        const baseList = state.galleryModalScope === 'all'
+          ? cache.recentImagesAll
+          : (cache.recentImagesByScope[state.galleryModalScope] || []);
+
+        const iconItems = baseList.filter(x => x.group === 'icon');
+        const bannerItems = baseList.filter(x => x.group === 'banner');
+        const screenshotItems = baseList.filter(x => x.group === 'screenshot');
+
+        const typeFilters = [
+          { id: 'all', label: `Tất cả loại (${baseList.length})` },
+          { id: 'icon', label: `Icon (${iconItems.length})` },
+          { id: 'banner', label: `Banner (${bannerItems.length})` },
+          { id: 'screenshot', label: `Screenshot (${screenshotItems.length})` }
+        ];
+
+        headerBox.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+            <span style="font-size:11.5px;font-weight:800;color:var(--text-muted);margin-right:2px;">Thời gian:</span>
+            ${scopes.map(s => `
+              <button type="button" class="kp-btn ${state.galleryModalScope === s.id ? 'primary' : ''}" style="padding:5px 10px;font-size:11.5px;height:30px;border-radius:9px;" onclick="AdminApp.setGalleryModalScope('${s.id}')">${s.label}</button>
+            `).join('')}
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+            <span style="font-size:11.5px;font-weight:800;color:var(--text-muted);margin-right:2px;">Phân loại:</span>
+            ${typeFilters.map(tf => `
+              <button type="button" class="kp-btn ${state.galleryModalTypeFilter === tf.id ? 'primary' : ''}" style="padding:5px 10px;font-size:11.5px;height:30px;border-radius:9px;" onclick="AdminApp.setGalleryModalType('${tf.id}')">${tf.label}</button>
+            `).join('')}
+          </div>
+        `;
+
+        const groupsToRender = [
+          { key: 'icon', title: 'Nhóm Ảnh Icon', badgeColor: '#007aff', iconName: 'app-window', items: iconItems },
+          { key: 'banner', title: 'Nhóm Ảnh Banner', badgeColor: '#10b981', iconName: 'image', items: bannerItems },
+          { key: 'screenshot', title: 'Nhóm Ảnh Screenshot', badgeColor: '#f59e0b', iconName: 'smartphone', items: screenshotItems }
+        ].filter(g => state.galleryModalTypeFilter === 'all' || state.galleryModalTypeFilter === g.key);
+
+        if (!baseList.length) {
+          bodyBox.innerHTML = `<div style="font-size:13px;color:var(--text-muted);padding:12px 0;text-align:center;">Không có ảnh nào trong khoảng thời gian đã chọn.</div>`;
+          return;
+        }
+
+        bodyBox.innerHTML = groupsToRender.map(grp => `
+          <div class="media-group-block">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+              <div style="display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:800;">
+                <span class="colored-icon-badge" style="width:26px;height:26px;border-radius:8px;background:${grp.badgeColor}20;color:${grp.badgeColor};">
+                  <i data-lucide="${grp.iconName}" style="width:14px;height:14px;"></i>
+                </span>
+                <span>${grp.title}</span>
+                <span style="padding:2px 8px;border-radius:99px;background:${grp.badgeColor}20;color:${grp.badgeColor};font-size:11px;">${grp.items.length} ảnh</span>
+              </div>
+              <span style="font-size:11px;color:var(--text-muted);font-weight:700;">Mới nhất trên cùng</span>
+            </div>
+
+            ${grp.items.length ? `
+              <div class="recent-media-grid">
+                ${grp.items.map(img => `
+                  <div class="recent-media-card">
+                    <a href="${img.url}" target="_blank" rel="noopener noreferrer" style="display:block;text-decoration:none;">
+                      <img src="${img.url}" class="recent-media-thumb ${grp.key === 'icon' ? 'is-icon-thumb' : ''}" alt="${img.itemTitle}" onerror="this.src='CydiaIcon.png'" />
+                    </a>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                      <span style="padding:2px 8px;border-radius:8px;background:${grp.badgeColor}1f;color:${grp.badgeColor};font-size:10.5px;font-weight:800;">${img.kind}</span>
+                      <span style="font-size:11px;color:var(--text-muted);font-weight:700;">${img.dateLabel}</span>
+                    </div>
+                    <div class="line-clamp-1" style="font-size:12.5px;font-weight:800;" title="${img.itemTitle}">
+                      ${img.itemTitle} <span style="color:var(--text-muted);font-weight:600;">(${img.secTitle})</span>
+                    </div>
+                    <a href="${img.url}" target="_blank" rel="noopener noreferrer" class="line-clamp-1" style="font-size:11px;color:var(--accent);font-weight:700;text-decoration:underline;word-break:break-all;" title="${img.url}">
+                      ${img.url}
+                    </a>
+                  </div>
+                `).join('')}
+              </div>
+            ` : `<div style="font-size:12px;color:var(--text-muted);">Không có ảnh trong nhóm ${grp.title} ở mốc này.</div>`}
+          </div>
+        `).join('');
       }
 
       function renderRecentImagesPanel() {
@@ -2913,10 +3215,10 @@
         const screenshotItems = baseList.filter(x => x.group === 'screenshot');
 
         const typeFilters = [
-          { id: 'all', label: `Tất cả nhóm (${baseList.length})`, color: 'var(--accent)' },
-          { id: 'icon', label: `Icon (${iconItems.length})`, color: '#007aff' },
-          { id: 'banner', label: `Banner (${bannerItems.length})`, color: '#10b981' },
-          { id: 'screenshot', label: `Screenshot (${screenshotItems.length})`, color: '#f59e0b' }
+          { id: 'all', label: `Tất cả nhóm (${baseList.length})` },
+          { id: 'icon', label: `Icon (${iconItems.length})` },
+          { id: 'banner', label: `Banner (${bannerItems.length})` },
+          { id: 'screenshot', label: `Screenshot (${screenshotItems.length})` }
         ];
 
         const groupsToRender = [
@@ -2943,8 +3245,7 @@
         container.innerHTML = `
           ${typeFilterHtml}
           ${groupsToRender.map(grp => {
-            const limit = state.recentImagesLimits[grp.key] || 7;
-            const visibleItems = grp.items.slice(0, limit);
+            const visibleItems = grp.items.slice(0, 7);
             const remainCount = Math.max(0, grp.items.length - visibleItems.length);
             return `
               <div class="media-group-block">
@@ -2983,9 +3284,9 @@
 
                 ${remainCount > 0 ? `
                   <div style="margin-top:10px;text-align:center;">
-                    <button type="button" class="kp-btn" style="padding:6px 14px;font-size:12px;height:34px;border-radius:11px;" onclick="AdminApp.loadMoreRecentImages('${grp.key}')">
-                      <i data-lucide="chevron-down" style="width:14px;height:14px;color:var(--accent);"></i>
-                      Xem thêm (${Math.min(7, remainCount)}/${remainCount} ảnh còn lại)
+                    <button type="button" class="kp-btn" style="padding:6px 14px;font-size:12px;height:34px;border-radius:11px;" onclick="AdminApp.openRecentImagesGalleryModal('${grp.key}')">
+                      <i data-lucide="maximize-2" style="width:14px;height:14px;color:var(--accent);"></i>
+                      Xem thêm (${grp.items.length} ảnh)
                     </button>
                   </div>
                 ` : ''}
@@ -3467,62 +3768,65 @@
           <!-- Thẻ kiểm tra file JSON/HTML & Test Link (Ảnh, Video, Download, Link nội dung) -->
           <div id="dashboard-health-and-links-box"></div>
 
-          <!-- Bộ chọn Grid 1-6 cột cho Dashboard -->
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-            <h2 class="dashboard-main-heading">
-              <span class="colored-icon-badge" style="background:rgba(0,122,255,0.25);color:#ffffff;">
-                <i data-lucide="layout-dashboard" style="width:17px;height:17px;"></i>
-              </span>
-              Tổng Quan Hệ Thống
-            </h2>
-            <div style="display:flex;gap:5px;">
-              ${[1,2,3,4,5,6].map(g => `
-                <button class="kp-btn ${state.gridCols === g ? 'primary' : ''}" style="padding:5px 9px;font-size:12px;" onclick="AdminApp.setGridCols(${g})">${state.gridCols === g ? `${g} Grid` : g}</button>
-              `).join('')}
-            </div>
-          </div>
-
-          <!-- 2 Thẻ Tổng Nội Dung Toàn Web & Tổng File Thư Mục Gốc tách biệt với các thẻ đếm Section bên dưới -->
-          <div class="summary-overview-grid">
-            <div class="summary-hero-card scroll-reveal-card ${entranceCls}">
-              <div class="stat-card-header">
-                <span class="colored-icon-badge" style="background:rgba(0,122,255,0.16);color:#007aff;">
-                  <i data-lucide="layers" style="width:16px;height:16px;"></i>
+          <!-- Vùng Tổng Quan Hệ Thống -->
+          <div id="dashboard-overview-zone">
+            <!-- Bộ chọn Grid 1-6 cột cho Dashboard -->
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <h2 class="dashboard-main-heading">
+                <span class="colored-icon-badge" style="background:rgba(0,122,255,0.25);color:#ffffff;">
+                  <i data-lucide="layout-dashboard" style="width:17px;height:17px;"></i>
                 </span>
-                <div style="font-size:13px;color:var(--text-sub);font-weight:800;">Tổng Nội Dung Toàn Web</div>
+                Tổng Quan Hệ Thống
+              </h2>
+              <div style="display:flex;gap:5px;">
+                ${[1,2,3,4,5,6].map(g => `
+                  <button class="kp-btn ${state.gridCols === g ? 'primary' : ''}" style="padding:5px 9px;font-size:12px;" onclick="AdminApp.setGridCols(${g})">${state.gridCols === g ? `${g} Grid` : g}</button>
+                `).join('')}
               </div>
-              <div class="counter-number overshoot-counter" style="color:#007aff;" data-target="${totalItems}">${animateEntrance ? 0 : totalItems}</div>
             </div>
-            <div class="summary-hero-card scroll-reveal-card ${entranceCls}">
-              <div class="stat-card-header">
-                <span class="colored-icon-badge" style="background:rgba(16,185,129,0.16);color:#10b981;">
-                  <i data-lucide="folder-tree" style="width:16px;height:16px;"></i>
-                </span>
-                <div style="font-size:13px;color:var(--text-sub);font-weight:800;">Tổng File Từ Thư Mục Gốc</div>
-              </div>
-              <div class="counter-number overshoot-counter" style="color:#10b981;" data-target="${dirStats.totalFilesInRootAndSub}">${animateEntrance ? 0 : dirStats.totalFilesInRootAndSub}</div>
-            </div>
-          </div>
 
-          <!-- Lưới thẻ đếm nội dung các Section bên dưới -->
-          <div class="admin-cards-grid grid-${state.gridCols} ${shouldPlayIos27Grid ? 'ios27-grid-morph' : ''}" style="margin-bottom:20px;">
-            ${secKeys.map((k, idx) => {
-              const cfg = state.setup.sectionsConfig?.[k] || { title: k, icon: 'folder', iconColor: '#007aff' };
-              const gDelay = shouldPlayIos27Grid ? `animation-delay:${Math.min(idx * 35, 280)}ms;` : '';
-              const iconColor = cfg.iconColor || '#007aff';
-              const secLen = state.sectionsData[k].length;
-              return `
-                <div class="admin-item-card scroll-reveal-card ${entranceCls}" style="cursor:pointer;text-align:center;align-items:center;${gDelay}" onclick="AdminApp.switchView('${k}')">
-                  <div class="stat-card-header">
-                    <span class="colored-icon-badge" style="background:${iconColor}24;color:${iconColor};">
-                      <i data-lucide="${cfg.icon || 'folder'}" style="width:16px;height:16px;"></i>
-                    </span>
-                    <div class="stat-card-title-text" style="font-size:12.5px;color:var(--text-sub);font-weight:700;">${cfg.title}</div>
-                  </div>
-                  <div class="counter-number overshoot-counter" style="color:${iconColor};" data-target="${secLen}">${animateEntrance ? 0 : secLen}</div>
+            <!-- 2 Thẻ Tổng Nội Dung Toàn Web & Tổng File Thư Mục Gốc tách biệt với các thẻ đếm Section bên dưới -->
+            <div class="summary-overview-grid">
+              <div class="summary-hero-card scroll-reveal-card ${entranceCls}">
+                <div class="stat-card-header">
+                  <span class="colored-icon-badge" style="background:rgba(0,122,255,0.16);color:#007aff;">
+                    <i data-lucide="layers" style="width:16px;height:16px;"></i>
+                  </span>
+                  <div style="font-size:13px;color:var(--text-sub);font-weight:800;">Tổng Nội Dung Toàn Web</div>
                 </div>
-              `;
-            }).join('')}
+                <div class="counter-number overshoot-counter" style="color:#007aff;" data-target="${totalItems}">${totalItems}</div>
+              </div>
+              <div class="summary-hero-card scroll-reveal-card ${entranceCls}">
+                <div class="stat-card-header">
+                  <span class="colored-icon-badge" style="background:rgba(16,185,129,0.16);color:#10b981;">
+                    <i data-lucide="folder-tree" style="width:16px;height:16px;"></i>
+                  </span>
+                  <div style="font-size:13px;color:var(--text-sub);font-weight:800;">Tổng File Từ Thư Mục Gốc</div>
+                </div>
+                <div class="counter-number overshoot-counter" style="color:#10b981;" data-target="${dirStats.totalFilesInRootAndSub}">${dirStats.totalFilesInRootAndSub}</div>
+              </div>
+            </div>
+
+            <!-- Lưới thẻ đếm nội dung các Section bên dưới -->
+            <div class="admin-cards-grid grid-${state.gridCols} ${shouldPlayIos27Grid ? 'ios27-grid-morph' : ''}" style="margin-bottom:20px;">
+              ${secKeys.map((k, idx) => {
+                const cfg = state.setup.sectionsConfig?.[k] || { title: k, icon: 'folder', iconColor: '#007aff' };
+                const gDelay = shouldPlayIos27Grid ? `animation-delay:${Math.min(idx * 35, 280)}ms;` : '';
+                const iconColor = cfg.iconColor || '#007aff';
+                const secLen = state.sectionsData[k].length;
+                return `
+                  <div class="admin-item-card scroll-reveal-card ${entranceCls}" style="cursor:pointer;text-align:center;align-items:center;${gDelay}" onclick="AdminApp.switchView('${k}')">
+                    <div class="stat-card-header">
+                      <span class="colored-icon-badge" style="background:${iconColor}24;color:${iconColor};">
+                        <i data-lucide="${cfg.icon || 'folder'}" style="width:16px;height:16px;"></i>
+                      </span>
+                      <div class="stat-card-title-text" style="font-size:12.5px;color:var(--text-sub);font-weight:700;">${cfg.title}</div>
+                    </div>
+                    <div class="counter-number overshoot-counter" style="color:${iconColor};" data-target="${secLen}">${secLen}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
           </div>
 
           <!-- 0. Biểu đồ Tổng Hợp File Thư Mục -->
@@ -3782,7 +4086,7 @@
             </svg>
           </div>
 
-          <!-- 6. Thẻ hiển thị Ảnh & Link Ảnh phân nhóm Icon / Banner / Screenshot (tối đa 7 ảnh/lần + Xem thêm) -->
+          <!-- 6. Thẻ hiển thị Ảnh & Link Ảnh phân nhóm Icon / Banner / Screenshot (tối đa 7 ảnh/lần + Xem thêm mở popup) -->
           <div class="chart-card scroll-reveal-card ${entranceCls}">
             <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
               <div class="chart-title-row">
@@ -4025,6 +4329,10 @@
         state.gridCols = cols;
         state.ios27GridAnimPending = true;
         renderCurrentView(false);
+        if (state.currentView === 'dashboard') {
+          const overviewZone = document.getElementById('dashboard-overview-zone');
+          if (overviewZone) animateOvershootCounters(overviewZone);
+        }
       }
 
       function onSecSearch(val) {
@@ -4052,10 +4360,252 @@
         state.sectionsData[secKey] = state.sectionsData[secKey].filter(x => !state.selectedIds.has(x.id));
         const count = state.selectedIds.size;
         state.selectedIds.clear();
-        persistSectionJson(secKey, `Xóa hàng loạt ${count} nội dung trong ${secKey}`);
+        persistSectionJson(secKey, `Xóa hàng loạt ${count} nội dung ở ${secKey}`);
         renderCurrentView(false);
       }
 
+      /* ==================== THÊM / SỬA CHI TIẾT NỘI DUNG JSON ==================== */
+      function getDraftItemCookieKey(secKey, itemId) {
+        return `kp_item_editor_draft_${secKey}_${itemId || 'new'}`;
+      }
+
+      function readItemEditorFormValues(existingItem = {}) {
+        const screenshots = Array.from(document.querySelectorAll('.ed-ss-input')).map(el => el.value.trim()).filter(Boolean);
+        const downloadLinks = [];
+        document.querySelectorAll('.ed-dl-row').forEach(row => {
+          const name = row.querySelector('.ed-dl-name').value.trim();
+          const url = row.querySelector('.ed-dl-url').value.trim();
+          if (name || url) downloadLinks.push({ name: name || 'Link Tải', url: url || '#' });
+        });
+        return {
+          ...existingItem,
+          id: existingItem.id || `item_${Date.now()}`,
+          title: document.getElementById('ed-title')?.value.trim() || 'Không tiêu đề',
+          author: document.getElementById('ed-author')?.value.trim() || 'KPazz',
+          date: document.getElementById('ed-date')?.value || new Date().toISOString().slice(0, 10),
+          category: document.getElementById('ed-cat')?.value.trim() || 'Chung',
+          icon: document.getElementById('ed-icon')?.value.trim() || '',
+          banner: document.getElementById('ed-banner')?.value.trim() || '',
+          youtubeUrl: document.getElementById('ed-yt')?.value.trim() || '',
+          description: document.getElementById('ed-desc')?.value.trim() || '',
+          content: document.getElementById('ed-content')?.value.trim() || '',
+          screenshots,
+          downloadLinks
+        };
+      }
+
+      function saveItemEditorDraftToCookie() {
+        if (!state.editingContext) return;
+        const { secKey, itemId } = state.editingContext;
+        const currentValues = readItemEditorFormValues({ id: itemId || '' });
+        CookieStore.set(getDraftItemCookieKey(secKey, itemId), JSON.stringify(currentValues), 60 * 60 * 24 * 3);
+      }
+
+      function closeItemEditorModal() {
+        saveItemEditorDraftToCookie();
+        closeModal('modal-item-editor');
+      }
+
+      function openItemEditor(secKey, itemId) {
+        const list = state.sectionsData[secKey] || [];
+        const baseItem = itemId ? list.find(x => x.id === itemId) : {
+          id: `${secKey}_${Date.now()}`,
+          title: '',
+          author: 'KPazz',
+          date: new Date().toISOString().slice(0, 10),
+          category: 'Tiện Ích',
+          icon: '',
+          banner: '',
+          youtubeUrl: '',
+          description: '',
+          content: '',
+          screenshots: [],
+          downloadLinks: [{ name: 'Server Chính', url: '' }]
+        };
+
+        let item = baseItem;
+        const savedDraftRaw = CookieStore.get(getDraftItemCookieKey(secKey, itemId));
+        if (savedDraftRaw) {
+          try {
+            const parsedDraft = JSON.parse(savedDraftRaw);
+            item = { ...baseItem, ...parsedDraft, id: baseItem.id };
+          } catch {}
+        }
+
+        state.editingContext = { secKey, itemId };
+        document.getElementById('item-editor-title').textContent = itemId
+          ? `Chỉnh Sửa: ${item.title}${savedDraftRaw ? ' (Đã khôi phục bản nháp)' : ''}`
+          : `Thêm Nội Dung Mới (${secKey})${savedDraftRaw ? ' (Đã khôi phục bản nháp)' : ''}`;
+
+        const body = document.getElementById('item-editor-body');
+        body.innerHTML = `
+          <div class="pc-side-col">
+            <div class="form-field">
+              <label>Tiêu đề</label>
+              <div class="resizable-input-box">
+                <input type="text" id="ed-title" value="${item.title}" placeholder="Nhập tiêu đề..." oninput="AdminApp.saveItemEditorDraftToCookie()" />
+                <button type="button" class="btn-clear-x" onclick="AdminApp.clearField('ed-title')">✕</button>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Tác giả</label>
+              <div class="resizable-input-box">
+                <input type="text" id="ed-author" value="${item.author}" oninput="AdminApp.saveItemEditorDraftToCookie()" />
+                <button type="button" class="btn-clear-x" onclick="AdminApp.clearField('ed-author')">✕</button>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Ngày đăng (YYYY-MM-DD)</label>
+              <div class="resizable-input-box">
+                <input type="date" id="ed-date" value="${item.date}" onchange="AdminApp.saveItemEditorDraftToCookie()" />
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Thể loại (Category)</label>
+              <div class="resizable-input-box">
+                <input type="text" id="ed-cat" value="${item.category}" oninput="AdminApp.saveItemEditorDraftToCookie()" />
+                <button type="button" class="btn-clear-x" onclick="AdminApp.clearField('ed-cat')">✕</button>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Mô tả ngắn (hiển thị ngoài thẻ)</label>
+              <div class="resizable-input-box">
+                <textarea id="ed-desc" oninput="AdminApp.saveItemEditorDraftToCookie()">${item.description}</textarea>
+                <button type="button" class="btn-clear-x" onclick="AdminApp.clearField('ed-desc')">✕</button>
+                <span class="drag-resize-corner"><i data-lucide="arrow-down-right" style="width:13px;height:13px;"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pc-center-col">
+            <div class="form-field">
+              <label>Nội dung chi tiết bài viết (hỗ trợ xuống dòng và chèn link)</label>
+              <div class="resizable-input-box">
+                <textarea id="ed-content" oninput="AdminApp.saveItemEditorDraftToCookie()">${item.content}</textarea>
+                <button type="button" class="btn-clear-x" onclick="AdminApp.clearField('ed-content')">✕</button>
+                <span class="drag-resize-corner"><i data-lucide="arrow-down-right" style="width:13px;height:13px;"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pc-side-col">
+            <div class="form-field">
+              <label>Link Ảnh Icon</label>
+              <div class="resizable-input-box">
+                <input type="text" id="ed-icon" value="${item.icon}" placeholder="https://..." oninput="AdminApp.saveItemEditorDraftToCookie()" />
+                <button type="button" class="btn-clear-x" onclick="AdminApp.clearField('ed-icon')">✕</button>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Link Ảnh Banner (Tùy chọn)</label>
+              <div class="resizable-input-box">
+                <input type="text" id="ed-banner" value="${item.banner || ''}" placeholder="https://..." oninput="AdminApp.saveItemEditorDraftToCookie()" />
+                <button type="button" class="btn-clear-x" onclick="AdminApp.clearField('ed-banner')">✕</button>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Link Video YouTube (Tùy chọn)</label>
+              <div class="resizable-input-box">
+                <input type="text" id="ed-yt" value="${item.youtubeUrl || ''}" placeholder="https://www.youtube.com/watch?v=..." oninput="AdminApp.saveItemEditorDraftToCookie()" />
+                <button type="button" class="btn-clear-x" onclick="AdminApp.clearField('ed-yt')">✕</button>
+              </div>
+            </div>
+            <div class="form-field">
+              <label>Danh sách Ảnh Demo (Screenshots)</label>
+              <div id="ed-screenshots-list" style="display:flex;flex-direction:column;gap:6px;">
+                ${(item.screenshots || []).map((s, idx) => `
+                  <div class="resizable-input-box">
+                    <input type="text" class="ed-ss-input" id="ed-ss-${idx}" value="${s}" placeholder="https://..." oninput="AdminApp.saveItemEditorDraftToCookie()" />
+                    <button type="button" class="btn-clear-x" onclick="this.parentElement.remove(); AdminApp.saveItemEditorDraftToCookie();">✕</button>
+                  </div>
+                `).join('')}
+              </div>
+              <button type="button" class="kp-btn" style="margin-top:6px;padding:6px 11px;font-size:12px;" onclick="AdminApp.addScreenshotRow()">+ Thêm Ảnh Demo</button>
+            </div>
+
+            <div class="form-field">
+              <label>Danh sách Link Tải Xuống</label>
+              <div id="ed-links-list" style="display:flex;flex-direction:column;gap:8px;">
+                ${(item.downloadLinks || []).map(dl => `
+                  <div class="ed-dl-row dl-link-card-2row">
+                    <div class="dl-link-row-top">
+                      <input type="text" class="ed-dl-name" value="${dl.name}" placeholder="Tên server (VD: Link Tải 1)" oninput="AdminApp.saveItemEditorDraftToCookie()" />
+                      <button type="button" class="kp-btn danger" style="padding:0 11px;height:40px;flex-shrink:0;" onclick="this.closest('.ed-dl-row').remove(); AdminApp.saveItemEditorDraftToCookie();">✕</button>
+                    </div>
+                    <div class="dl-link-row-bottom">
+                      <input type="text" class="ed-dl-url" value="${dl.url}" placeholder="https://..." oninput="AdminApp.saveItemEditorDraftToCookie()" />
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+              <button type="button" class="kp-btn" style="margin-top:6px;padding:6px 11px;font-size:12px;" onclick="AdminApp.addDownloadLinkRow()">+ Thêm Link Tải</button>
+            </div>
+          </div>
+        `;
+        openModal('modal-item-editor');
+        body.scrollTop = 0;
+        bindModalScrollTopButton('item-editor-body', 'item-editor-scroll-top-btn');
+        lucide.createIcons();
+      }
+
+      function addScreenshotRow() {
+        const box = document.getElementById('ed-screenshots-list');
+        const div = document.createElement('div');
+        div.className = 'resizable-input-box';
+        div.innerHTML = `<input type="text" class="ed-ss-input" placeholder="https://..." oninput="AdminApp.saveItemEditorDraftToCookie()" /><button type="button" class="btn-clear-x" onclick="this.parentElement.remove(); AdminApp.saveItemEditorDraftToCookie();">✕</button>`;
+        box.appendChild(div);
+        saveItemEditorDraftToCookie();
+      }
+
+      function addDownloadLinkRow() {
+        const box = document.getElementById('ed-links-list');
+        const div = document.createElement('div');
+        div.className = 'ed-dl-row dl-link-card-2row';
+        div.innerHTML = `
+          <div class="dl-link-row-top">
+            <input type="text" class="ed-dl-name" placeholder="Tên server (VD: Server 2)" oninput="AdminApp.saveItemEditorDraftToCookie()" />
+            <button type="button" class="kp-btn danger" style="padding:0 11px;height:40px;flex-shrink:0;" onclick="this.closest('.ed-dl-row').remove(); AdminApp.saveItemEditorDraftToCookie();">✕</button>
+          </div>
+          <div class="dl-link-row-bottom">
+            <input type="text" class="ed-dl-url" placeholder="https://..." oninput="AdminApp.saveItemEditorDraftToCookie()" />
+          </div>
+        `;
+        box.appendChild(div);
+        saveItemEditorDraftToCookie();
+      }
+
+      function saveEditedItem() {
+        const { secKey, itemId } = state.editingContext;
+        const list = state.sectionsData[secKey];
+        const existingItem = itemId ? (list.find(x => x.id === itemId) || {}) : {};
+        const newObj = readItemEditorFormValues(existingItem);
+        if (!itemId) {
+          newObj._addedAt = new Date().toLocaleString('vi-VN');
+          newObj._addedTimestamp = Date.now();
+        }
+
+        if (itemId) {
+          const idx = list.findIndex(x => x.id === itemId);
+          if (idx > -1) list[idx] = newObj;
+        } else {
+          list.unshift(newObj);
+        }
+
+        CookieStore.remove(getDraftItemCookieKey(secKey, itemId));
+        persistSectionJson(secKey, `${itemId ? 'Chỉnh sửa' : 'Thêm mới'} "${newObj.title}" trong ${secKey}`, !itemId);
+        closeModal('modal-item-editor');
+        renderCurrentView(false);
+        runAllLinksAudit();
+      }
+
+      function persistSectionJson(secKey, logMsg, isNewEntry = false) {
+        CookieStore.set(`kp_draft_${secKey}`, JSON.stringify(state.sectionsData[secKey]));
+        markFileDirty(`Tabs/${secKey}.json`, isNewEntry);
+        addAuditLog(logMsg);
+        buildAdminMenus();
+      }
+
+      /* ==================== CHỈNH SỬA HÀNG LOẠT ==================== */
       function openBulkEditModal() {
         document.getElementById('bulk-count-label').textContent = state.selectedIds.size;
         openModal('modal-bulk-edit');
@@ -4065,417 +4615,119 @@
         const secKey = state.currentView;
         const author = document.getElementById('bulk-author').value.trim();
         const date = document.getElementById('bulk-date').value;
-        const category = document.getElementById('bulk-category').value.trim();
+        const cat = document.getElementById('bulk-category').value.trim();
 
-        state.sectionsData[secKey] = state.sectionsData[secKey].map(it => {
-          if (!state.selectedIds.has(it.id)) return it;
-          return {
-            ...it,
-            author: author || it.author,
-            date: date || it.date,
-            category: category || it.category
-          };
+        state.sectionsData[secKey].forEach(it => {
+          if (state.selectedIds.has(it.id)) {
+            if (author) it.author = author;
+            if (date) it.date = date;
+            if (cat) it.category = cat;
+          }
         });
-        persistSectionJson(secKey, `Chỉnh sửa hàng loạt ${state.selectedIds.size} nội dung trong ${secKey}`);
+        const cnt = state.selectedIds.size;
         state.selectedIds.clear();
+        persistSectionJson(secKey, `Chỉnh sửa hàng loạt ${cnt} mục trong ${secKey}`);
         closeModal('modal-bulk-edit');
         renderCurrentView(false);
       }
 
-      /* ==================== POPUP THÊM / SỬA ĐẦY ĐỦ MỌI TRƯỜNG JSON ==================== */
-      function buildResizableField(label, id, value, placeholder, isTextarea = true, extraClass = '') {
-        return `
-          <div class="form-field ${extraClass}">
-            <label>${label}</label>
-            <div class="resizable-input-box">
-              ${isTextarea
-                ? `<textarea id="${id}" placeholder="${placeholder}" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'">${value || ''}</textarea>`
-                : `<input type="text" id="${id}" value="${(value || '').replace(/"/g, '&quot;')}" placeholder="${placeholder}" />`
-              }
-              <button type="button" class="btn-clear-x" onclick="document.getElementById('${id}').value=''; AdminApp.saveEditorDraftToCookie()">✕</button>
-              ${isTextarea ? `<span class="drag-resize-corner" title="Kéo giãn ô nhập">⤡</span>` : ''}
-            </div>
-          </div>
-        `;
-      }
-
-      function collectEditorFormItem() {
-        if (!state.editingContext) return null;
-        const { draftItem } = state.editingContext;
-        const screenshots = Array.from(document.querySelectorAll('.ed-ss-input')).map(i => i.value.trim()).filter(Boolean);
-        const dlNames = Array.from(document.querySelectorAll('.ed-dl-name'));
-        const dlUrls = Array.from(document.querySelectorAll('.ed-dl-url'));
-        const downloadLinks = dlNames.map((n, idx) => ({
-          name: n.value.trim() || `Server ${idx + 1}`,
-          url: dlUrls[idx]?.value.trim() || '#'
-        })).filter(x => x.url !== '#');
-
-        const updateLines = (document.getElementById('ed-updates')?.value || '').split('\n').map(l => l.trim()).filter(Boolean);
-        const updateHistory = updateLines.map(line => {
-          const [version, date, note] = line.split('|').map(s => (s || '').trim());
-          return { version: version || 'v1.0', date: date || new Date().toISOString().slice(0, 10), note: note || '' };
-        });
-
-        return {
-          ...draftItem,
-          isApp: Boolean(document.getElementById('ed-isApp')?.checked),
-          title: (document.getElementById('ed-title')?.value || '').trim(),
-          description: (document.getElementById('ed-description')?.value || '').trim(),
-          icon: (document.getElementById('ed-icon')?.value || '').trim(),
-          banner: (document.getElementById('ed-banner')?.value || '').trim(),
-          date: (document.getElementById('ed-date')?.value || '').trim(),
-          author: (document.getElementById('ed-author')?.value || '').trim(),
-          category: (document.getElementById('ed-category')?.value || '').trim(),
-          fileType: (document.getElementById('ed-fileType')?.value || '').trim(),
-          fileSize: (document.getElementById('ed-fileSize')?.value || '').trim(),
-          views: Number(document.getElementById('ed-views')?.value || 0),
-          youtubeUrl: (document.getElementById('ed-youtube')?.value || '').trim(),
-          screenshots: screenshots.length ? screenshots : [''],
-          downloadLinks: downloadLinks.length ? downloadLinks : [{ name: 'Server Chính', url: '' }],
-          updateHistory,
-          systemRequirements: (document.getElementById('ed-sysreq')?.value || '').trim(),
-          content: document.getElementById('ed-content')?.value || ''
-        };
-      }
-
-      function saveEditorDraftToCookie() {
-        if (!state.editingContext) return;
-        const currentFormItem = collectEditorFormItem();
-        if (!currentFormItem) return;
-        state.editingContext.draftItem = currentFormItem;
-        CookieStore.set('kp_item_editor_draft', JSON.stringify({
-          secKey: state.editingContext.secKey,
-          itemId: state.editingContext.itemId,
-          draftItem: currentFormItem
-        }));
-      }
-
-      function closeItemEditorModal() {
-        saveEditorDraftToCookie();
-        closeModal('modal-item-editor');
-      }
-
-      function openItemEditor(secKey, itemId) {
-        const list = state.sectionsData[secKey] || [];
-        const existing = itemId ? list.find(x => x.id === itemId) : null;
-        let savedDraft = null;
-        try {
-          const rawDraft = CookieStore.get('kp_item_editor_draft');
-          if (rawDraft) {
-            const parsed = JSON.parse(rawDraft);
-            if (parsed && parsed.secKey === secKey && (parsed.itemId || null) === (itemId || null) && parsed.draftItem) {
-              savedDraft = parsed.draftItem;
-            }
-          }
-        } catch {}
-
-        const baseItem = existing || {
-          id: 'item-' + Date.now(),
-          isApp: true,
-          title: '',
-          description: '',
-          icon: '',
-          banner: '',
-          date: new Date().toISOString().slice(0, 10),
-          author: 'KPazz Studio',
-          category: 'Ứng Dụng',
-          fileType: 'IPA',
-          fileSize: '120 MB',
-          youtubeUrl: '',
-          screenshots: [''],
-          downloadLinks: [{ name: 'Server Chính', url: '' }],
-          updateHistory: [{ version: 'v1.0.0', date: new Date().toISOString().slice(0, 10), note: 'Phát hành lần đầu' }],
-          systemRequirements: 'iOS 15.0 trở lên',
-          content: '',
-          views: 1000,
-          ratings: { "5": 100, "4": 15, "3": 3, "2": 1, "1": 0 }
-        };
-
-        const item = savedDraft ? { ...baseItem, ...savedDraft } : baseItem;
-
-        state.editingContext = { secKey, itemId, draftItem: JSON.parse(JSON.stringify(item)) };
-        document.getElementById('item-editor-title').textContent = existing ? `${item.title || 'Chỉnh Sửa Nội Dung'}` : 'Thêm Nội Dung Mới';
-
-        const isAppHtml = `
-          <label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:13.5px;cursor:pointer;">
-            <input type="checkbox" id="ed-isApp" ${item.isApp ? 'checked' : ''} style="width:18px;height:18px;" />
-            Đây là Ứng Dụng / Game ngoài (Hiển thị nút Tải xuống, Lịch sử cập nhật & Yêu cầu hệ thống)
-          </label>
-        `;
-        const screenshotsHtml = `
-          <div class="form-field">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-              <label style="margin:0;">Danh sách Link Ảnh Screenshots (Không giới hạn số lượng)</label>
-              <button type="button" class="kp-btn" style="padding:5px 10px;font-size:12px;" onclick="AdminApp.appendScreenshotField()">+ Thêm link</button>
-            </div>
-            <div id="ed-screenshots-list" style="display:flex;flex-direction:column;gap:7px;">
-              ${(item.screenshots || ['']).map((s, idx) => `
-                <div class="resizable-input-box">
-                  <input type="text" class="ed-ss-input" value="${s}" placeholder="Link ảnh screenshot #${idx + 1}..." />
-                  <button type="button" class="btn-clear-x" onclick="this.parentElement.remove(); AdminApp.saveEditorDraftToCookie()">✕</button>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-        const downloadLinksHtml = `
-          <div class="form-field">
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-              <label style="margin:0;">Danh sách Link Tải Xuống (Không giới hạn số lượng)</label>
-              <button type="button" class="kp-btn" style="padding:5px 10px;font-size:12px;" onclick="AdminApp.appendDownloadLinkField()">+ Thêm link</button>
-            </div>
-            <div id="ed-dllinks-list" style="display:flex;flex-direction:column;gap:8px;">
-              ${(item.downloadLinks || []).map((lk, idx) => `
-                <div style="display:grid;grid-template-columns:1fr 1.4fr auto;gap:6px;align-items:center;">
-                  <input type="text" class="ed-dl-name" value="${lk.name}" placeholder="Tên server #${idx + 1}" style="height:40px;padding:0 10px;border-radius:12px;border:1px solid var(--glass-border);background:var(--input-bg);color:var(--text-main);" />
-                  <input type="text" class="ed-dl-url" value="${lk.url}" placeholder="https://..." style="height:40px;padding:0 10px;border-radius:12px;border:1px solid var(--glass-border);background:var(--input-bg);color:var(--text-main);" />
-                  <button type="button" class="icon-btn" style="width:32px;height:32px;" onclick="this.parentElement.remove(); AdminApp.saveEditorDraftToCookie()">✕</button>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-
-        const leftBlocks = [
-          isAppHtml,
-          buildResizableField('Tiêu đề nội dung (Ví dụ: Genshin Impact Mod)', 'ed-title', item.title, 'Nhập tên ứng dụng hoặc bài viết...'),
-          buildResizableField('Mô tả ngắn gọn (Ví dụ: Hỗ trợ 60FPS và Việt hóa)', 'ed-description', item.description, 'Nhập mô tả ngắn...'),
-          buildResizableField('Link Icon ứng dụng (Ví dụ: https://.../icon.png)', 'ed-icon', item.icon, 'Dán URL ảnh icon...', false),
-          buildResizableField('Link Ảnh Bìa Banner (Ví dụ: https://.../banner.jpg)', 'ed-banner', item.banner, 'Dán URL ảnh banner...', false),
-          buildResizableField('Ngày đăng (YYYY-MM-DD)', 'ed-date', item.date, '2026-12-04', false),
-          buildResizableField('Tác giả (Ví dụ: KPazz Studio)', 'ed-author', item.author, 'KPazz Studio', false)
-        ];
-
-        const rightBlocks = [
-          buildResizableField('Thể loại (Ví dụ: Nhập Vai)', 'ed-category', item.category, 'Thể loại...', false),
-          buildResizableField('Loại file (Ví dụ: IPA / APK)', 'ed-fileType', item.fileType, 'IPA', false),
-          buildResizableField('Dung lượng file (Ví dụ: 350 MB)', 'ed-fileSize', item.fileSize, '350 MB', false),
-          buildResizableField('Lượt xem (Ví dụ: 12500)', 'ed-views', String(item.views || 0), '1000', false),
-          buildResizableField('Link Video YouTube (Ví dụ: https://www.youtube.com/watch?v=...)', 'ed-youtube', item.youtubeUrl, 'Dán link YouTube...', false),
-          screenshotsHtml,
-          downloadLinksHtml,
-          buildResizableField('Lịch sử cập nhật (Mỗi dòng: Phiên bản | Ngày | Ghi chú)', 'ed-updates', (item.updateHistory || []).map(u => `${u.version} | ${u.date} | ${u.note}`).join('\n'), 'v1.0.1 | 2026-12-04 | Sửa lỗi...'),
-          buildResizableField('Yêu cầu hệ thống (Ví dụ: iOS 15.0+, RAM 4GB)', 'ed-sysreq', item.systemRequirements, 'Nhập yêu cầu cấu hình...')
-        ];
-
-        const centerHtml = buildResizableField('Nội dung bài viết chi tiết (Link sẽ tự tô đậm & đổi màu trên web)', 'ed-content', item.content, 'Nhập nội dung đầy đủ...', true);
-
-        const body = document.getElementById('item-editor-body');
-        if (window.innerWidth >= 960) {
-          body.className = 'pc-side-grid';
-          body.innerHTML = `
-            <div class="pc-side-col">${leftBlocks.join('')}</div>
-            <div class="pc-center-col">${centerHtml}</div>
-            <div class="pc-side-col">${rightBlocks.join('')}</div>
-          `;
-        } else {
-          body.className = '';
-          body.innerHTML = [...leftBlocks, centerHtml, ...rightBlocks].join('');
-        }
-
-        body.oninput = () => {
-          saveEditorDraftToCookie();
-          const tVal = document.getElementById('ed-title')?.value.trim();
-          if (tVal) document.getElementById('item-editor-title').textContent = tVal;
-        };
-        body.onchange = () => saveEditorDraftToCookie();
-
-        openModal('modal-item-editor');
-        body.scrollTop = 0;
-        bindModalScrollTopButton('item-editor-body', 'item-editor-scroll-top-btn');
-        body.querySelectorAll('textarea').forEach(ta => {
-          ta.style.height = 'auto';
-          ta.style.height = Math.max(46, ta.scrollHeight) + 'px';
-        });
-      }
-
-      function appendScreenshotField() {
-        const list = document.getElementById('ed-screenshots-list');
-        const div = document.createElement('div');
-        div.className = 'resizable-input-box';
-        div.innerHTML = `
-          <input type="text" class="ed-ss-input" placeholder="Dán link ảnh screenshot mới..." />
-          <button type="button" class="btn-clear-x" onclick="this.parentElement.remove(); AdminApp.saveEditorDraftToCookie()">✕</button>
-        `;
-        list.appendChild(div);
-        saveEditorDraftToCookie();
-      }
-
-      function appendDownloadLinkField() {
-        const list = document.getElementById('ed-dllinks-list');
-        const row = document.createElement('div');
-        row.style.cssText = 'display:grid;grid-template-columns:1fr 1.4fr auto;gap:6px;align-items:center;';
-        row.innerHTML = `
-          <input type="text" class="ed-dl-name" placeholder="Tên máy chủ mới" style="height:40px;padding:0 10px;border-radius:12px;border:1px solid var(--glass-border);background:var(--input-bg);color:var(--text-main);" />
-          <input type="text" class="ed-dl-url" placeholder="https://..." style="height:40px;padding:0 10px;border-radius:12px;border:1px solid var(--glass-border);background:var(--input-bg);color:var(--text-main);" />
-          <button type="button" class="icon-btn" style="width:32px;height:32px;" onclick="this.parentElement.remove(); AdminApp.saveEditorDraftToCookie()">✕</button>
-        `;
-        list.appendChild(row);
-        saveEditorDraftToCookie();
-      }
-
-      function saveEditedItem() {
-        const { secKey, itemId } = state.editingContext;
-        const formItem = collectEditorFormItem() || {};
-        const screenshots = (formItem.screenshots || []).filter(Boolean);
-        const downloadLinks = (formItem.downloadLinks || []).filter(x => x.url && x.url !== '#');
-        const updateHistory = formItem.updateHistory || [];
-
-        const updated = {
-          ...formItem,
-          title: formItem.title || 'Chưa đặt tiêu đề',
-          screenshots,
-          downloadLinks,
-          updateHistory
-        };
-
-        if (itemId) {
-          updated._addedAt = new Date().toLocaleString('vi-VN');
-          updated._addedTimestamp = Date.now();
-          state.sectionsData[secKey] = state.sectionsData[secKey].map(x => x.id === itemId ? updated : x);
-          persistSectionJson(secKey, `Cập nhật "${updated.title}" trong ${secKey}`);
-        } else {
-          updated._addedAt = new Date().toLocaleString('vi-VN');
-          updated._addedTimestamp = Date.now();
-          state.sectionsData[secKey].unshift(updated);
-          persistSectionJson(secKey, `Thêm mới "${updated.title}" vào ${secKey}`);
-        }
-
-        CookieStore.remove('kp_item_editor_draft');
-        closeModal('modal-item-editor');
-        renderCurrentView(false);
-        runAllLinksAudit();
-      }
-
-      function persistSectionJson(secKey, logMsg) {
-        CookieStore.set(`kp_draft_${secKey}`, JSON.stringify(state.sectionsData[secKey]));
-        markFileDirty(`Tabs/${secKey}.json`);
-        addAuditLog(logMsg);
-        buildAdminMenus();
-      }
-
-      /* ==================== TINH CHỈNH SECTION & SETUP.JSON ==================== */
+      /* ==================== TINH CHỈNH SETUP.JSON & SECTION ==================== */
       function openSectionConfigModal(secKey) {
-        const cfg = state.setup.sectionsConfig?.[secKey] || {};
-        document.getElementById('setup-editor-title').textContent = `Tinh Chỉnh Section: ${cfg.title || secKey}`;
-        const body = document.getElementById('setup-editor-body');
-
-        body.innerHTML = `
-          <input type="hidden" id="cfg-target-sec" value="${secKey}" />
-          ${buildResizableField('Tiêu đề Section (Ví dụ: Game Nổi Bật)', 'cfg-title', cfg.title, 'Nhập tên section...', false)}
-          ${buildResizableField('Icon Lucide (Ví dụ: gamepad-2, smartphone, wrench)', 'cfg-icon', cfg.icon, 'gamepad-2', false)}
-          ${buildResizableField('Màu Icon (Ví dụ: #ff3b30)', 'cfg-iconColor', cfg.iconColor, '#007aff', false)}
-
-          <div class="form-field">
-            <label>Kiểu giao diện Card hiển thị (Card Style)</label>
-            <select id="cfg-cardStyle" style="width:100%;height:44px;border-radius:14px;padding:0 10px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--glass-border);">
-              ${(state.setup.cardStyles || []).map(st => `<option value="${st.id}" ${cfg.cardStyle === st.id ? 'selected' : ''}>${st.name}</option>`).join('')}
-            </select>
-          </div>
-
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            ${buildResizableField('Số cột Mobile (1-3)', 'cfg-mobileCols', String(cfg.mobileCols || 2), '2', false)}
-            ${buildResizableField('Số cột PC (2-6)', 'cfg-pcCols', String(cfg.pcCols || 5), '5', false)}
-          </div>
-
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            ${buildResizableField('Số card hiện đầu tiên (Mobile)', 'cfg-mobileLimit', String(cfg.mobileLimit || 4), '4', false)}
-            ${buildResizableField('Số card hiện đầu tiên (PC)', 'cfg-pcLimit', String(cfg.pcLimit || 5), '5', false)}
-          </div>
-
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-            ${buildResizableField('Số card tải thêm mỗi bấm (Mobile)', 'cfg-mobileStep', String(cfg.mobileStep || 4), '4', false)}
-            ${buildResizableField('Số card tải thêm mỗi bấm (PC)', 'cfg-pcStep', String(cfg.pcStep || 5), '5', false)}
-          </div>
+        const cfg = state.setup.sectionsConfig[secKey];
+        document.getElementById('setup-editor-title').textContent = `Tinh Chỉnh Section: ${cfg.title}`;
+        document.getElementById('setup-editor-body').innerHTML = `
+          <div class="form-field"><label>Tên hiển thị Section</label><div class="resizable-input-box"><input id="sc-title" value="${cfg.title}" /></div></div>
+          <div class="form-field"><label>Tên Icon Lucide</label><div class="resizable-input-box"><input id="sc-icon" value="${cfg.icon}" /></div></div>
+          <div class="form-field"><label>Mã màu Icon (Hex)</label><div class="resizable-input-box"><input type="color" id="sc-color" value="${cfg.iconColor || '#007aff'}" style="height:42px;padding:4px;" /></div></div>
+          <div class="form-field"><label>Hiển thị ở Trang Chủ</label><select id="sc-home" style="width:100%;height:42px;border-radius:12px;padding:0 10px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--glass-border);"><option value="true" ${cfg.showOnHome?'selected':''}>Bật</option><option value="false" ${!cfg.showOnHome?'selected':''}>Tắt</option></select></div>
+          <div class="form-field"><label>Số cột Grid Mobile</label><input type="number" id="sc-mcols" min="1" max="3" value="${cfg.mobileGridCols}" style="width:100%;height:42px;border-radius:12px;padding:0 10px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--glass-border);" /></div>
+          <div class="form-field"><label>Số thẻ hiển thị ban đầu</label><input type="number" id="sc-init" min="1" max="50" value="${cfg.initialShowCount}" style="width:100%;height:42px;border-radius:12px;padding:0 10px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--glass-border);" /></div>
         `;
+        state.editingContext = { mode: 'single_sec', secKey };
         openModal('modal-setup-editor');
-        body.scrollTop = 0;
+        const body = document.getElementById('setup-editor-body');
+        if (body) body.scrollTop = 0;
         bindModalScrollTopButton('setup-editor-body', 'setup-editor-scroll-top-btn');
       }
 
       function openSetupEditorModal() {
-        document.getElementById('setup-editor-title').textContent = 'Cấu Hình Toàn Bộ setup.json';
-        const body = document.getElementById('setup-editor-body');
-        body.innerHTML = `
-          <input type="hidden" id="cfg-target-sec" value="__FULL_SETUP__" />
+        document.getElementById('setup-editor-title').textContent = `Cấu Hình Toàn Cục Tabs/setup.json`;
+        document.getElementById('setup-editor-body').innerHTML = `
           <div class="form-field">
-            <label>Kiểu chuyển cảnh Slide Popup Chi Tiết (6 tùy chọn)</label>
-            <select id="cfg-global-slide" style="width:100%;height:44px;border-radius:14px;padding:0 10px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--glass-border);">
-              ${(state.setup.slideStyles || []).map(s => `<option value="${s.id}" ${state.setup.activeSlideStyle === s.id ? 'selected' : ''}>${s.name}</option>`).join('')}
+            <label>Kiểu giao diện thẻ (cardStyle)</label>
+            <select id="gl-card" style="width:100%;height:42px;border-radius:12px;padding:0 10px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--glass-border);">
+              ${(state.setup.cardStyles || []).map(st => `<option value="${st.id}" ${state.setup.defaultCardStyle===st.id?'selected':''}>${st.name}</option>`).join('')}
             </select>
           </div>
           <div class="form-field">
-            <label>Kiểu hiệu ứng Loading trước khi mở trang</label>
-            <select id="cfg-global-loading" style="width:100%;height:44px;border-radius:14px;padding:0 10px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--glass-border);">
-              ${(state.setup.loadingStyles || []).map(l => `<option value="${l.id}" ${state.setup.activeLoadingStyle === l.id ? 'selected' : ''}>${l.name}</option>`).join('')}
+            <label>Kiểu chuyển slide banner (slideStyle)</label>
+            <select id="gl-slide" style="width:100%;height:42px;border-radius:12px;padding:0 10px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--glass-border);">
+              ${(state.setup.slideStyles || []).map(st => `<option value="${st.id}" ${state.setup.defaultSlideStyle===st.id?'selected':''}>${st.name}</option>`).join('')}
             </select>
           </div>
           <div class="form-field">
-            <label>Thứ tự sắp xếp các Section trong Tabs (Mỗi dòng 1 file .html)</label>
+            <label>Thứ tự Slot Section (Kéo hoặc sửa trực tiếp JSON bên dưới)</label>
             <div class="resizable-input-box">
-              <textarea id="cfg-slotsection-order" style="min-height:150px;">${(state.setup.slotsection || []).join('\n')}</textarea>
+              <textarea id="gl-raw-json" style="min-height:200px;font-family:monospace;font-size:13px !important;">${JSON.stringify(state.setup, null, 2)}</textarea>
             </div>
           </div>
         `;
+        state.editingContext = { mode: 'global_setup' };
         openModal('modal-setup-editor');
-        body.scrollTop = 0;
+        const body = document.getElementById('setup-editor-body');
+        if (body) body.scrollTop = 0;
         bindModalScrollTopButton('setup-editor-body', 'setup-editor-scroll-top-btn');
       }
 
       function openNewSectionModal() {
-        document.getElementById('setup-editor-title').textContent = 'Tạo Section Mới Trong Tabs';
-        const body = document.getElementById('setup-editor-body');
-        body.innerHTML = `
-          <input type="hidden" id="cfg-target-sec" value="__NEW_SEC__" />
-          ${buildResizableField('Mã định danh file Section (Ví dụ: sec_ai_tools)', 'new-sec-key', '', 'sec_ten_section', false)}
-          ${buildResizableField('Tên hiển thị Section (Ví dụ: Công Cụ AI)', 'new-sec-title', '', 'Nhập tên section...', false)}
-          ${buildResizableField('Icon Lucide (Ví dụ: bot, cpu, sparkles)', 'new-sec-icon', 'sparkles', 'sparkles', false)}
-          ${buildResizableField('Màu Icon (Ví dụ: #10b981)', 'new-sec-color', '#10b981', '#10b981', false)}
+        document.getElementById('setup-editor-title').textContent = `Tạo Section Mới Trong Thư Mục Tabs`;
+        document.getElementById('setup-editor-body').innerHTML = `
+          <div class="form-field"><label>Mã file Section (VD: sec_games)</label><div class="resizable-input-box"><input id="ns-key" placeholder="sec_games" /></div></div>
+          <div class="form-field"><label>Tên hiển thị Section</label><div class="resizable-input-box"><input id="ns-title" placeholder="Kho Game Mod" /></div></div>
+          <div class="form-field"><label>Icon Lucide (VD: gamepad-2)</label><div class="resizable-input-box"><input id="ns-icon" value="gamepad-2" /></div></div>
         `;
+        state.editingContext = { mode: 'new_sec' };
         openModal('modal-setup-editor');
-        body.scrollTop = 0;
+        const body = document.getElementById('setup-editor-body');
+        if (body) body.scrollTop = 0;
         bindModalScrollTopButton('setup-editor-body', 'setup-editor-scroll-top-btn');
       }
 
       function saveSetupConfig() {
-        const target = document.getElementById('cfg-target-sec').value;
-        if (target === '__FULL_SETUP__') {
-          state.setup.activeSlideStyle = document.getElementById('cfg-global-slide').value;
-          state.setup.activeLoadingStyle = document.getElementById('cfg-global-loading').value;
-          state.setup.slotsection = document.getElementById('cfg-slotsection-order').value.split('\n').map(s => s.trim()).filter(Boolean);
-          addAuditLog('Cập nhật cấu hình tổng thể Tabs/setup.json');
-        } else if (target === '__NEW_SEC__') {
-          const rawKey = document.getElementById('new-sec-key').value.trim().replace(/[^a-zA-Z0-9_]/g, '');
-          if (!rawKey) return alert('Vui lòng nhập mã section hợp lệ!');
-          const htmlFile = rawKey.endsWith('.html') ? rawKey : `${rawKey}.html`;
-          const key = htmlFile.replace('.html', '');
-          if (!state.setup.slotsection.includes(htmlFile)) state.setup.slotsection.push(htmlFile);
-          state.setup.sectionsConfig[key] = {
-            title: document.getElementById('new-sec-title').value.trim() || key,
-            icon: document.getElementById('new-sec-icon').value.trim() || 'folder',
-            iconColor: document.getElementById('new-sec-color').value.trim() || '#007aff',
-            cardStyle: 'card_app_grid',
-            mobileCols: 2, pcCols: 5, mobileLimit: 4, pcLimit: 5, mobileStep: 4, pcStep: 5
+        const ctx = state.editingContext;
+        if (ctx.mode === 'single_sec') {
+          const cfg = state.setup.sectionsConfig[ctx.secKey];
+          cfg.title = document.getElementById('sc-title').value.trim();
+          cfg.icon = document.getElementById('sc-icon').value.trim();
+          cfg.iconColor = document.getElementById('sc-color').value;
+          cfg.showOnHome = document.getElementById('sc-home').value === 'true';
+          cfg.mobileGridCols = Number(document.getElementById('sc-mcols').value) || 2;
+          cfg.initialShowCount = Number(document.getElementById('sc-init').value) || 4;
+          addAuditLog(`Cập nhật cấu hình section ${ctx.secKey}`);
+        } else if (ctx.mode === 'global_setup') {
+          try {
+            const parsed = JSON.parse(document.getElementById('gl-raw-json').value);
+            parsed.defaultCardStyle = document.getElementById('gl-card').value;
+            parsed.defaultSlideStyle = document.getElementById('gl-slide').value;
+            state.setup = parsed;
+            addAuditLog(`Cập nhật cấu hình toàn cục Tabs/setup.json`);
+          } catch {
+            alert('Lỗi cú pháp JSON trong setup.json!');
+            return;
+          }
+        } else if (ctx.mode === 'new_sec') {
+          const k = document.getElementById('ns-key').value.trim().replace(/[^a-zA-Z0-9_]/g, '');
+          const title = document.getElementById('ns-title').value.trim();
+          const icon = document.getElementById('ns-icon').value.trim() || 'folder';
+          if (!k || !title) return alert('Vui lòng nhập đầy đủ mã và tên section!');
+          state.setup.slotsection.push(`${k}.html`);
+          state.setup.sectionsConfig[k] = {
+            title, icon, iconColor: '#007aff', showOnHome: true, mobileGridCols: 2, pcGridCols: 3, initialShowCount: 4, loadMoreStep: 4, cardStyle: 'glass_modern', slideStyle: 'fade_zoom'
           };
-          state.sectionsData[key] = [];
-          CookieStore.set(`kp_draft_${key}`, '[]');
-          markFileDirty(`Tabs/${key}.json`, true);
-          addAuditLog(`Tạo Section mới: ${key}`);
-        } else {
-          state.setup.sectionsConfig[target] = {
-            ...state.setup.sectionsConfig[target],
-            title: document.getElementById('cfg-title').value.trim(),
-            icon: document.getElementById('cfg-icon').value.trim(),
-            iconColor: document.getElementById('cfg-iconColor').value.trim(),
-            cardStyle: document.getElementById('cfg-cardStyle').value,
-            mobileCols: Number(document.getElementById('cfg-mobileCols').value || 2),
-            pcCols: Number(document.getElementById('cfg-pcCols').value || 5),
-            mobileLimit: Number(document.getElementById('cfg-mobileLimit').value || 4),
-            pcLimit: Number(document.getElementById('cfg-pcLimit').value || 5),
-            mobileStep: Number(document.getElementById('cfg-mobileStep').value || 4),
-            pcStep: Number(document.getElementById('cfg-pcStep').value || 5)
-          };
-          addAuditLog(`Tinh chỉnh cấu hình Section ${target}`);
+          state.sectionsData[k] = [];
+          CookieStore.set(`kp_draft_${k}`, '[]');
+          markFileDirty(`Tabs/${k}.json`, true);
+          addAuditLog(`Tạo mới section ${title} (${k}.json)`);
         }
 
         CookieStore.set('kp_draft_setup', JSON.stringify(state.setup));
@@ -4486,11 +4738,15 @@
         runAllLinksAudit();
       }
 
-      /* ==================== TIỆN ÍCH UI & SCROLL NAVBAR ==================== */
+      /* ==================== TIỆN ÍCH UI ==================== */
+      function clearField(id) {
+        const el = document.getElementById(id);
+        if (el) { el.value = ''; el.focus(); }
+        saveItemEditorDraftToCookie();
+      }
       function openMenu() {
         document.getElementById('admin-side-menu').classList.add('open');
         document.getElementById('admin-menu-backdrop').classList.add('active');
-        animateOvershootCounters(document.getElementById('admin-side-menu'));
       }
       function closeMenu() {
         document.getElementById('admin-side-menu').classList.remove('open');
@@ -4499,49 +4755,45 @@
       function openModal(id) { document.getElementById(id).classList.add('open'); }
       function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-      let lastScrollY = window.scrollY;
+      /* ==================== XỬ LÝ CUỘN TRANG: NAVBAR CHỈ THU GỌN KHI LƯỚT 40% TRANG ==================== */
       window.addEventListener('scroll', () => {
         const y = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = docHeight > 0 ? (y / docHeight) * 100 : 0;
+
         const nav = document.getElementById('admin-navbar');
         const toolbar = document.getElementById('sec-sticky-toolbar');
         const pageTopBtn = document.getElementById('main-page-scroll-top-btn');
 
-        if (y > 10) nav.classList.add('scrolled-10');
-        else nav.classList.remove('scrolled-10');
+        const isCollapsed40 = scrollPercent >= 40;
+        const isScrolled10 = !isCollapsed40 && scrollPercent >= 10;
 
-        if (y > 40 && y > lastScrollY) {
-          nav.classList.add('collapsed-40');
-          if (toolbar) toolbar.classList.add('docked');
-        } else if (y < lastScrollY || y <= 40) {
-          nav.classList.remove('collapsed-40');
-          if (toolbar) toolbar.classList.remove('docked');
+        if (nav) {
+          nav.classList.toggle('collapsed-40', isCollapsed40);
+          nav.classList.toggle('scrolled-10', isScrolled10);
         }
-
-        if (pageTopBtn) {
-          pageTopBtn.classList.toggle('visible', y > 220);
-        }
-
-        lastScrollY = y;
+        if (toolbar) toolbar.classList.toggle('docked', scrollPercent >= 10);
+        if (pageTopBtn) pageTopBtn.classList.toggle('visible', y > 220);
       }, { passive: true });
 
       return {
-        boot, toggleTheme, openMenu, closeMenu, openModal, closeModal,
-        switchView, setGridCols, onSecSearch, toggleSelectItem,
-        deleteSingleItem, bulkDeleteSelected, openBulkEditModal, applyBulkEdit,
-        openItemEditor, closeItemEditorModal, saveEditorDraftToCookie, appendScreenshotField, appendDownloadLinkField, saveEditedItem,
-        openSectionConfigModal, openSetupEditorModal, openNewSectionModal, saveSetupConfig,
-        handleGitHubPushClick, verifyAndPushGitHub, closeGithubProgressModal, openReauthModal,
-        onPatInputChange, clearPatInput, handlePatPrimaryAction,
-        promptLogoutSession, confirmLogoutSession,
-        scrollModalTop, setTimePieFilter, setPostedDaysScope, selectPostedSlot,
-        setRecentImagesScope, setRecentImagesTypeFilter, loadMoreRecentImages,
-        runAllLinksAudit, fixBrokenLink,
-        toggleBrokenLinkSelect, toggleSelectAllBrokenLinks,
-        openBulkLinkEditModal, onBulkLinkModeChange, applyBulkLinkEdit, bulkDeleteBrokenLinks
+        boot, toggleTheme, openMenu, closeMenu, switchView, setGridCols, onSecSearch,
+        toggleSelectItem, deleteSingleItem, bulkDeleteSelected, openItemEditor,
+        addScreenshotRow, addDownloadLinkRow, saveEditedItem, closeItemEditorModal,
+        saveItemEditorDraftToCookie, openBulkEditModal,
+        applyBulkEdit, openSectionConfigModal, openSetupEditorModal, openNewSectionModal,
+        saveSetupConfig, clearField, closeModal, handleGitHubPushClick, verifyAndPushGitHub,
+        closeGithubProgressModal, openReauthModal, onPatInputChange, clearPatInput,
+        handlePatPrimaryAction, promptLogoutSession, confirmLogoutSession, scrollModalTop,
+        setTimePieFilter, setPostedDaysScope, selectPostedSlot, setRecentImagesScope,
+        setRecentImagesTypeFilter, openRecentImagesGalleryModal, setGalleryModalScope,
+        setGalleryModalType, runAllLinksAudit, fixBrokenLink,
+        toggleBrokenLinkSelect, toggleSelectAllBrokenLinks, openBulkLinkEditModal,
+        onBulkLinkModeChange, applyBulkLinkEdit, bulkDeleteBrokenLinks
       };
     })();
 
-    document.addEventListener('DOMContentLoaded', () => AdminApp.boot());
+    document.addEventListener('DOMContentLoaded', AdminApp.boot);
   </script>
 </body>
 </html>
