@@ -18,18 +18,41 @@
       "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=600&q=80"
     ],
     "downloadLinks": [
-      { "name": "Server Tốc Độ Cao 1 (Direct)", "url": "https://example.com/dl/genshin-s1" },
-      { "name": "Server Dự Phòng 2 (Google Drive)", "url": "https://example.com/dl/genshin-s2" },
-      { "name": "Server Quốc Tế 3 (Mirror)", "url": "https://example.com/dl/genshin-s3" }
+      {
+        "name": "Server Tốc Độ Cao 1 (Direct)",
+        "url": "https://example.com/dl/genshin-s1"
+      },
+      {
+        "name": "Server Dự Phòng 2 (Google Drive)",
+        "url": "https://example.com/dl/genshin-s2"
+      },
+      {
+        "name": "Server Quốc Tế 3 (Mirror)",
+        "url": "https://example.com/dl/genshin-s3"
+      }
     ],
     "updateHistory": [
-      { "version": "v5.2.1", "date": "2026-12-04", "note": "Tối ưu nhiệt độ máy và sửa lỗi văng trên iOS 18." },
-      { "version": "v5.2.0", "date": "2026-11-20", "note": "Cập nhật bản đồ mới và bộ hiệu ứng ánh sáng." }
+      {
+        "version": "v5.2.1",
+        "date": "2026-12-04",
+        "note": "Tối ưu nhiệt độ máy và sửa lỗi văng trên iOS 18."
+      },
+      {
+        "version": "v5.2.0",
+        "date": "2026-11-20",
+        "note": "Cập nhật bản đồ mới và bộ hiệu ứng ánh sáng."
+      }
     ],
     "systemRequirements": "iOS 15.0 trở lên hoặc Android 11+, RAM tối thiểu 4GB, dung lượng trống 2GB.",
-    "content": "Phiên bản tinh chỉnh đặc biệt dành cho game thủ yêu thích thế giới mở. Bạn có thể tham khảo thêm tài liệu hướng dẫn cài đặt chi tiết tại https://kpazz.vn/huong-dan-cai-dat để tránh lỗi chứng chỉ.\n\nNgoài ra, bộ shader mới giúp tái tạo mặt nước và hiệu ứng kính phản chiếu chân thực hơn bao giờ hết.",
+    "content": "Phiên bản tinh chỉnh đặc biệt dành cho game thủ yêu thích thế giới mở. Bạn có thể tham khảo thêm tài liệu hướng dẫn cài đặt chi tiết tại  để tránh lỗi chứng chỉ.\n\nNgoài ra, bộ shader mới giúp tái tạo mặt nước và hiệu ứng kính phản chiếu chân thực hơn bao giờ hết.",
     "views": 12450,
-    "ratings": { "5": 820, "4": 140, "3": 35, "2": 12, "1": 8 }
+    "ratings": {
+      "1": 8,
+      "2": 12,
+      "3": 35,
+      "4": 140,
+      "5": 820
+    }
   },
   {
     "id": "game-02",
@@ -37,7 +60,7 @@
     "title": "EA Sports FC Mobile Pro Patch",
     "description": "Cập nhật chuyển nhượng mùa giải mới nhất, bình luận tiếng Việt sống động và đồ họa sân vận động sắc nét.",
     "icon": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=200&q=80",
-    "banner": "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1000&q=80",
+    "banner": "",
     "date": "2026-12-03",
     "author": "VN Patch Team",
     "category": "Thể Thao",
@@ -50,17 +73,36 @@
       "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600&q=80"
     ],
     "downloadLinks": [
-      { "name": "Link Chính IPA", "url": "https://example.com/dl/fc-1" },
-      { "name": "Link Dự Phòng 1", "url": "https://example.com/dl/fc-2" },
-      { "name": "Link Dự Phòng 2", "url": "https://example.com/dl/fc-3" }
+      {
+        "name": "Link Chính IPA",
+        "url": "https://example.com/dl/fc-1"
+      },
+      {
+        "name": "Link Dự Phòng 1",
+        "url": "https://example.com/dl/fc-2"
+      },
+      {
+        "name": "Link Dự Phòng 2",
+        "url": "https://example.com/dl/fc-3"
+      }
     ],
     "updateHistory": [
-      { "version": "v24.4", "date": "2026-12-03", "note": "Cập nhật áo đấu và chỉ số cầu thủ tháng 12." }
+      {
+        "version": "v24.4",
+        "date": "2026-12-03",
+        "note": "Cập nhật áo đấu và chỉ số cầu thủ tháng 12."
+      }
     ],
     "systemRequirements": "iOS 14.0+, Chip A13 Bionic trở lên.",
-    "content": "Trải nghiệm không khí bóng đá đỉnh cao với gói bình luận viên tiếng Việt chuẩn xác. Xem danh sách cầu thủ mới tại https://kpazz.vn/fc-roster.",
+    "content": "Trải nghiệm không khí bóng đá đỉnh cao với gói bình luận viên tiếng Việt chuẩn xác. Xem danh sách cầu thủ mới tại ",
     "views": 9820,
-    "ratings": { "5": 610, "4": 95, "3": 20, "2": 5, "1": 4 }
+    "ratings": {
+      "1": 4,
+      "2": 5,
+      "3": 20,
+      "4": 95,
+      "5": 610
+    }
   },
   {
     "id": "game-03",
@@ -81,17 +123,36 @@
       "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&q=80"
     ],
     "downloadLinks": [
-      { "name": "Tải Bản Full IPA", "url": "https://example.com/dl/mc-1" },
-      { "name": "Tải Gói Shader Rời", "url": "https://example.com/dl/mc-2" },
-      { "name": "Mirror Server", "url": "https://example.com/dl/mc-3" }
+      {
+        "name": "Tải Bản Full IPA",
+        "url": "https://example.com/dl/mc-1"
+      },
+      {
+        "name": "Tải Gói Shader Rời",
+        "url": "https://example.com/dl/mc-2"
+      },
+      {
+        "name": "Mirror Server",
+        "url": "https://example.com/dl/mc-3"
+      }
     ],
     "updateHistory": [
-      { "version": "v1.21.40", "date": "2026-12-02", "note": "Hỗ trợ RenderDragon mới nhất." }
+      {
+        "version": "v1.21.40",
+        "date": "2026-12-02",
+        "note": "Hỗ trợ RenderDragon mới nhất."
+      }
     ],
     "systemRequirements": "iOS 15+, hỗ trợ Metal API.",
-    "content": "Biến thế giới khối vuông trở nên lung linh như phim hoạt hình 3D. Chi tiết cách kích hoạt shader xem tại https://kpazz.vn/mc-shader.",
+    "content": "Biến thế giới khối vuông trở nên lung linh như phim hoạt hình 3D. Chi tiết cách kích hoạt shader xem tại ",
     "views": 15400,
-    "ratings": { "5": 950, "4": 120, "3": 15, "2": 6, "1": 3 }
+    "ratings": {
+      "1": 3,
+      "2": 6,
+      "3": 15,
+      "4": 120,
+      "5": 950
+    }
   },
   {
     "id": "game-04",
@@ -112,17 +173,36 @@
       "https://images.unsplash.com/photo-1553440569-bcc63803a83d?w=600&q=80"
     ],
     "downloadLinks": [
-      { "name": "Direct Link 1", "url": "https://example.com/dl/drift-1" },
-      { "name": "Direct Link 2", "url": "https://example.com/dl/drift-2" },
-      { "name": "Direct Link 3", "url": "https://example.com/dl/drift-3" }
+      {
+        "name": "Direct Link 1",
+        "url": "https://example.com/dl/drift-1"
+      },
+      {
+        "name": "Direct Link 2",
+        "url": "https://example.com/dl/drift-2"
+      },
+      {
+        "name": "Direct Link 3",
+        "url": "https://example.com/dl/drift-3"
+      }
     ],
     "updateHistory": [
-      { "version": "v3.1.0", "date": "2026-11-28", "note": "Thêm 12 siêu xe điện mới." }
+      {
+        "version": "v3.1.0",
+        "date": "2026-11-28",
+        "note": "Thêm 12 siêu xe điện mới."
+      }
     ],
     "systemRequirements": "iOS 15.0+, RAM 4GB.",
-    "content": "Chinh phục những cung đường đêm rực rỡ ánh đèn neon. Bảng xếp hạng thành tích tại https://kpazz.vn/drift-rank.",
+    "content": "Chinh phục những cung đường đêm rực rỡ ánh đèn neon. Bảng xếp hạng thành tích tại ",
     "views": 6320,
-    "ratings": { "5": 410, "4": 80, "3": 19, "2": 4, "1": 2 }
+    "ratings": {
+      "1": 2,
+      "2": 4,
+      "3": 19,
+      "4": 80,
+      "5": 410
+    }
   },
   {
     "id": "game-05",
@@ -143,16 +223,35 @@
       "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600&q=80"
     ],
     "downloadLinks": [
-      { "name": "Tải Từ Server VIP", "url": "https://example.com/dl/mv3-1" },
-      { "name": "Tải Từ Cloud", "url": "https://example.com/dl/mv3-2" },
-      { "name": "Tải Từ Mirror", "url": "https://example.com/dl/mv3-3" }
+      {
+        "name": "Tải Từ Server VIP",
+        "url": "https://example.com/dl/mv3-1"
+      },
+      {
+        "name": "Tải Từ Cloud",
+        "url": "https://example.com/dl/mv3-2"
+      },
+      {
+        "name": "Tải Từ Mirror",
+        "url": "https://example.com/dl/mv3-3"
+      }
     ],
     "updateHistory": [
-      { "version": "v1.0.5", "date": "2026-10-15", "note": "Mở khóa toàn bộ chương mở rộng." }
+      {
+        "version": "v1.0.5",
+        "date": "2026-10-15",
+        "note": "Mở khóa toàn bộ chương mở rộng."
+      }
     ],
     "systemRequirements": "iOS 14.0+, dung lượng trống 800MB.",
     "content": "Hành trình khám phá những công trình hình học bất khả thi đầy mê hoặc.",
     "views": 18900,
-    "ratings": { "5": 1420, "4": 90, "3": 10, "2": 2, "1": 1 }
+    "ratings": {
+      "1": 1,
+      "2": 2,
+      "3": 10,
+      "4": 90,
+      "5": 1420
+    }
   }
 ]
