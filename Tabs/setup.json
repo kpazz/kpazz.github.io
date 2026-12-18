@@ -117,159 +117,829 @@
     }
   },
   "cardStyles": [
-    { "id": 1, "name": "Card 01 - Hero Full Glass Banner", "desc": "Bố cục dọc, ảnh bìa 16:9 tràn viền, phủ lớp kính mờ ở đáy, icon app nổi góc trái, tiêu đề 2 dòng và nhãn thời gian góc phải." },
-    { "id": 2, "name": "Card 02 - App Store Compact Row", "desc": "Bố cục ngang chuẩn App Store: Icon vuông bo góc 22% bên trái, giữa là tiêu đề + mô tả 2 dòng + badge ngày, bên phải là nút Tải." },
-    { "id": 3, "name": "Card 03 - Vertical List Glass Pill", "desc": "Thẻ ngang thanh mảnh tối ưu danh sách dọc 5 hàng, viền kính sáng nhẹ, hiển thị dung lượng và thể loại ngay dưới tiêu đề." },
-    { "id": 4, "name": "Card 04 - Screenshot Portrait Frame", "desc": "Khung dọc tỷ lệ 9:19.5 chuyên dụng cho ảnh chụp màn hình ứng dụng, bo góc 18px, đổ bóng nổi khối." },
-    { "id": 5, "name": "Card 05 - Dual-Tone Split Card", "desc": "Chia đôi trên dưới: 60% trên là ảnh nền sắc nét, 40% dưới là nền kính mờ chứa icon, tiêu đề và thông số file." },
-    { "id": 6, "name": "Card 06 - Floating Badge Spotlight", "desc": "Thẻ vuông bo tròn lớn, nhãn thời gian nổi bật góc trên trái, tiêu đề in đậm đặt trên dải blur đáy." },
-    { "id": 7, "name": "Card 07 - Minimalist Glass Tile", "desc": "Tối giản không ảnh bìa lớn, tập trung vào Icon kích thước lớn ở tâm, tiêu đề căn giữa và nút hành động." },
-    { "id": 8, "name": "Card 08 - Editorial News Card", "desc": "Bố cục tạp chí cho bài viết: Ảnh thumbnail bên phải (100x100), bên trái là nhãn ngày đăng, tiêu đề 2 dòng và tóm tắt." },
-    { "id": 9, "name": "Card 09 - Neon Edge Cyber Glass", "desc": "Nền kính tối/sáng kèm đường viền ánh sáng phản chiếu gradient nhẹ ở cạnh trên và cạnh trái." },
-    { "id": 10, "name": "Card 10 - Magazine Wide Feature", "desc": "Thẻ rộng tỷ lệ 21:9, thích hợp cho banner quảng cáo hoặc nội dung đặc biệt, chữ đặt bên trái ảnh." },
-    { "id": 11, "name": "Card 11 - Layered Stack Card", "desc": "Hiệu ứng thẻ xếp lớp 3D phía sau tạo chiều sâu, nội dung chính nổi bật ở lớp kính trên cùng." },
-    { "id": 12, "name": "Card 12 - Sponsored Promo Banner", "desc": "Bố cục quảng cáo tinh tế: Nền blur lấy tông màu từ banner, góc phải có nhãn tài trợ nhỏ, nút mở nhanh." },
-    { "id": 13, "name": "Card 13 - Soft Frosted Square", "desc": "Thẻ vuông 1:1 cân đối cho cả Mobile và PC, hiệu ứng kính mờ độ đục cao giúp chữ cực kỳ dễ đọc." },
-    { "id": 14, "name": "Card 14 - Top Icon Floating", "desc": "Icon ứng dụng nhô cao lên khỏi mép trên của khung kính, tạo điểm nhấn thị giác độc đáo." },
-    { "id": 15, "name": "Card 15 - Horizontal Pill Strip", "desc": "Dải thẻ bo tròn dạng viên thuốc (border-radius 99px ở hai đầu), phù hợp hiển thị nhanh các công cụ." },
-    { "id": 16, "name": "Card 16 - Glassmorphism Grid 2x2", "desc": "Bố cục lưới nhỏ gọn hiển thị kèm 3 thông số phụ (Dung lượng, Phiên bản, Ngày) dạng thẻ tag." },
-    { "id": 17, "name": "Card 17 - Cinema Poster Vertical", "desc": "Tỷ lệ poster đứng 2:3, hiệu ứng chuyển sắc mượt mà từ trong suốt xuống nền kính ở 1/3 đáy." },
-    { "id": 18, "name": "Card 18 - Clean Borderline Card", "desc": "Nền trong suốt cao, nhấn mạnh bằng đường viền mảnh 1px tinh tế và bố cục phân cột rõ ràng." },
-    { "id": 19, "name": "Card 19 - Micro Compact Row", "desc": "Chiều cao siêu gọn 64px, tối ưu hiển thị mật độ cao trong danh sách đề xuất." },
-    { "id": 20, "name": "Card 20 - Gradient Mesh Glass", "desc": "Nền kính pha trộn ánh sáng đa sắc cực nhẹ phía sau tạo cảm giác hiện đại kiểu iOS 26." },
-    { "id": 21, "name": "Card 21 - Left Accent Bar Card", "desc": "Có thanh chỉ thị màu sắc dày 4px ở cạnh trái đồng bộ với màu icon của section." },
-    { "id": 22, "name": "Card 22 - Elevated Shadow Box", "desc": "Đổ bóng mềm đa tầng dưới đáy thẻ, tạo cảm giác thẻ đang lơ lửng trên mặt kính." },
-    { "id": 23, "name": "Card 23 - Classic 4:3 Media Card", "desc": "Khung ảnh chuẩn 4:3 truyền thống, phần chân thẻ chứa đầy đủ tiêu đề, mô tả 2 dòng và nhãn ngày." },
-    { "id": 24, "name": "Card 24 - Pill Header Card", "desc": "Phần tiêu đề và nhãn ngày nằm trong một viên thuốc kính riêng biệt phía trên ảnh bìa." },
-    { "id": 25, "name": "Card 25 - Asymmetric Split 70/30", "desc": "70% diện tích bên trái dành cho thông tin chi tiết, 30% bên phải là hình ảnh thu nhỏ bo tròn." },
-    { "id": 26, "name": "Card 26 - Deep Blur Overlay", "desc": "Toàn bộ thẻ là một tấm ảnh nền được phủ lớp kính mờ toàn phần, chữ trắng/đen tương phản cao." },
-    { "id": 27, "name": "Card 27 - Tech Spec Card", "desc": "Hiển thị thêm thanh thông số kỹ thuật (Loại file, Dung lượng, Tác giả) ngay mặt ngoài thẻ." },
-    { "id": 28, "name": "Card 28 - Rounded Squircle Pro", "desc": "Bo góc siêu mượt chuẩn Squircle của Apple, cân đối mọi khoảng cách lề 14px." },
-    { "id": 29, "name": "Card 29 - Bottom Action Bar Card", "desc": "Có dải ngăn cách mờ ở đáy thẻ chứa nút Tải xuống trải dài toàn chiều ngang thẻ." },
-    { "id": 30, "name": "Card 30 - Compact Avatar Header", "desc": "Nhấn mạnh tên tác giả và ngày đăng ở đầu thẻ, phù hợp cho bài chia sẻ cộng đồng." },
-    { "id": 31, "name": "Card 31 - Panoramic Strip", "desc": "Thẻ ngang dài, ảnh banner nằm bên trái tỷ lệ 16:10, nội dung nằm bên phải." },
-    { "id": 32, "name": "Card 32 - Translucent Crystal", "desc": "Hiệu ứng pha lê trong suốt cao với ánh sáng phản chiếu chéo góc khi di chuột hoặc chạm." },
-    { "id": 33, "name": "Card 33 - Dual Row Info Tile", "desc": "Chia thông tin thành 2 hàng đối xứng, tối ưu hóa khả năng đọc lướt nhanh trên màn hình nhỏ." },
-    { "id": 34, "name": "Card 34 - Highlight Corner Tag", "desc": "Gắn ruy-băng thời gian (Hôm nay, Hôm qua...) chéo góc trên bên phải của thẻ." },
-    { "id": 35, "name": "Card 35 - Framed Inner Image", "desc": "Ảnh bìa nằm lọt lòng bên trong thẻ kính với khoảng cách lề đều 10px xung quanh." },
-    { "id": 36, "name": "Card 36 - Ultra Wide Hero", "desc": "Bố cục Hero màn hình rộng, căn giữa toàn bộ thông tin trên nền ảnh mờ nghệ thuật." },
-    { "id": 37, "name": "Card 37 - Glass Capsule", "desc": "Bo tròn lớn 28px, tạo cảm giác mềm mại, thân thiện với thao tác vuốt cảm ứng." },
-    { "id": 38, "name": "Card 38 - Minimal Text Focus", "desc": "Ẩn bớt các chi tiết phụ, chỉ giữ lại Icon, Tiêu đề 2 dòng và Nhãn thời gian." },
-    { "id": 39, "name": "Card 39 - Split Vertical Column", "desc": "Cột trái chứa Icon và Nhãn ngày, cột phải chứa Tiêu đề, Mô tả và Nút tải." },
-    { "id": 40, "name": "Card 40 - Frosted Dock Style", "desc": "Lấy cảm hứng từ thanh Dock macOS với độ mờ sâu và viền sáng tinh tế." },
-    { "id": 41, "name": "Card 41 - Interactive Hover Lift", "desc": "Hiệu ứng nâng nhẹ thẻ lên 4px kèm tăng độ sáng viền kính khi tương tác." },
-    { "id": 42, "name": "Card 42 - Compact News Ticker", "desc": "Dạng thẻ tin nhanh, hiển thị tiêu đề 2 dòng sắc nét kèm biểu tượng thể loại." },
-    { "id": 43, "name": "Card 43 - Full Bleed Gradient", "desc": "Ảnh tràn toàn bộ thẻ, dải màu chuyển sắc mượt ở đáy giúp chữ luôn nổi bật." },
-    { "id": 44, "name": "Card 44 - Double Border Glass", "desc": "Hai lớp viền kính lồng nhau tạo khung tranh sang trọng cho nội dung." },
-    { "id": 45, "name": "Card 45 - Badge Matrix Card", "desc": "Hiển thị dạng ma trận thông tin gọn gàng với các viên thuốc tag thể loại và dung lượng." },
-    { "id": 46, "name": "Card 46 - Side-by-Side Equal", "desc": "Chia đều 50% ảnh bên trái và 50% thông tin bên phải trên nền kính." },
-    { "id": 47, "name": "Card 47 - Soft Aura Glass", "desc": "Tỏa ánh sáng dịu nhẹ xung quanh thẻ dựa trên màu chủ đạo của section." },
-    { "id": 48, "name": "Card 48 - Editorial Quote Box", "desc": "Bố cục nhấn mạnh đoạn trích dẫn mô tả 2 dòng với dấu ngoặc trang trí mờ." },
-    { "id": 49, "name": "Card 49 - Compact App Grid", "desc": "Tối ưu cho lưới nhiều cột trên PC, icon lớn phía trên, thông tin gọn phía dưới." },
-    { "id": 50, "name": "Card 50 - Liquid Morph Card", "desc": "Đường bo góc hữu cơ mềm mại kết hợp hiệu ứng kính lỏng chuyển động mượt mà." }
+    {
+      "id": 1,
+      "name": "Card 01 - Hero Full Glass Banner",
+      "desc": "Bố cục dọc, ảnh bìa 16:9 tràn viền, phủ lớp kính mờ ở đáy, icon app nổi góc trái, tiêu đề 2 dòng và nhãn thời gian góc phải."
+    },
+    {
+      "id": 2,
+      "name": "Card 02 - App Store Compact Row",
+      "desc": "Bố cục ngang chuẩn App Store: Icon vuông bo góc 22% bên trái, giữa là tiêu đề + mô tả 2 dòng + badge ngày, bên phải là nút Tải."
+    },
+    {
+      "id": 3,
+      "name": "Card 03 - Vertical List Glass Pill",
+      "desc": "Thẻ ngang thanh mảnh tối ưu danh sách dọc 5 hàng, viền kính sáng nhẹ, hiển thị dung lượng và thể loại ngay dưới tiêu đề."
+    },
+    {
+      "id": 4,
+      "name": "Card 04 - Screenshot Portrait Frame",
+      "desc": "Khung dọc tỷ lệ 9:19.5 chuyên dụng cho ảnh chụp màn hình ứng dụng, bo góc 18px, đổ bóng nổi khối."
+    },
+    {
+      "id": 5,
+      "name": "Card 05 - Dual-Tone Split Card",
+      "desc": "Chia đôi trên dưới: 60% trên là ảnh nền sắc nét, 40% dưới là nền kính mờ chứa icon, tiêu đề và thông số file."
+    },
+    {
+      "id": 6,
+      "name": "Card 06 - Floating Badge Spotlight",
+      "desc": "Thẻ vuông bo tròn lớn, nhãn thời gian nổi bật góc trên trái, tiêu đề in đậm đặt trên dải blur đáy."
+    },
+    {
+      "id": 7,
+      "name": "Card 07 - Minimalist Glass Tile",
+      "desc": "Tối giản không ảnh bìa lớn, tập trung vào Icon kích thước lớn ở tâm, tiêu đề căn giữa và nút hành động."
+    },
+    {
+      "id": 8,
+      "name": "Card 08 - Editorial News Card",
+      "desc": "Bố cục tạp chí cho bài viết: Ảnh thumbnail bên phải (100x100), bên trái là nhãn ngày đăng, tiêu đề 2 dòng và tóm tắt."
+    },
+    {
+      "id": 9,
+      "name": "Card 09 - Neon Edge Cyber Glass",
+      "desc": "Nền kính tối/sáng kèm đường viền ánh sáng phản chiếu gradient nhẹ ở cạnh trên và cạnh trái."
+    },
+    {
+      "id": 10,
+      "name": "Card 10 - Magazine Wide Feature",
+      "desc": "Thẻ rộng tỷ lệ 21:9, thích hợp cho banner quảng cáo hoặc nội dung đặc biệt, chữ đặt bên trái ảnh."
+    },
+    {
+      "id": 11,
+      "name": "Card 11 - Layered Stack Card",
+      "desc": "Hiệu ứng thẻ xếp lớp 3D phía sau tạo chiều sâu, nội dung chính nổi bật ở lớp kính trên cùng."
+    },
+    {
+      "id": 12,
+      "name": "Card 12 - Sponsored Promo Banner",
+      "desc": "Bố cục quảng cáo tinh tế: Nền blur lấy tông màu từ banner, góc phải có nhãn tài trợ nhỏ, nút mở nhanh."
+    },
+    {
+      "id": 13,
+      "name": "Card 13 - Soft Frosted Square",
+      "desc": "Thẻ vuông 1:1 cân đối cho cả Mobile và PC, hiệu ứng kính mờ độ đục cao giúp chữ cực kỳ dễ đọc."
+    },
+    {
+      "id": 14,
+      "name": "Card 14 - Top Icon Floating",
+      "desc": "Icon ứng dụng nhô cao lên khỏi mép trên của khung kính, tạo điểm nhấn thị giác độc đáo."
+    },
+    {
+      "id": 15,
+      "name": "Card 15 - Horizontal Pill Strip",
+      "desc": "Dải thẻ bo tròn dạng viên thuốc (border-radius 99px ở hai đầu), phù hợp hiển thị nhanh các công cụ."
+    },
+    {
+      "id": 16,
+      "name": "Card 16 - Glassmorphism Grid 2x2",
+      "desc": "Bố cục lưới nhỏ gọn hiển thị kèm 3 thông số phụ (Dung lượng, Phiên bản, Ngày) dạng thẻ tag."
+    },
+    {
+      "id": 17,
+      "name": "Card 17 - Cinema Poster Vertical",
+      "desc": "Tỷ lệ poster đứng 2:3, hiệu ứng chuyển sắc mượt mà từ trong suốt xuống nền kính ở 1/3 đáy."
+    },
+    {
+      "id": 18,
+      "name": "Card 18 - Clean Borderline Card",
+      "desc": "Nền trong suốt cao, nhấn mạnh bằng đường viền mảnh 1px tinh tế và bố cục phân cột rõ ràng."
+    },
+    {
+      "id": 19,
+      "name": "Card 19 - Micro Compact Row",
+      "desc": "Chiều cao siêu gọn 64px, tối ưu hiển thị mật độ cao trong danh sách đề xuất."
+    },
+    {
+      "id": 20,
+      "name": "Card 20 - Gradient Mesh Glass",
+      "desc": "Nền kính pha trộn ánh sáng đa sắc cực nhẹ phía sau tạo cảm giác hiện đại kiểu iOS 26."
+    },
+    {
+      "id": 21,
+      "name": "Card 21 - Left Accent Bar Card",
+      "desc": "Có thanh chỉ thị màu sắc dày 4px ở cạnh trái đồng bộ với màu icon của section."
+    },
+    {
+      "id": 22,
+      "name": "Card 22 - Elevated Shadow Box",
+      "desc": "Đổ bóng mềm đa tầng dưới đáy thẻ, tạo cảm giác thẻ đang lơ lửng trên mặt kính."
+    },
+    {
+      "id": 23,
+      "name": "Card 23 - Classic 4:3 Media Card",
+      "desc": "Khung ảnh chuẩn 4:3 truyền thống, phần chân thẻ chứa đầy đủ tiêu đề, mô tả 2 dòng và nhãn ngày."
+    },
+    {
+      "id": 24,
+      "name": "Card 24 - Pill Header Card",
+      "desc": "Phần tiêu đề và nhãn ngày nằm trong một viên thuốc kính riêng biệt phía trên ảnh bìa."
+    },
+    {
+      "id": 25,
+      "name": "Card 25 - Asymmetric Split 70/30",
+      "desc": "70% diện tích bên trái dành cho thông tin chi tiết, 30% bên phải là hình ảnh thu nhỏ bo tròn."
+    },
+    {
+      "id": 26,
+      "name": "Card 26 - Deep Blur Overlay",
+      "desc": "Toàn bộ thẻ là một tấm ảnh nền được phủ lớp kính mờ toàn phần, chữ trắng/đen tương phản cao."
+    },
+    {
+      "id": 27,
+      "name": "Card 27 - Tech Spec Card",
+      "desc": "Hiển thị thêm thanh thông số kỹ thuật (Loại file, Dung lượng, Tác giả) ngay mặt ngoài thẻ."
+    },
+    {
+      "id": 28,
+      "name": "Card 28 - Rounded Squircle Pro",
+      "desc": "Bo góc siêu mượt chuẩn Squircle của Apple, cân đối mọi khoảng cách lề 14px."
+    },
+    {
+      "id": 29,
+      "name": "Card 29 - Bottom Action Bar Card",
+      "desc": "Có dải ngăn cách mờ ở đáy thẻ chứa nút Tải xuống trải dài toàn chiều ngang thẻ."
+    },
+    {
+      "id": 30,
+      "name": "Card 30 - Compact Avatar Header",
+      "desc": "Nhấn mạnh tên tác giả và ngày đăng ở đầu thẻ, phù hợp cho bài chia sẻ cộng đồng."
+    },
+    {
+      "id": 31,
+      "name": "Card 31 - Panoramic Strip",
+      "desc": "Thẻ ngang dài, ảnh banner nằm bên trái tỷ lệ 16:10, nội dung nằm bên phải."
+    },
+    {
+      "id": 32,
+      "name": "Card 32 - Translucent Crystal",
+      "desc": "Hiệu ứng pha lê trong suốt cao với ánh sáng phản chiếu chéo góc khi di chuột hoặc chạm."
+    },
+    {
+      "id": 33,
+      "name": "Card 33 - Dual Row Info Tile",
+      "desc": "Chia thông tin thành 2 hàng đối xứng, tối ưu hóa khả năng đọc lướt nhanh trên màn hình nhỏ."
+    },
+    {
+      "id": 34,
+      "name": "Card 34 - Highlight Corner Tag",
+      "desc": "Gắn ruy-băng thời gian (Hôm nay, Hôm qua...) chéo góc trên bên phải của thẻ."
+    },
+    {
+      "id": 35,
+      "name": "Card 35 - Framed Inner Image",
+      "desc": "Ảnh bìa nằm lọt lòng bên trong thẻ kính với khoảng cách lề đều 10px xung quanh."
+    },
+    {
+      "id": 36,
+      "name": "Card 36 - Ultra Wide Hero",
+      "desc": "Bố cục Hero màn hình rộng, căn giữa toàn bộ thông tin trên nền ảnh mờ nghệ thuật."
+    },
+    {
+      "id": 37,
+      "name": "Card 37 - Glass Capsule",
+      "desc": "Bo tròn lớn 28px, tạo cảm giác mềm mại, thân thiện với thao tác vuốt cảm ứng."
+    },
+    {
+      "id": 38,
+      "name": "Card 38 - Minimal Text Focus",
+      "desc": "Ẩn bớt các chi tiết phụ, chỉ giữ lại Icon, Tiêu đề 2 dòng và Nhãn thời gian."
+    },
+    {
+      "id": 39,
+      "name": "Card 39 - Split Vertical Column",
+      "desc": "Cột trái chứa Icon và Nhãn ngày, cột phải chứa Tiêu đề, Mô tả và Nút tải."
+    },
+    {
+      "id": 40,
+      "name": "Card 40 - Frosted Dock Style",
+      "desc": "Lấy cảm hứng từ thanh Dock macOS với độ mờ sâu và viền sáng tinh tế."
+    },
+    {
+      "id": 41,
+      "name": "Card 41 - Interactive Hover Lift",
+      "desc": "Hiệu ứng nâng nhẹ thẻ lên 4px kèm tăng độ sáng viền kính khi tương tác."
+    },
+    {
+      "id": 42,
+      "name": "Card 42 - Compact News Ticker",
+      "desc": "Dạng thẻ tin nhanh, hiển thị tiêu đề 2 dòng sắc nét kèm biểu tượng thể loại."
+    },
+    {
+      "id": 43,
+      "name": "Card 43 - Full Bleed Gradient",
+      "desc": "Ảnh tràn toàn bộ thẻ, dải màu chuyển sắc mượt ở đáy giúp chữ luôn nổi bật."
+    },
+    {
+      "id": 44,
+      "name": "Card 44 - Double Border Glass",
+      "desc": "Hai lớp viền kính lồng nhau tạo khung tranh sang trọng cho nội dung."
+    },
+    {
+      "id": 45,
+      "name": "Card 45 - Badge Matrix Card",
+      "desc": "Hiển thị dạng ma trận thông tin gọn gàng với các viên thuốc tag thể loại và dung lượng."
+    },
+    {
+      "id": 46,
+      "name": "Card 46 - Side-by-Side Equal",
+      "desc": "Chia đều 50% ảnh bên trái và 50% thông tin bên phải trên nền kính."
+    },
+    {
+      "id": 47,
+      "name": "Card 47 - Soft Aura Glass",
+      "desc": "Tỏa ánh sáng dịu nhẹ xung quanh thẻ dựa trên màu chủ đạo của section."
+    },
+    {
+      "id": 48,
+      "name": "Card 48 - Editorial Quote Box",
+      "desc": "Bố cục nhấn mạnh đoạn trích dẫn mô tả 2 dòng với dấu ngoặc trang trí mờ."
+    },
+    {
+      "id": 49,
+      "name": "Card 49 - Compact App Grid",
+      "desc": "Tối ưu cho lưới nhiều cột trên PC, icon lớn phía trên, thông tin gọn phía dưới."
+    },
+    {
+      "id": 50,
+      "name": "Card 50 - Liquid Morph Card",
+      "desc": "Đường bo góc hữu cơ mềm mại kết hợp hiệu ứng kính lỏng chuyển động mượt mà."
+    }
   ],
   "slideStyles": [
-    { "id": 1, "name": "Slide 01 - Smooth Horizontal Snap", "direction": "left/right", "desc": "Trượt ngang mượt mà có điểm dừng từ tính (scroll-snap) từng thẻ, hỗ trợ quán tính vuốt tự nhiên." },
-    { "id": 2, "name": "Slide 02 - Continuous Inertia Flow", "direction": "left/right", "desc": "Trượt tự do theo lực vuốt quán tính (Inertial Scrolling), dừng êm ái không giật cục." },
-    { "id": 3, "name": "Slide 03 - Multi-Row Horizontal Grid", "direction": "left/right", "desc": "Xếp thẻ thành nhiều hàng ngang và cuộn đồng bộ theo chiều ngang." },
-    { "id": 4, "name": "Slide 04 - Vertical Stack Stream", "direction": "up/down", "desc": "Cuộn theo chiều dọc từ trên xuống dưới hoặc ngược lại trong khung giới hạn chiều cao." },
-    { "id": 5, "name": "Slide 05 - Center Focus Zoom", "direction": "left/right", "desc": "Thẻ nằm ở trung tâm phóng to nhẹ 1.03x, các thẻ hai bên thu nhỏ nhẹ 0.96x." },
-    { "id": 6, "name": "Slide 06 - Fade & Glide Transition", "direction": "left/right", "desc": "Kết hợp trượt ngang nhẹ 20px và hiệu ứng mờ dần khi chuyển đổi giữa các thẻ." },
-    { "id": 7, "name": "Slide 07 - Coverflow 3D Perspective", "direction": "left/right", "desc": "Hiệu ứng xoay nghiêng góc 3D nhẹ cho các thẻ ở hai rìa trái và phải." },
-    { "id": 8, "name": "Slide 08 - Vertical Elevator Loop", "direction": "up/down", "desc": "Trượt dọc từng nấc như thang máy, tự động cuộn vòng lặp mượt mà." },
-    { "id": 9, "name": "Slide 09 - Elastic Bounce Track", "direction": "left/right", "desc": "Có độ nảy đàn hồi nhẹ khi chạm tới điểm dừng hoặc cuối danh sách." },
-    { "id": 10, "name": "Slide 10 - Parallax Image Slide", "direction": "left/right", "desc": "Ảnh bên trong thẻ trượt chậm hơn khung thẻ tạo chiều sâu thị sai." },
-    { "id": 11, "name": "Slide 11 - Card Deck Deal", "direction": "left/right", "desc": "Hiệu ứng lướt từng lá bài xếp chồng sang hai bên." },
-    { "id": 12, "name": "Slide 12 - Gentle Auto Marquee", "direction": "left", "desc": "Trôi ngang liên tục với tốc độ đều đặn như băng chuyền tin tức." },
-    { "id": 13, "name": "Slide 13 - Reverse Marquee Stream", "direction": "right", "desc": "Trôi ngang liên tục theo chiều từ trái sang phải." },
-    { "id": 14, "name": "Slide 14 - Vertical Auto Ticker", "direction": "up", "desc": "Tự động cuộn danh sách từ dưới lên trên theo chu kỳ." },
-    { "id": 15, "name": "Slide 15 - Vertical Drop Stream", "direction": "down", "desc": "Tự động cuộn danh sách từ trên xuống dưới mượt mà." },
-    { "id": 16, "name": "Slide 16 - Staggered Wave Slide", "direction": "left/right", "desc": "Các thẻ chuyển động lệch pha nhẹ tạo hiệu ứng gợn sóng." },
-    { "id": 17, "name": "Slide 17 - Accordion Expand Slide", "direction": "left/right", "desc": "Thẻ đang được chọn mở rộng chiều ngang, các thẻ khác thu gọn lại." },
-    { "id": 18, "name": "Slide 18 - Glass Blur Crossfade", "direction": "left/right", "desc": "Tăng độ mờ kính trong khoảnh khắc chuyển thẻ rồi rõ nét trở lại." },
-    { "id": 19, "name": "Slide 19 - Spring Physics Scroll", "direction": "left/right", "desc": "Mô phỏng vật lý lò xo khi kéo và thả tay khỏi thanh trượt." },
-    { "id": 20, "name": "Slide 20 - Dual Column Vertical", "direction": "up/down", "desc": "Chia 2 cột và trượt dọc độc lập hoặc đồng bộ." },
-    { "id": 21, "name": "Slide 21 - Step-by-Step Paged", "direction": "left/right", "desc": "Trượt theo từng trang (nhóm 2-3 thẻ một lần) thay vì từng thẻ lẻ." },
-    { "id": 22, "name": "Slide 22 - Soft Scale Down", "direction": "left/right", "desc": "Thẻ cũ thu nhỏ nhẹ về phía sau khi thẻ mới trượt tới." },
-    { "id": 23, "name": "Slide 23 - Diagonal Drift", "direction": "left/right", "desc": "Trượt ngang kèm dịch chuyển dọc nhẹ 6px tạo quỹ đạo chéo mềm." },
-    { "id": 24, "name": "Slide 24 - Minimalist Zero-Gap", "direction": "left/right", "desc": "Các thẻ xếp sát nhau với khoảng cách siêu mảnh 6px, trượt liền mạch." },
-    { "id": 25, "name": "Slide 25 - Wide Gap Gallery", "direction": "left/right", "desc": "Khoảng cách giữa các thẻ rộng 20px chuẩn phòng trưng bày." },
-    { "id": 26, "name": "Slide 26 - Momentum Flick", "direction": "left/right", "desc": "Tăng cường quãng đường trượt khi người dùng vuốt nhanh." },
-    { "id": 27, "name": "Slide 27 - Heavy Friction Slide", "direction": "left/right", "desc": "Ma sát cao giúp dừng chính xác ngay vị trí ngón tay nhấc lên." },
-    { "id": 28, "name": "Slide 28 - Vertical Card Flip", "direction": "up/down", "desc": "Lật nhẹ theo trục ngang khi chuyển đổi thẻ theo chiều dọc." },
-    { "id": 29, "name": "Slide 29 - Horizontal Card Tilt", "direction": "left/right", "desc": "Nghiêng nhẹ 2 độ theo hướng vuốt và cân bằng lại khi dừng." },
-    { "id": 30, "name": "Slide 30 - Spotlight Opacity", "direction": "left/right", "desc": "Thẻ chính sáng 100%, các thẻ xung quanh giảm độ sáng xuống 75%." },
-    { "id": 31, "name": "Slide 31 - Infinite Seamless Loop", "direction": "left/right", "desc": "Vòng lặp vô tận không bao giờ chạm điểm cuối." },
-    { "id": 32, "name": "Slide 32 - Crisp Linear Glide", "direction": "left/right", "desc": "Chuyển động tuyến tính đều đặn, không tăng giảm tốc đột ngột." },
-    { "id": 33, "name": "Slide 33 - Cubic Bezier Silk", "direction": "left/right", "desc": "Đường cong chuyển động siêu mượt chuẩn Apple UI." },
-    { "id": 34, "name": "Slide 34 - Vertical Masonry Flow", "direction": "up/down", "desc": "Trượt dọc cho các thẻ có chiều cao linh hoạt." },
-    { "id": 35, "name": "Slide 35 - Peek Next Card", "direction": "left/right", "desc": "Luôn hé lộ 18% thẻ tiếp theo ở mép phải để gợi ý vuốt." },
-    { "id": 36, "name": "Slide 36 - Symmetrical Center", "direction": "left/right", "desc": "Luôn căn thẻ đang active vào chính giữa khung nhìn." },
-    { "id": 37, "name": "Slide 37 - Quick Snap Fast", "direction": "left/right", "desc": "Thời gian chuyển thẻ nhanh gọn 250ms." },
-    { "id": 38, "name": "Slide 38 - Slow Cinematic Pan", "direction": "left/right", "desc": "Chuyển thẻ chậm rãi 900ms tạo cảm giác điện ảnh." },
-    { "id": 39, "name": "Slide 39 - Vertical List Pager", "direction": "up/down", "desc": "Cuộn dọc theo từng cụm 5 thẻ một lần." },
-    { "id": 40, "name": "Slide 40 - Floating Bubble Slide", "direction": "left/right", "desc": "Các thẻ bồng bềnh nhẹ nhàng trong khi trượt." },
-    { "id": 41, "name": "Slide 41 - Edge Blur Mask", "direction": "left/right", "desc": "Làm mờ dần hai mép trái phải của vùng trượt." },
-    { "id": 42, "name": "Slide 42 - Top-Down Cascade", "direction": "down", "desc": "Thẻ mới trượt từ trên xuống đè nhẹ lên thẻ cũ." },
-    { "id": 43, "name": "Slide 43 - Bottom-Up Rise", "direction": "up", "desc": "Thẻ mới trồi lên từ phía dưới mượt mà." },
-    { "id": 44, "name": "Slide 44 - Right-to-Left Express", "direction": "left", "desc": "Trượt ưu tiên hướng phải sang trái tốc độ cao." },
-    { "id": 45, "name": "Slide 45 - Left-to-Right Classic", "direction": "right", "desc": "Trượt ưu tiên hướng trái sang phải." },
-    { "id": 46, "name": "Slide 46 - Compact Grid Carousel", "direction": "left/right", "desc": "Băng chuyền lưới 2 hàng tối ưu không gian." },
-    { "id": 47, "name": "Slide 47 - Soft Pulse Active", "direction": "left/right", "desc": "Thẻ đang hiển thị phát nhịp sáng nhẹ ở viền." },
-    { "id": 48, "name": "Slide 48 - Inertia Coasting Pro", "direction": "left/right", "desc": "Tối ưu hóa thuật toán trôi quán tính cho màn hình 120Hz ProMotion." },
-    { "id": 49, "name": "Slide 49 - Dual Direction Hybrid", "direction": "left/right", "desc": "Hỗ trợ vuốt ngang trên Mobile và lưới mở rộng trên PC." },
-    { "id": 50, "name": "Slide 50 - Liquid Elastic Flow", "direction": "left/right", "desc": "Hiệu ứng co giãn lỏng nhẹ khi chuyển đổi giữa các thẻ." }
+    {
+      "id": 1,
+      "name": "Slide 01 - Smooth Horizontal Snap",
+      "direction": "left/right",
+      "desc": "Trượt ngang mượt mà có điểm dừng từ tính (scroll-snap) từng thẻ, hỗ trợ quán tính vuốt tự nhiên."
+    },
+    {
+      "id": 2,
+      "name": "Slide 02 - Continuous Inertia Flow",
+      "direction": "left/right",
+      "desc": "Trượt tự do theo lực vuốt quán tính (Inertial Scrolling), dừng êm ái không giật cục."
+    },
+    {
+      "id": 3,
+      "name": "Slide 03 - Multi-Row Horizontal Grid",
+      "direction": "left/right",
+      "desc": "Xếp thẻ thành nhiều hàng ngang và cuộn đồng bộ theo chiều ngang."
+    },
+    {
+      "id": 4,
+      "name": "Slide 04 - Vertical Stack Stream",
+      "direction": "up/down",
+      "desc": "Cuộn theo chiều dọc từ trên xuống dưới hoặc ngược lại trong khung giới hạn chiều cao."
+    },
+    {
+      "id": 5,
+      "name": "Slide 05 - Center Focus Zoom",
+      "direction": "left/right",
+      "desc": "Thẻ nằm ở trung tâm phóng to nhẹ 1.03x, các thẻ hai bên thu nhỏ nhẹ 0.96x."
+    },
+    {
+      "id": 6,
+      "name": "Slide 06 - Fade & Glide Transition",
+      "direction": "left/right",
+      "desc": "Kết hợp trượt ngang nhẹ 20px và hiệu ứng mờ dần khi chuyển đổi giữa các thẻ."
+    },
+    {
+      "id": 7,
+      "name": "Slide 07 - Coverflow 3D Perspective",
+      "direction": "left/right",
+      "desc": "Hiệu ứng xoay nghiêng góc 3D nhẹ cho các thẻ ở hai rìa trái và phải."
+    },
+    {
+      "id": 8,
+      "name": "Slide 08 - Vertical Elevator Loop",
+      "direction": "up/down",
+      "desc": "Trượt dọc từng nấc như thang máy, tự động cuộn vòng lặp mượt mà."
+    },
+    {
+      "id": 9,
+      "name": "Slide 09 - Elastic Bounce Track",
+      "direction": "left/right",
+      "desc": "Có độ nảy đàn hồi nhẹ khi chạm tới điểm dừng hoặc cuối danh sách."
+    },
+    {
+      "id": 10,
+      "name": "Slide 10 - Parallax Image Slide",
+      "direction": "left/right",
+      "desc": "Ảnh bên trong thẻ trượt chậm hơn khung thẻ tạo chiều sâu thị sai."
+    },
+    {
+      "id": 11,
+      "name": "Slide 11 - Card Deck Deal",
+      "direction": "left/right",
+      "desc": "Hiệu ứng lướt từng lá bài xếp chồng sang hai bên."
+    },
+    {
+      "id": 12,
+      "name": "Slide 12 - Gentle Auto Marquee",
+      "direction": "left",
+      "desc": "Trôi ngang liên tục với tốc độ đều đặn như băng chuyền tin tức."
+    },
+    {
+      "id": 13,
+      "name": "Slide 13 - Reverse Marquee Stream",
+      "direction": "right",
+      "desc": "Trôi ngang liên tục theo chiều từ trái sang phải."
+    },
+    {
+      "id": 14,
+      "name": "Slide 14 - Vertical Auto Ticker",
+      "direction": "up",
+      "desc": "Tự động cuộn danh sách từ dưới lên trên theo chu kỳ."
+    },
+    {
+      "id": 15,
+      "name": "Slide 15 - Vertical Drop Stream",
+      "direction": "down",
+      "desc": "Tự động cuộn danh sách từ trên xuống dưới mượt mà."
+    },
+    {
+      "id": 16,
+      "name": "Slide 16 - Staggered Wave Slide",
+      "direction": "left/right",
+      "desc": "Các thẻ chuyển động lệch pha nhẹ tạo hiệu ứng gợn sóng."
+    },
+    {
+      "id": 17,
+      "name": "Slide 17 - Accordion Expand Slide",
+      "direction": "left/right",
+      "desc": "Thẻ đang được chọn mở rộng chiều ngang, các thẻ khác thu gọn lại."
+    },
+    {
+      "id": 18,
+      "name": "Slide 18 - Glass Blur Crossfade",
+      "direction": "left/right",
+      "desc": "Tăng độ mờ kính trong khoảnh khắc chuyển thẻ rồi rõ nét trở lại."
+    },
+    {
+      "id": 19,
+      "name": "Slide 19 - Spring Physics Scroll",
+      "direction": "left/right",
+      "desc": "Mô phỏng vật lý lò xo khi kéo và thả tay khỏi thanh trượt."
+    },
+    {
+      "id": 20,
+      "name": "Slide 20 - Dual Column Vertical",
+      "direction": "up/down",
+      "desc": "Chia 2 cột và trượt dọc độc lập hoặc đồng bộ."
+    },
+    {
+      "id": 21,
+      "name": "Slide 21 - Step-by-Step Paged",
+      "direction": "left/right",
+      "desc": "Trượt theo từng trang (nhóm 2-3 thẻ một lần) thay vì từng thẻ lẻ."
+    },
+    {
+      "id": 22,
+      "name": "Slide 22 - Soft Scale Down",
+      "direction": "left/right",
+      "desc": "Thẻ cũ thu nhỏ nhẹ về phía sau khi thẻ mới trượt tới."
+    },
+    {
+      "id": 23,
+      "name": "Slide 23 - Diagonal Drift",
+      "direction": "left/right",
+      "desc": "Trượt ngang kèm dịch chuyển dọc nhẹ 6px tạo quỹ đạo chéo mềm."
+    },
+    {
+      "id": 24,
+      "name": "Slide 24 - Minimalist Zero-Gap",
+      "direction": "left/right",
+      "desc": "Các thẻ xếp sát nhau với khoảng cách siêu mảnh 6px, trượt liền mạch."
+    },
+    {
+      "id": 25,
+      "name": "Slide 25 - Wide Gap Gallery",
+      "direction": "left/right",
+      "desc": "Khoảng cách giữa các thẻ rộng 20px chuẩn phòng trưng bày."
+    },
+    {
+      "id": 26,
+      "name": "Slide 26 - Momentum Flick",
+      "direction": "left/right",
+      "desc": "Tăng cường quãng đường trượt khi người dùng vuốt nhanh."
+    },
+    {
+      "id": 27,
+      "name": "Slide 27 - Heavy Friction Slide",
+      "direction": "left/right",
+      "desc": "Ma sát cao giúp dừng chính xác ngay vị trí ngón tay nhấc lên."
+    },
+    {
+      "id": 28,
+      "name": "Slide 28 - Vertical Card Flip",
+      "direction": "up/down",
+      "desc": "Lật nhẹ theo trục ngang khi chuyển đổi thẻ theo chiều dọc."
+    },
+    {
+      "id": 29,
+      "name": "Slide 29 - Horizontal Card Tilt",
+      "direction": "left/right",
+      "desc": "Nghiêng nhẹ 2 độ theo hướng vuốt và cân bằng lại khi dừng."
+    },
+    {
+      "id": 30,
+      "name": "Slide 30 - Spotlight Opacity",
+      "direction": "left/right",
+      "desc": "Thẻ chính sáng 100%, các thẻ xung quanh giảm độ sáng xuống 75%."
+    },
+    {
+      "id": 31,
+      "name": "Slide 31 - Infinite Seamless Loop",
+      "direction": "left/right",
+      "desc": "Vòng lặp vô tận không bao giờ chạm điểm cuối."
+    },
+    {
+      "id": 32,
+      "name": "Slide 32 - Crisp Linear Glide",
+      "direction": "left/right",
+      "desc": "Chuyển động tuyến tính đều đặn, không tăng giảm tốc đột ngột."
+    },
+    {
+      "id": 33,
+      "name": "Slide 33 - Cubic Bezier Silk",
+      "direction": "left/right",
+      "desc": "Đường cong chuyển động siêu mượt chuẩn Apple UI."
+    },
+    {
+      "id": 34,
+      "name": "Slide 34 - Vertical Masonry Flow",
+      "direction": "up/down",
+      "desc": "Trượt dọc cho các thẻ có chiều cao linh hoạt."
+    },
+    {
+      "id": 35,
+      "name": "Slide 35 - Peek Next Card",
+      "direction": "left/right",
+      "desc": "Luôn hé lộ 18% thẻ tiếp theo ở mép phải để gợi ý vuốt."
+    },
+    {
+      "id": 36,
+      "name": "Slide 36 - Symmetrical Center",
+      "direction": "left/right",
+      "desc": "Luôn căn thẻ đang active vào chính giữa khung nhìn."
+    },
+    {
+      "id": 37,
+      "name": "Slide 37 - Quick Snap Fast",
+      "direction": "left/right",
+      "desc": "Thời gian chuyển thẻ nhanh gọn 250ms."
+    },
+    {
+      "id": 38,
+      "name": "Slide 38 - Slow Cinematic Pan",
+      "direction": "left/right",
+      "desc": "Chuyển thẻ chậm rãi 900ms tạo cảm giác điện ảnh."
+    },
+    {
+      "id": 39,
+      "name": "Slide 39 - Vertical List Pager",
+      "direction": "up/down",
+      "desc": "Cuộn dọc theo từng cụm 5 thẻ một lần."
+    },
+    {
+      "id": 40,
+      "name": "Slide 40 - Floating Bubble Slide",
+      "direction": "left/right",
+      "desc": "Các thẻ bồng bềnh nhẹ nhàng trong khi trượt."
+    },
+    {
+      "id": 41,
+      "name": "Slide 41 - Edge Blur Mask",
+      "direction": "left/right",
+      "desc": "Làm mờ dần hai mép trái phải của vùng trượt."
+    },
+    {
+      "id": 42,
+      "name": "Slide 42 - Top-Down Cascade",
+      "direction": "down",
+      "desc": "Thẻ mới trượt từ trên xuống đè nhẹ lên thẻ cũ."
+    },
+    {
+      "id": 43,
+      "name": "Slide 43 - Bottom-Up Rise",
+      "direction": "up",
+      "desc": "Thẻ mới trồi lên từ phía dưới mượt mà."
+    },
+    {
+      "id": 44,
+      "name": "Slide 44 - Right-to-Left Express",
+      "direction": "left",
+      "desc": "Trượt ưu tiên hướng phải sang trái tốc độ cao."
+    },
+    {
+      "id": 45,
+      "name": "Slide 45 - Left-to-Right Classic",
+      "direction": "right",
+      "desc": "Trượt ưu tiên hướng trái sang phải."
+    },
+    {
+      "id": 46,
+      "name": "Slide 46 - Compact Grid Carousel",
+      "direction": "left/right",
+      "desc": "Băng chuyền lưới 2 hàng tối ưu không gian."
+    },
+    {
+      "id": 47,
+      "name": "Slide 47 - Soft Pulse Active",
+      "direction": "left/right",
+      "desc": "Thẻ đang hiển thị phát nhịp sáng nhẹ ở viền."
+    },
+    {
+      "id": 48,
+      "name": "Slide 48 - Inertia Coasting Pro",
+      "direction": "left/right",
+      "desc": "Tối ưu hóa thuật toán trôi quán tính cho màn hình 120Hz ProMotion."
+    },
+    {
+      "id": 49,
+      "name": "Slide 49 - Dual Direction Hybrid",
+      "direction": "left/right",
+      "desc": "Hỗ trợ vuốt ngang trên Mobile và lưới mở rộng trên PC."
+    },
+    {
+      "id": 50,
+      "name": "Slide 50 - Liquid Elastic Flow",
+      "direction": "left/right",
+      "desc": "Hiệu ứng co giãn lỏng nhẹ khi chuyển đổi giữa các thẻ."
+    }
   ],
   "loadingStyles": [
-    { "id": 1, "name": "Load 01 - Full Glass Spinner & Navbar Line", "desc": "Hiển thị thanh chạy mảnh ngay dưới Navbar kết hợp vòng xoay kính lỏng ở giữa trang." },
-    { "id": 2, "name": "Load 02 - Center Single Line Pulse", "desc": "Một đường kẻ ngang duy nhất ở chính giữa trang phát sáng chạy từ trái sang phải." },
-    { "id": 3, "name": "Load 03 - Full Screen Liquid Blur", "desc": "Phủ toàn trang lớp kính mờ kèm logo KPazz nhịp thở ở tâm." },
-    { "id": 4, "name": "Load 04 - Top Navbar Progress Bar", "desc": "Thanh tiến trình gradient chạy mượt ngay mép dưới thanh Navbar." },
-    { "id": 5, "name": "Load 05 - Dual Orbit Rings", "desc": "Hai vòng tròn đồng tâm xoay ngược chiều nhau ở giữa màn hình." },
-    { "id": 6, "name": "Load 06 - Bouncing Glass Dots", "desc": "Ba chấm tròn hiệu ứng kính nảy nhịp nhàng ở tâm trang." },
-    { "id": 7, "name": "Load 07 - Equalizer Wave Bars", "desc": "5 thanh sóng âm thanh nhấp nhô đều đặn ở giữa màn hình." },
-    { "id": 8, "name": "Load 08 - Expanding Ripple Circle", "desc": "Vòng tròn lan tỏa như giọt nước rơi trên mặt kính." },
-    { "id": 9, "name": "Load 09 - Minimalist Laser Line", "desc": "Tia sáng mảnh quét ngang giữa màn hình trên nền mờ." },
-    { "id": 10, "name": "Load 10 - Rotating Squircle", "desc": "Hình vuông bo góc Apple xoay mượt và biến đổi độ bo." },
-    { "id": 11, "name": "Load 11 - Double Line Center", "desc": "Hai đường kẻ song song ở giữa trang chạy ngược chiều nhau." },
-    { "id": 12, "name": "Load 12 - Breathing KPazz Emblem", "desc": "Biểu tượng KPazz phóng to thu nhỏ êm ái kèm hào quang mờ." },
-    { "id": 13, "name": "Load 13 - Comet Tail Ring", "desc": "Vòng tròn với vệt đuôi sao chổi mờ dần xoay liên tục." },
-    { "id": 14, "name": "Load 14 - Skeleton Shimmer Overlay", "desc": "Hiệu ứng ánh sáng quét chéo toàn khung hình kính mờ." },
-    { "id": 15, "name": "Load 15 - Pendulum Swing", "desc": "Con lắc ánh sáng đung đưa nhịp nhàng ở giữa trang." },
-    { "id": 16, "name": "Load 16 - Morphing Liquid Drop", "desc": "Giọt chất lỏng biến đổi hình dạng liên tục ở tâm." },
-    { "id": 17, "name": "Load 17 - Percentage Glass Pill", "desc": "Viên thuốc kính hiển thị thanh nạp từ 0% đến 100% ở giữa." },
-    { "id": 18, "name": "Load 18 - Four Corner Dots", "desc": "4 chấm sáng xoay quanh tâm và hội tụ lại." },
-    { "id": 19, "name": "Load 19 - Radar Sweep Glass", "desc": "Quét radar mượt mà trong khung tròn kính mờ." },
-    { "id": 20, "name": "Load 20 - Infinity Loop Line", "desc": "Đường ánh sáng chạy theo hình vô cực ở giữa trang." },
-    { "id": 21, "name": "Load 21 - Split Curtain Blur", "desc": "Nền kính mờ tách đôi sang hai bên khi tải hoàn tất." },
-    { "id": 22, "name": "Load 22 - Vertical Bar Pulse", "desc": "Một vạch dọc duy nhất ở tâm trang co giãn chiều cao." },
-    { "id": 23, "name": "Load 23 - DNA Helix Dots", "desc": "Chuỗi điểm sáng đan xen chuyển động sóng." },
-    { "id": 24, "name": "Load 24 - Glass Cube Spin", "desc": "Khối lập phương trong suốt xoay nhẹ ở giữa màn hình." },
-    { "id": 25, "name": "Load 25 - Heartbeat Line", "desc": "Đường nhịp tim chạy ngang qua giữa màn hình." },
-    { "id": 26, "name": "Load 26 - Shimmering Text Pill", "desc": "Chữ 'Đang tải KPazz...' với ánh sáng lướt qua." },
-    { "id": 27, "name": "Load 27 - Concentric Pulse", "desc": "Ba vòng kính đồng tâm nhấp nháy theo nhịp." },
-    { "id": 28, "name": "Load 28 - Arc Reactor Spinner", "desc": "Vòng cung chia đoạn xoay tốc độ cao ở tâm." },
-    { "id": 29, "name": "Load 29 - Elastic Line Stretch", "desc": "Đường thẳng giữa trang kéo giãn và thu ngắn như dây chun." },
-    { "id": 30, "name": "Load 30 - Floating Bubbles", "desc": "Các bong bóng kính nhỏ bay nhẹ lên ở giữa màn hình." },
-    { "id": 31, "name": "Load 31 - Dual Bar Navbar + Center", "desc": "Kết hợp thanh chạy dưới Navbar và thanh mảnh giữa trang." },
-    { "id": 32, "name": "Load 32 - Hexagonal Glass", "desc": "Hình lục giác viền sáng xoay đều ở trung tâm." },
-    { "id": 33, "name": "Load 33 - Newton Cradle Dots", "desc": "5 viên bi kính va chạm truyền động lượng." },
-    { "id": 34, "name": "Load 34 - Starlight Twinkle", "desc": "Ngôi sao 4 cánh lấp lánh ở giữa nền mờ." },
-    { "id": 35, "name": "Load 35 - Liquid Wave Fill", "desc": "Vòng tròn được lấp đầy bởi sóng chất lỏng dâng lên." },
-    { "id": 36, "name": "Load 36 - Crosshair Focus", "desc": "4 góc khung ngắm thu vào tâm màn hình." },
-    { "id": 37, "name": "Load 37 - Gradient Horizon", "desc": "Đường chân trời ánh sáng lan tỏa từ tâm ra hai cạnh." },
-    { "id": 38, "name": "Load 38 - Domino Flip", "desc": "Các thanh kính nhỏ lật nối tiếp nhau." },
-    { "id": 39, "name": "Load 39 - Spiral Galaxy", "desc": "Các hạt sáng xoay theo đường xoắn ốc." },
-    { "id": 40, "name": "Load 40 - Soft Prism Glow", "desc": "Lăng kính tán sắc ánh sáng cầu vồng dịu nhẹ." },
-    { "id": 41, "name": "Load 41 - Minimalist Dot Orbit", "desc": "Một chấm sáng duy nhất quay quanh vòng tròn mờ." },
-    { "id": 42, "name": "Load 42 - Twin Squares", "desc": "Hai ô vuông đan chéo vào nhau liên tục." },
-    { "id": 43, "name": "Load 43 - Speedometer Arc", "desc": "Cung tròn tăng tốc và giảm tốc nhịp nhàng." },
-    { "id": 44, "name": "Load 44 - Hourglass Flip", "desc": "Đồng hồ cát tối giản xoay 180 độ." },
-    { "id": 45, "name": "Load 45 - Aurora Ribbon", "desc": "Dải cực quang uốn lượn mềm mại ở giữa trang." },
-    { "id": 46, "name": "Load 46 - Step Progress Dots", "desc": "4 chấm tròn sáng lần lượt từ trái sang phải." },
-    { "id": 47, "name": "Load 47 - Glass Lens Focus", "desc": "Thấu kính điều chỉnh tiêu cự rõ nét dần." },
-    { "id": 48, "name": "Load 48 - Micro Line Center", "desc": "Đường kẻ siêu mảnh dài 120px ở chính giữa trang." },
-    { "id": 49, "name": "Load 49 - Full Page Frosted Fade", "desc": "Hiệu ứng sương mù tan dần toàn màn hình." },
-    { "id": 50, "name": "Load 50 - KPazz Signature Liquid", "desc": "Hiệu ứng đặc trưng kết hợp thanh chạy dưới Navbar và vòng kính lỏng trung tâm." }
-  ]
+    {
+      "id": 1,
+      "name": "Load 01 - Full Glass Spinner & Navbar Line",
+      "desc": "Hiển thị thanh chạy mảnh ngay dưới Navbar kết hợp vòng xoay kính lỏng ở giữa trang."
+    },
+    {
+      "id": 2,
+      "name": "Load 02 - Center Single Line Pulse",
+      "desc": "Một đường kẻ ngang duy nhất ở chính giữa trang phát sáng chạy từ trái sang phải."
+    },
+    {
+      "id": 3,
+      "name": "Load 03 - Full Screen Liquid Blur",
+      "desc": "Phủ toàn trang lớp kính mờ kèm logo KPazz nhịp thở ở tâm."
+    },
+    {
+      "id": 4,
+      "name": "Load 04 - Top Navbar Progress Bar",
+      "desc": "Thanh tiến trình gradient chạy mượt ngay mép dưới thanh Navbar."
+    },
+    {
+      "id": 5,
+      "name": "Load 05 - Dual Orbit Rings",
+      "desc": "Hai vòng tròn đồng tâm xoay ngược chiều nhau ở giữa màn hình."
+    },
+    {
+      "id": 6,
+      "name": "Load 06 - Bouncing Glass Dots",
+      "desc": "Ba chấm tròn hiệu ứng kính nảy nhịp nhàng ở tâm trang."
+    },
+    {
+      "id": 7,
+      "name": "Load 07 - Equalizer Wave Bars",
+      "desc": "5 thanh sóng âm thanh nhấp nhô đều đặn ở giữa màn hình."
+    },
+    {
+      "id": 8,
+      "name": "Load 08 - Expanding Ripple Circle",
+      "desc": "Vòng tròn lan tỏa như giọt nước rơi trên mặt kính."
+    },
+    {
+      "id": 9,
+      "name": "Load 09 - Minimalist Laser Line",
+      "desc": "Tia sáng mảnh quét ngang giữa màn hình trên nền mờ."
+    },
+    {
+      "id": 10,
+      "name": "Load 10 - Rotating Squircle",
+      "desc": "Hình vuông bo góc Apple xoay mượt và biến đổi độ bo."
+    },
+    {
+      "id": 11,
+      "name": "Load 11 - Double Line Center",
+      "desc": "Hai đường kẻ song song ở giữa trang chạy ngược chiều nhau."
+    },
+    {
+      "id": 12,
+      "name": "Load 12 - Breathing KPazz Emblem",
+      "desc": "Biểu tượng KPazz phóng to thu nhỏ êm ái kèm hào quang mờ."
+    },
+    {
+      "id": 13,
+      "name": "Load 13 - Comet Tail Ring",
+      "desc": "Vòng tròn với vệt đuôi sao chổi mờ dần xoay liên tục."
+    },
+    {
+      "id": 14,
+      "name": "Load 14 - Skeleton Shimmer Overlay",
+      "desc": "Hiệu ứng ánh sáng quét chéo toàn khung hình kính mờ."
+    },
+    {
+      "id": 15,
+      "name": "Load 15 - Pendulum Swing",
+      "desc": "Con lắc ánh sáng đung đưa nhịp nhàng ở giữa trang."
+    },
+    {
+      "id": 16,
+      "name": "Load 16 - Morphing Liquid Drop",
+      "desc": "Giọt chất lỏng biến đổi hình dạng liên tục ở tâm."
+    },
+    {
+      "id": 17,
+      "name": "Load 17 - Percentage Glass Pill",
+      "desc": "Viên thuốc kính hiển thị thanh nạp từ 0% đến 100% ở giữa."
+    },
+    {
+      "id": 18,
+      "name": "Load 18 - Four Corner Dots",
+      "desc": "4 chấm sáng xoay quanh tâm và hội tụ lại."
+    },
+    {
+      "id": 19,
+      "name": "Load 19 - Radar Sweep Glass",
+      "desc": "Quét radar mượt mà trong khung tròn kính mờ."
+    },
+    {
+      "id": 20,
+      "name": "Load 20 - Infinity Loop Line",
+      "desc": "Đường ánh sáng chạy theo hình vô cực ở giữa trang."
+    },
+    {
+      "id": 21,
+      "name": "Load 21 - Split Curtain Blur",
+      "desc": "Nền kính mờ tách đôi sang hai bên khi tải hoàn tất."
+    },
+    {
+      "id": 22,
+      "name": "Load 22 - Vertical Bar Pulse",
+      "desc": "Một vạch dọc duy nhất ở tâm trang co giãn chiều cao."
+    },
+    {
+      "id": 23,
+      "name": "Load 23 - DNA Helix Dots",
+      "desc": "Chuỗi điểm sáng đan xen chuyển động sóng."
+    },
+    {
+      "id": 24,
+      "name": "Load 24 - Glass Cube Spin",
+      "desc": "Khối lập phương trong suốt xoay nhẹ ở giữa màn hình."
+    },
+    {
+      "id": 25,
+      "name": "Load 25 - Heartbeat Line",
+      "desc": "Đường nhịp tim chạy ngang qua giữa màn hình."
+    },
+    {
+      "id": 26,
+      "name": "Load 26 - Shimmering Text Pill",
+      "desc": "Chữ 'Đang tải KPazz...' với ánh sáng lướt qua."
+    },
+    {
+      "id": 27,
+      "name": "Load 27 - Concentric Pulse",
+      "desc": "Ba vòng kính đồng tâm nhấp nháy theo nhịp."
+    },
+    {
+      "id": 28,
+      "name": "Load 28 - Arc Reactor Spinner",
+      "desc": "Vòng cung chia đoạn xoay tốc độ cao ở tâm."
+    },
+    {
+      "id": 29,
+      "name": "Load 29 - Elastic Line Stretch",
+      "desc": "Đường thẳng giữa trang kéo giãn và thu ngắn như dây chun."
+    },
+    {
+      "id": 30,
+      "name": "Load 30 - Floating Bubbles",
+      "desc": "Các bong bóng kính nhỏ bay nhẹ lên ở giữa màn hình."
+    },
+    {
+      "id": 31,
+      "name": "Load 31 - Dual Bar Navbar + Center",
+      "desc": "Kết hợp thanh chạy dưới Navbar và thanh mảnh giữa trang."
+    },
+    {
+      "id": 32,
+      "name": "Load 32 - Hexagonal Glass",
+      "desc": "Hình lục giác viền sáng xoay đều ở trung tâm."
+    },
+    {
+      "id": 33,
+      "name": "Load 33 - Newton Cradle Dots",
+      "desc": "5 viên bi kính va chạm truyền động lượng."
+    },
+    {
+      "id": 34,
+      "name": "Load 34 - Starlight Twinkle",
+      "desc": "Ngôi sao 4 cánh lấp lánh ở giữa nền mờ."
+    },
+    {
+      "id": 35,
+      "name": "Load 35 - Liquid Wave Fill",
+      "desc": "Vòng tròn được lấp đầy bởi sóng chất lỏng dâng lên."
+    },
+    {
+      "id": 36,
+      "name": "Load 36 - Crosshair Focus",
+      "desc": "4 góc khung ngắm thu vào tâm màn hình."
+    },
+    {
+      "id": 37,
+      "name": "Load 37 - Gradient Horizon",
+      "desc": "Đường chân trời ánh sáng lan tỏa từ tâm ra hai cạnh."
+    },
+    {
+      "id": 38,
+      "name": "Load 38 - Domino Flip",
+      "desc": "Các thanh kính nhỏ lật nối tiếp nhau."
+    },
+    {
+      "id": 39,
+      "name": "Load 39 - Spiral Galaxy",
+      "desc": "Các hạt sáng xoay theo đường xoắn ốc."
+    },
+    {
+      "id": 40,
+      "name": "Load 40 - Soft Prism Glow",
+      "desc": "Lăng kính tán sắc ánh sáng cầu vồng dịu nhẹ."
+    },
+    {
+      "id": 41,
+      "name": "Load 41 - Minimalist Dot Orbit",
+      "desc": "Một chấm sáng duy nhất quay quanh vòng tròn mờ."
+    },
+    {
+      "id": 42,
+      "name": "Load 42 - Twin Squares",
+      "desc": "Hai ô vuông đan chéo vào nhau liên tục."
+    },
+    {
+      "id": 43,
+      "name": "Load 43 - Speedometer Arc",
+      "desc": "Cung tròn tăng tốc và giảm tốc nhịp nhàng."
+    },
+    {
+      "id": 44,
+      "name": "Load 44 - Hourglass Flip",
+      "desc": "Đồng hồ cát tối giản xoay 180 độ."
+    },
+    {
+      "id": 45,
+      "name": "Load 45 - Aurora Ribbon",
+      "desc": "Dải cực quang uốn lượn mềm mại ở giữa trang."
+    },
+    {
+      "id": 46,
+      "name": "Load 46 - Step Progress Dots",
+      "desc": "4 chấm tròn sáng lần lượt từ trái sang phải."
+    },
+    {
+      "id": 47,
+      "name": "Load 47 - Glass Lens Focus",
+      "desc": "Thấu kính điều chỉnh tiêu cự rõ nét dần."
+    },
+    {
+      "id": 48,
+      "name": "Load 48 - Micro Line Center",
+      "desc": "Đường kẻ siêu mảnh dài 120px ở chính giữa trang."
+    },
+    {
+      "id": 49,
+      "name": "Load 49 - Full Page Frosted Fade",
+      "desc": "Hiệu ứng sương mù tan dần toàn màn hình."
+    },
+    {
+      "id": 50,
+      "name": "Load 50 - KPazz Signature Liquid",
+      "desc": "Hiệu ứng đặc trưng kết hợp thanh chạy dưới Navbar và vòng kính lỏng trung tâm."
+    }
+  ],
+  "dashboardLayout": {
+    "blockOrder": [
+      "health-links",
+      "overview",
+      "dir-compare",
+      "bar-compare",
+      "pie",
+      "posted-days",
+      "stock-line",
+      "recent-images",
+      "audit-logs"
+    ],
+    "hiddenBlocks": [],
+    "cardOrder": [
+      "sec_games",
+      "sec_apps",
+      "sec_tweaks"
+    ],
+    "useCustomCardOrder": false
+  }
 }
